@@ -258,6 +258,242 @@ const PRODUCTS = [
       { retailer: 'Amazon', priceUSD: 2049, availability: 'in-stock', region: 'US', lastChecked: null, dataStatus: 'sample' },
       { retailer: 'Best Buy', priceUSD: 2049, availability: 'in-stock', region: 'US', lastChecked: null, dataStatus: 'sample' }
     ]
+  },
+  {
+    id: 'apple-airtag-2',
+    name: 'Apple AirTag (2nd Generation)',
+    brand: 'Apple',
+    model: 'MFE94LL/A',
+    category: 'Smart Devices',
+    type: 'Tracker',
+    description:
+      'A small Bluetooth tracker for keys, bags, and luggage that uses the Apple Find My network, with longer Precision Finding range and a louder speaker than the first generation.',
+    priceUSD: 23,
+    addedOrder: 7,
+    image: 'https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?w=800&q=80&auto=format&fit=crop',
+    imageNote: 'Representative image — not the official product photo.',
+    amazonAsin: 'B0GJTFXNRX',
+    amazonUrl: null,
+    aliExpressUrl: null,
+    specs: {
+      Network: 'Apple Find My',
+      Finding: 'Precision Finding, up to 1.5x range of previous model',
+      Speaker: 'Built-in, about 50% louder than previous model',
+      Battery: 'Replaceable CR2032, about 1 year',
+      Resistance: 'IP67 water and dust resistant',
+      Compatibility: 'iPhone and iPad with latest iOS / iPadOS'
+    },
+    highlights: ['Find My network tracking', 'Longer Precision Finding range', 'Louder built-in speaker', 'Replaceable battery'],
+    pros: ['Very easy setup with iPhone', 'Helps locate keys, bags, and luggage', 'Small and light at 11.8 g', 'Battery is user replaceable'],
+    cons: ['Apple devices only, no Android support', 'No built-in keyring hole, holder sold separately', 'Precision Finding needs a compatible newer iPhone'],
+    bestFor: 'iPhone owners who regularly misplace keys, bags, or luggage and want a simple way to find them.',
+    notFor: 'Android users, or anyone who needs GPS live tracking over long distances without Apple devices nearby.',
+    keywords: ['airtag', 'tracker', 'bluetooth', 'find my', 'apple', 'keys', 'luggage', 'smart'],
+    offers: [
+      { retailer: 'Amazon', priceUSD: 23, availability: 'in-stock', region: 'US', lastChecked: '2026-12-04', dataStatus: 'verified' }
+    ]
+  },
+  {
+    id: 'apple-earpods-usbc',
+    name: 'Apple EarPods (USB-C)',
+    brand: 'Apple',
+    model: 'MTJY3AM/A',
+    category: 'Headphones & Audio',
+    type: 'Earphones',
+    description:
+      'Wired earbuds with a USB-C plug and a built-in remote and microphone. No charging, no pairing, and no battery anxiety — just plug in and listen.',
+    priceUSD: 19,
+    addedOrder: 8,
+    image: 'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=800&q=80&auto=format&fit=crop',
+    imageNote: 'Representative image — not the official product photo.',
+    amazonAsin: 'B0DCH8VDXF',
+    amazonUrl: null,
+    aliExpressUrl: null,
+    specs: {
+      Type: 'Wired in-ear',
+      Connector: 'USB-C',
+      Controls: 'Built-in remote and microphone',
+      Compatibility: 'USB-C phones, tablets, and laptops',
+      Battery: 'None, powered by the device'
+    },
+    highlights: ['No charging ever needed', 'Built-in mic and remote', 'Works with USB-C devices', 'Very low price'],
+    pros: ['Zero setup, plug and play', 'Good call quality for the price', 'Never runs out of battery', 'Light and pocket friendly'],
+    cons: ['Wired, so no wireless freedom', 'No noise cancellation', 'Cable can tangle in a bag'],
+    bestFor: 'Students and everyday listeners who want a cheap, reliable backup pair of earbuds for calls, classes, and music.',
+    notFor: 'Buyers who want wireless earbuds, active noise cancellation, or a Lightning connector for older iPhones.',
+    keywords: ['earpods', 'wired', 'usb-c', 'earbuds', 'apple', 'budget', 'calls', 'mic'],
+    offers: [
+      { retailer: 'Amazon', priceUSD: 19, availability: 'in-stock', region: 'US', lastChecked: '2026-12-04', dataStatus: 'verified' }
+    ]
+  },
+  {
+    id: 'fire-tv-stick-hd-2026',
+    name: 'Amazon Fire TV Stick HD (Newest Model)',
+    brand: 'Amazon',
+    model: 'B0DJGDC3BD',
+    category: 'Smart Devices',
+    type: 'Streaming Stick',
+    description:
+      'A compact streaming stick that plugs into any TV HDMI port and adds apps, free and live TV, and Alexa voice search to older or basic TVs.',
+    priceUSD: 39.99,
+    addedOrder: 9,
+    image: 'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=800&q=80&auto=format&fit=crop',
+    imageNote: 'Representative image — not the official product photo.',
+    amazonAsin: 'B0DJGDC3BD',
+    amazonUrl: null,
+    aliExpressUrl: null,
+    specs: {
+      Output: '1080p Full HD',
+      Remote: 'Alexa Voice Remote included',
+      Storage: '8 GB',
+      Connectivity: 'Wi-Fi 6, HDMI',
+      Power: 'Powered by the TV USB or adapter'
+    },
+    highlights: ['Turns any TV into a smart TV', 'Alexa voice search remote', 'Free and live TV channels', 'Very low price'],
+    pros: ['Setup takes a few minutes', 'Huge app selection', 'Voice remote is easy for families', 'Small enough to travel with'],
+    cons: ['Full HD only, not 4K', 'Home screen shows Amazon promotions', 'Some TVs cannot power it by USB alone'],
+    bestFor: 'Anyone with an older or non-smart TV who wants streaming apps and voice search without buying a new TV.',
+    notFor: '4K TV owners who want the sharpest picture — the Fire TV Stick 4K models fit better.',
+    keywords: ['fire tv', 'streaming', 'stick', 'amazon', 'alexa', 'smart tv', 'hd'],
+    offers: [
+      { retailer: 'Amazon', priceUSD: 39.99, availability: 'in-stock', region: 'US', lastChecked: '2026-12-04', dataStatus: 'verified' }
+    ]
+  },
+  {
+    id: 'apple-airpods-pro-3',
+    name: 'Apple AirPods Pro 3',
+    brand: 'Apple',
+    model: 'MFHP4LL/A',
+    category: 'Headphones & Audio',
+    type: 'Earbuds',
+    description:
+      'Wireless earbuds with strong active noise cancellation, heart rate sensing, Live Translation, and a USB-C MagSafe charging case.',
+    priceUSD: 199,
+    addedOrder: 10,
+    image: 'https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?w=800&q=80&auto=format&fit=crop',
+    imageNote: 'Representative image — not the official product photo.',
+    amazonAsin: 'B0FQFB8FMG',
+    amazonUrl: null,
+    aliExpressUrl: null,
+    specs: {
+      Chip: 'Apple H2',
+      'Noise cancellation': 'Active (ANC) with Transparency',
+      Battery: 'Up to 8 hours listening (ANC on), up to 24 hours with case',
+      Case: 'USB-C, MagSafe and Apple Watch charger compatible',
+      Resistance: 'IP57 sweat and dust resistant',
+      Extras: 'Heart rate sensing, Live Translation, hearing aid feature'
+    },
+    highlights: ['Strongest ANC in the AirPods line', 'Heart rate sensing for workouts', 'Live Translation support', 'USB-C MagSafe case'],
+    pros: ['Excellent noise cancellation for travel and offices', 'Comfortable sealed fit with five tip sizes', 'Great call and voice quality', 'Deep Apple ecosystem features'],
+    cons: ['Best features need an iPhone', 'Premium price', 'No charging cable in the box'],
+    bestFor: 'iPhone users, commuters, and frequent travellers who want top noise cancellation plus health and translation extras.',
+    notFor: 'Android-first users, or buyers who only need a simple budget pair of earbuds.',
+    keywords: ['airpods', 'pro', 'earbuds', 'anc', 'wireless', 'apple', 'noise cancelling', 'travel'],
+    offers: [
+      { retailer: 'Amazon', priceUSD: 199, availability: 'in-stock', region: 'US', lastChecked: '2026-12-04', dataStatus: 'verified' }
+    ]
+  },
+  {
+    id: 'amazon-echo-dot-5',
+    name: 'Amazon Echo Dot (5th Gen)',
+    brand: 'Amazon',
+    model: 'C2N6L4',
+    category: 'Smart Devices',
+    type: 'Smart Speaker',
+    description:
+      'A compact Alexa smart speaker for music, timers, questions, and voice control of smart home devices, with a built-in temperature sensor.',
+    priceUSD: 79.99,
+    addedOrder: 11,
+    image: 'https://images.unsplash.com/photo-1512446816042-444d641267d4?w=800&q=80&auto=format&fit=crop',
+    imageNote: 'Representative image — not the official product photo.',
+    amazonAsin: 'B09B8V1LZ3',
+    amazonUrl: null,
+    aliExpressUrl: null,
+    specs: {
+      Speaker: '1.73-inch front-firing',
+      Assistant: 'Alexa built in',
+      Sensors: 'Temperature sensor, tap gestures',
+      Connectivity: 'Wi-Fi, Bluetooth, Matter support',
+      Extras: 'Can extend eero Wi-Fi coverage'
+    },
+    highlights: ['Alexa voice control', 'Smart home hub features', 'Built-in temperature sensor', 'Compact ball design'],
+    pros: ['Easy smart home starting point', 'Good sound for its size', 'Routines for lights and plugs', 'Mic off button for privacy'],
+    cons: ['Sound is small-room sized only', 'Needs Wi-Fi and an Amazon account', 'Best value when bought on sale'],
+    bestFor: 'Bedrooms, kitchens, and offices that want voice control for music, timers, and smart lights.',
+    notFor: 'Buyers who want room-filling party sound or a fully offline speaker.',
+    keywords: ['echo', 'dot', 'alexa', 'smart speaker', 'amazon', 'smart home', 'voice'],
+    offers: [
+      { retailer: 'Amazon', priceUSD: 79.99, availability: 'in-stock', region: 'US', lastChecked: '2026-12-04', dataStatus: 'verified' }
+    ]
+  },
+  {
+    id: 'beats-solo-4',
+    name: 'Beats Solo 4',
+    brand: 'Beats',
+    model: 'MUW23LL/A',
+    category: 'Headphones & Audio',
+    type: 'Headphones',
+    description:
+      'On-ear wireless headphones with up to 50 hours of battery life, personalised spatial audio, and USB-C lossless wired listening.',
+    priceUSD: 99,
+    addedOrder: 12,
+    image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&q=80&auto=format&fit=crop',
+    imageNote: 'Representative image — not the official product photo.',
+    amazonAsin: 'B0CZPLV566',
+    amazonUrl: null,
+    aliExpressUrl: null,
+    specs: {
+      Type: 'On-ear, wireless',
+      Battery: 'Up to 50 hours, 10 min charge = 5 hours',
+      Audio: 'Spatial audio with dynamic head tracking',
+      Wired: 'USB-C lossless audio and 3.5 mm',
+      Weight: '217 g',
+      Connectivity: 'Bluetooth 5.4, Class 1'
+    },
+    highlights: ['50-hour battery life', 'Works fully with iPhone and Android', 'USB-C lossless wired mode', 'Fast Fuel quick charging'],
+    pros: ['Battery lasts for weeks of commuting', 'One-tap pairing on iOS and Android', 'Folds flat with a carry case', 'Strong bass-forward sound'],
+    cons: ['No active noise cancellation', 'On-ear fit can press during long sessions', 'Plastic build at this price'],
+    bestFor: 'Commuters and students who want very long battery life and easy pairing on both iPhone and Android.',
+    notFor: 'Buyers who need active noise cancellation for flights or open offices.',
+    keywords: ['beats', 'solo 4', 'headphones', 'on-ear', 'wireless', 'battery', 'android', 'iphone'],
+    offers: [
+      { retailer: 'Amazon', priceUSD: 99, availability: 'in-stock', region: 'US', lastChecked: '2026-12-04', dataStatus: 'verified' }
+    ]
+  },
+  {
+    id: 'apple-ipad-a16',
+    name: 'Apple iPad 11-inch (A16)',
+    brand: 'Apple',
+    model: 'MD3Y4LL/A',
+    category: 'Smart Devices',
+    type: 'Tablet',
+    description:
+      'The everyday iPad with an 11-inch Liquid Retina display, A16 chip, 128 GB storage, Touch ID, and all-day battery life for study, streaming, and light work.',
+    priceUSD: 379,
+    addedOrder: 13,
+    image: 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=800&q=80&auto=format&fit=crop',
+    imageNote: 'Representative image — not the official product photo.',
+    amazonAsin: 'B0DZ77D5HL',
+    amazonUrl: null,
+    aliExpressUrl: null,
+    specs: {
+      Display: '11-inch Liquid Retina, 2360 x 1640',
+      Chip: 'Apple A16',
+      Storage: '128 GB',
+      Cameras: '12 MP front (landscape) and 12 MP rear',
+      Security: 'Touch ID in top button',
+      Port: 'USB-C',
+      Wireless: 'Wi-Fi 6, Bluetooth 5.3'
+    },
+    highlights: ['Fast A16 chip', '128 GB base storage', 'Landscape front camera for calls', 'USB-C charging'],
+    pros: ['Great for classes, notes, and streaming', 'Long software support from Apple', 'Works with Apple Pencil (USB-C) and Magic Keyboard Folio', 'All-day battery life'],
+    cons: ['Display is not laminated and has no anti-reflective coating', 'No Apple Intelligence support', 'Accessories are sold separately'],
+    bestFor: 'Students and families who want one reliable tablet for study, video calls, streaming, and everyday apps.',
+    notFor: 'Buyers who need Apple Intelligence, a ProMotion display, or desktop-class multitasking.',
+    keywords: ['ipad', 'tablet', 'a16', 'apple', 'student', '128gb', 'wifi', 'study'],
+    offers: [
+      { retailer: 'Amazon', priceUSD: 379, availability: 'in-stock', region: 'US', lastChecked: '2026-12-04', dataStatus: 'verified' }
+    ]
   }
 ];
 
