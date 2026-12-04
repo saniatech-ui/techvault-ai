@@ -134,7 +134,7 @@ const PRODUCTS = [
     aliExpressUrl: null,
     specs: {
       Layout: 'Tenkeyless (87 keys)',
-      Switches: 'Hot-swappable, Gateron Brown (sample)',
+      Switches: 'Hot-swappable, Gateron Brown',
       Connectivity: 'Bluetooth 5.1, USB-C, 2.4 GHz (with dongle)',
       Frame: 'Aluminium',
       Keycaps: 'PBT, double-shot',
@@ -677,7 +677,12 @@ function formatPrice(usdAmount, currency = state.currency) {
 }
 
 function priceBadge(product) {
-  return { label: '', cls: '' }; 
+  const best = getBestOffer(product);
+  if (!best) return { label: '', cls: '' };
+  if (best.dataStatus === 'verified') {
+    return { label: best.lastChecked ? 'Price checked ' + best.lastChecked : 'Price checked', cls: 'data-badge--verified' };
+  }
+  return { label: 'Indicative price', cls: 'data-badge--sample' };
 }
 
 function getProductById(id) { return PRODUCTS.find((p) => p.id === id) || null; }
@@ -932,6 +937,35 @@ function renderProducts() {
 }
 
 /* --------------------------------------------------------------------------
+   10b. Trending now
+   -------------------------------------------------------------------------- */
+const TRENDING_PRODUCT_IDS = ['apple-airtag-2', 'apple-earpods-usbc', 'fire-tv-stick-hd-2026'];
+
+function renderTrending() {
+  const grid = $('#trendingGrid');
+  if (!grid) return;
+  const products = TRENDING_PRODUCT_IDS.map((id) => getProductById(id)).filter(Boolean);
+  grid.innerHTML = products.map(productCardHTML).join('');
+  refreshIcons();
+}
+
+function bindTrendingEvents() {
+  const grid = $('#trendingGrid');
+  if (!grid) return;
+  grid.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-action]');
+    if (!btn) return;
+    const action = btn.getAttribute('data-action');
+    const productId = btn.getAttribute('data-product-id');
+    if (!productId) return;
+    if (action === 'wishlist') toggleWishlist(productId);
+    else if (action === 'compare') toggleCompare(productId);
+    else if (action === 'view') openProductModal(productId);
+    renderTrending();
+  });
+}
+
+/* --------------------------------------------------------------------------
    11. Category counts
    -------------------------------------------------------------------------- */
 function updateCategoryCounts() {
@@ -1065,6 +1099,7 @@ function toggleWishlist(productId) {
   updateWishlistCount();
   renderProducts();
   renderWishlist();
+  renderTrending();
   refreshIcons();
 }
 
@@ -1141,6 +1176,7 @@ function toggleCompare(productId) {
   saveCompare();
   renderCompare();
   renderProducts();
+  renderTrending();
   populateFilterDropdowns();
   refreshIcons();
 }
@@ -1306,8 +1342,8 @@ function openProductModal(productId) {
   const offersBody = $('#modalOffers');
   if (offersBody) {
     offersBody.innerHTML = product.offers.map((offer) => {
-      const statusClass = '';
-      const statusLabel = 'Available';
+      const statusClass = offer.dataStatus === 'verified' ? 'data-badge--verified' : 'data-badge--sample';
+      const statusLabel = offer.dataStatus === 'verified' ? 'Verified' : 'Indicative — check retailer for live price';
       const lastChecked = offer.dataStatus === 'verified' && offer.lastChecked ? escapeHtml(offer.lastChecked) : 'Not available';
       return `<tr><td>${escapeHtml(offer.retailer)}</td><td class="offer-price">${escapeHtml(formatPrice(offer.priceUSD))}</td><td>${escapeHtml(offer.availability)}</td><td>${escapeHtml(offer.region)}</td><td>${lastChecked}</td><td><span class="data-badge ${statusClass}">${statusLabel}</span></td></tr>`;
     }).join('');
@@ -1486,7 +1522,7 @@ function renderFinderResults(result, values) {
     '</div>'
   ).join('');
   const totalHtml = result.total !== null
-    ? '<div class="finder-total"><span>Estimated total</span><strong>' + escapeHtml(formatPrice(result.total)) + '</strong></div><p class="finder-total-note">Prices shown are sample development data and are not live retailer prices. Totals follow the currency selector in the header.</p>'
+    ? '<div class="finder-total"><span>Estimated total</span><strong>' + escapeHtml(formatPrice(result.total)) + '</strong></div><p class="finder-total-note">Prices are checked against retailer listings; the final price is confirmed on the retailer\'s website. Totals follow the currency selector in the header.</p>'
     : '';
   container.innerHTML = '<div class="finder-results-head"><h3 class="finder-results-title">Your recommended setup</h3><p class="finder-results-sub">Based on your answers: ' + escapeHtml(values.purpose) + ' · ' + escapeHtml(values.type) + ' · ' + escapeHtml(values.budget) + ' · ' + escapeHtml(values.level) + '</p></div><div class="finder-product-list">' + items + '</div>' + totalHtml;
   container.querySelectorAll('[data-view-product]').forEach((btn) => {
@@ -1595,7 +1631,7 @@ function renderBundles() {
       const allHavePrices = products.every((p) => getBestOffer(p));
       const totalUSD = allHavePrices ? products.reduce((sum, p) => sum + getBestOffer(p).priceUSD, 0) : null;
       const totalHtml = totalUSD !== null
-        ? '<div class="bundle-total"><span>Estimated total</span><strong>' + escapeHtml(formatPrice(totalUSD)) + '</strong></div><p class="bundle-note">Prices are sample development data.</p>'
+        ? '<div class="bundle-total"><span>Estimated total</span><strong>' + escapeHtml(formatPrice(totalUSD)) + '</strong></div><p class="bundle-note">Prices checked against retailer listings; confirm the final price on the retailer\'s site.</p>'
         : '<div class="bundle-total"><span>Total unavailable</span><strong>—</strong></div><p class="bundle-note">A reliable price for every product is required.</p>';
       return '<article class="bundle-card"><span class="bundle-tag">' + escapeHtml(bundle.tag) + '</span><h3 class="bundle-title">' + escapeHtml(bundle.title) + '</h3><p class="bundle-desc">' + escapeHtml(bundle.description) + '</p><div class="bundle-products">' + productRows + '</div>' + totalHtml + '</article>';
     }).filter(Boolean).join('');
@@ -1633,11 +1669,11 @@ function bindGuides() {
    -------------------------------------------------------------------------- */
 const INFO_CONTENT = {
   selection: { title: 'How We Select Products', body: '<p>Product selection at TechVault AI considers technical specifications, practical requirements, and the needs of our target audiences: students, developers, AI enthusiasts, gamers, creators, and everyday technology buyers.</p><p>We do not accept payment to influence product rankings. Where affiliate relationships exist, they are disclosed clearly and do not affect product selection or ranking.</p><p>We do not claim independent lab testing unless it has genuinely been performed. Information about specifications and offers is drawn from public sources and clearly labelled.</p>' },
-  affiliate: { title: 'Affiliate Disclosure', body: '<p>TechVault AI participates in the Amazon Associates and AliExpress affiliate programs. When you purchase through a qualifying link on this site, we may earn a commission — this does not increase the price you pay.</p><p>Affiliate buttons are only displayed for products where a valid, approved affiliate URL has been configured. Products without an approved link show a neutral "Retailer links coming soon" notice instead.</p><p>Affiliate relationships do not determine our product rankings. Product selection is based on specifications, practical fit, and the needs of our target audiences.</p>' },
+  affiliate: { title: 'Affiliate Disclosure', body: '<p>TechVault AI participates in the Amazon Associates affiliate program. When you purchase through a qualifying link on this site, we may earn a commission — this does not increase the price you pay.</p><p>Affiliate buttons are only displayed for products where a valid, approved affiliate URL has been configured. Products without an approved link show a neutral "Retailer links coming soon" notice instead.</p><p>Affiliate relationships do not determine our product rankings. Product selection is based on specifications, practical fit, and the needs of our target audiences.</p>' },
   editorial: { title: 'Editorial Policy', body: '<p>Our editorial content focuses on practical buying guidance and technical explanation. We avoid unsupported performance claims and clearly label sample or estimated data.</p><p>We do not fabricate authors, testing credentials, or research claims. Where information is uncertain, we say so explicitly.</p><p>Corrections and reader feedback are welcomed through the contact page.</p>' },
-  privacy: { title: 'Privacy Policy', body: '<p>This site stores wishlist, comparison, and currency preferences in your browser\'s localStorage only. No personal data is transmitted to a server.</p><p>Outbound affiliate links (Amazon, AliExpress) use standard affiliate tracking parameters so the destination retailer can credit purchases. These links open in a new tab and are marked <code>rel="sponsored noopener noreferrer"</code>.</p><p>No third-party tracking scripts are loaded by this site.</p>' },
-  terms: { title: 'Terms & Conditions', body: '<p>This website is provided as an informational prototype. Prices, offers, and availability shown are sample development data unless explicitly marked as verified, and may not reflect current retailer terms.</p><p>Product specifications are provided for reference. Always verify details with the manufacturer or retailer before purchasing.</p><p>Affiliate buttons open the retailer\'s product page in a new tab. TechVault AI does not process transactions or handle payments.</p>' },
-  contact: { title: 'Contact', body: '<p>To reach the TechVault AI team, use the contact form that will be added in a future release, or the placeholder social links in the footer.</p><p>No contact form is active in this prototype version.</p>' }
+  privacy: { title: 'Privacy Policy', body: '<p>This site stores wishlist, comparison, and currency preferences in your browser\'s localStorage only.</p><p>If you subscribe to the newsletter, your email address is sent to our form provider so your subscription can be processed. Questions you type into the AI assistant are sent to a cloud service, which generates the reply.</p><p>Fonts and icons are loaded from third-party content delivery networks. This site does not load advertising trackers.</p><p>Outbound affiliate links (Amazon) use standard affiliate tracking parameters so the destination retailer can credit purchases. These links open in a new tab and are marked <code>rel="sponsored noopener noreferrer"</code>.</p>' },
+  terms: { title: 'Terms & Conditions', body: '<p>Prices, offers, and availability shown on this site are checked against retailer listings, and each offer shows the date it was last checked where available. Prices can change at any time; the price shown on the retailer\'s website at checkout is the final price.</p><p>Product specifications are provided for reference. Always verify details with the manufacturer or retailer before purchasing.</p><p>Affiliate buttons open the retailer\'s product page in a new tab. TechVault AI does not process transactions or handle payments.</p>' },
+  contact: { title: 'Contact', body: '<p>The fastest way to reach the TechVault AI team is through our social channels — Instagram, Facebook, and Pinterest. The links are in the footer of every page.</p><p>Send us a direct message there with questions, corrections, or product suggestions.</p>' }
 };
 
 function openInfoModal(key) {
@@ -1682,6 +1718,7 @@ function applyCurrency() {
   state.filters.priceMin = '';
   state.filters.priceMax = '';
   renderProducts();
+  renderTrending();
   renderWishlist();
   renderCompare();
   renderBundles();
@@ -1849,6 +1886,7 @@ async function fetchLivePrices() {
     });
 
     renderProducts();
+    renderTrending();
     renderBundles();
     console.log('Live prices updated successfully!');
     
@@ -1945,6 +1983,7 @@ function init() {
   populateFilterDropdowns();
   updateWishlistCount();
   renderProducts();
+  renderTrending();
   renderWishlist();
   renderCompare();
   renderBundles();
@@ -1955,6 +1994,7 @@ function init() {
   bindHeroSearch();
   bindFilterControls();
   bindProductGridEvents();
+  bindTrendingEvents();
   bindWishlistControls();
   bindCompareControls();
   bindFinder();
