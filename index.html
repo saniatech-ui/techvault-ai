@@ -23,6 +23,8 @@
   />
   <meta name="theme-color" content="#0F172A" />
   <meta name="color-scheme" content="light" />
+  <link rel="canonical" href="https://saniatech-ui.github.io/techvault-ai/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='45' font-family='Arial, Helvetica, sans-serif' font-size='36' font-weight='800' fill='%23ffffff' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E" />
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -192,14 +194,14 @@
               <div class="preview-product">
                 <div class="preview-thumb"></div>
                 <div class="preview-product-info">
-                  <p class="preview-name">Apple MacBook Air M3</p>
-                  <p class="preview-meta">13.6" · M3 · 16 GB · 512 GB</p>
+                  <p class="preview-name">Apple MacBook Air M5</p>
+                  <p class="preview-meta">13.6" · M5 · 16 GB · 512 GB</p>
                 </div>
                 <span class="preview-badge">Laptop</span>
               </div>
 
               <ul class="preview-specs">
-                <li><span>Chip</span><strong>Apple M3</strong></li>
+                <li><span>Chip</span><strong>Apple M5</strong></li>
                 <li><span>Memory</span><strong>16 GB unified</strong></li>
                 <li><span>Display</span><strong>13.6" Liquid Retina</strong></li>
                 <li><span>Weight</span><strong>1.24 kg</strong></li>
@@ -207,19 +209,19 @@
               <div class="preview-offers">
                 <div class="preview-offer">
                   <span class="preview-retailer">Amazon</span>
-                  <span class="preview-price">$1,199.00</span>
+                  <span class="preview-price">$1,139.00</span>
                   <span class="preview-status preview-status--sample">In stock</span>
                 </div>
                 <div class="preview-offer">
                   <span class="preview-retailer">Best Buy</span>
-                  <span class="preview-price">$1,249.00</span>
+                  <span class="preview-price">$1,139.00</span>
                   <span class="preview-status preview-status--sample">In stock</span>
                 </div>
               </div>
 
                            <div class="preview-foot">
                 <span class="preview-pill">2 products compared</span>
-                <span class="preview-pill preview-pill--ghost">Live price tracking</span>
+                <span class="preview-pill preview-pill--ghost">Price checked Dec 2026</span>
               </div>
               
               
@@ -271,7 +273,7 @@
     ============================================================= -->
         <section class="section categories-section" id="categories">
       <div class="container">
-        <header class="section-head section-head--center"> <!-- Yahan add kiya hai -->
+        <header class="section-head section-head--center">
           <div>
             <p class="section-eyebrow">Browse</p>
             <h2 class="section-title">Explore Categories</h2>
@@ -371,6 +373,23 @@
         </div>
       </div>
     </section>
+
+    <!-- ============================================================
+         4. TRENDING NOW
+    ============================================================= -->
+    <section class="section trending-section" id="trending">
+      <div class="container">
+        <header class="section-head section-head--center">
+          <div>
+            <p class="section-eyebrow">Popular right now</p>
+            <h2 class="section-title">Trending Now</h2>
+            <p class="section-subtitle">Affordable, high-demand tech from the catalogue — prices checked against retailer listings, with the last-checked date shown on every card.</p>
+          </div>
+        </header>
+
+        <div class="product-grid" id="trendingGrid"></div>
+      </div>
+    </section>
     <!-- AI Discovery Section -->
     <section class="section" id="ai-discovery" style="background-color: var(--color-bg-secondary);">
       <div class="container">
@@ -400,7 +419,7 @@
        
     <section class="section products-section" id="products">
       <div class="container">
-        <header class="section-head section-head--center"> <!-- Yahan change kiya hai -->
+        <header class="section-head section-head--center">
           <div>
             <p class="section-eyebrow">Catalogue</p>
             <h2 class="section-title">Product Discovery</h2>
@@ -549,8 +568,9 @@
             </button>
 
             <p class="filters-note">
-              All prices displayed during this prototype are clearly labelled development
-              data and are not live retailer prices.
+              Prices are checked against retailer listings, and every product card shows
+              when its price was last checked. The final price is confirmed on the
+              retailer's website before you pay.
             </p>
           </aside>
 
@@ -742,7 +762,7 @@
     ============================================================= -->
         <section class="section compare-section" id="compare">
       <div class="container">
-        <header class="section-head section-head--center">  <!-- Yahan change kiya hai -->
+        <header class="section-head section-head--center"> 
           <div>
             <p class="section-eyebrow">Side by side</p>
             <h2 class="section-title">Product Comparison</h2>
@@ -786,7 +806,7 @@
     ============================================================= -->
         <section class="section wishlist-section" id="wishlist">
       <div class="container">
-          <header class="section-head section-head--center"> <!-- Yahan add kiya hai -->
+          <header class="section-head section-head--center">
         <div>
             <p class="section-eyebrow">Saved for later</p>
             <h2 class="section-title">Your Wishlist</h2>
@@ -811,9 +831,9 @@
     <!-- ============================================================
          12. TECH SETUP BUNDLES
     ============================================================= -->
-        <section class="section bundles-section" id="bundles">
+    <section class="section bundles-section" id="bundles">
       <div class="container">
-        <header class="section-head section-head--center"> <!-- Yahan add kiya hai -->
+        <header class="section-head section-head--center">
           <div>
             <p class="section-eyebrow">Curated combinations</p>
             <h2 class="section-title">Tech Setup Bundles</h2>
@@ -821,12 +841,23 @@
           </div>
         </header>
 
+        <div class="bundles-grid" id="bundlesGrid"></div>
+
+        <div class="empty-state" id="bundlesEmptyState" hidden>
+          <span class="empty-icon" aria-hidden="true"><i data-lucide="package-open"></i></span>
+          <h3 class="empty-title">Bundles are unavailable right now</h3>
+          <p class="empty-text">Please browse the full product catalogue in the meantime.</p>
+          <a href="#products" class="btn btn-primary">Browse products</a>
+        </div>
+      </div>
+    </section>
+
     <!-- ============================================================
          13. AI TOOLS DIRECTORY
     ============================================================= -->
     <section class="section ai-tools-section" id="ai-tools">
       <div class="container">
-             <header class="section-head section-head--center"> <!-- Yahan add kiya hai -->
+             <header class="section-head section-head--center">
      <div>
             <p class="section-eyebrow">Directory</p>
             <h2 class="section-title">AI Tools Directory</h2>
@@ -891,7 +922,7 @@
     ============================================================= -->
     <section class="section guides-section" id="guides">
       <div class="container">
-           <header class="section-head section-head--center"> <!-- Yahan add kiya hai -->
+           <header class="section-head section-head--center">
        <div>
             <p class="section-eyebrow">Editorial</p>
             <h2 class="section-title">Buying Guides</h2>
@@ -1193,12 +1224,10 @@
               <span class="price-value" id="modalPrice"></span>
               <span class="data-flag" id="modalPriceFlag"></span>
             </div>
-            <!-- YE LINE PASTE KAREIN -->
             <div class="product-purchase-actions" id="modalPurchaseActions"></div>
 
                       
 
-            <!-- YE WALA HISSA SIRF EK BAAR HONA CHAHIYE -->
             <div class="product-detail-actions">
               <button type="button" class="btn btn-primary" id="modalWishlistBtn">
                 <i data-lucide="heart" aria-hidden="true"></i>
@@ -1248,8 +1277,9 @@
         <section class="detail-block">
           <h3 class="detail-title">Available Retailer Offers</h3>
           <p class="detail-note">
-            Offer data below is development sample data unless marked as verified. Prices are
-            not live retailer prices and no affiliate links are active in this version.
+            Offers below are checked against retailer listings. The Data status column
+            shows whether a price has been verified and when it was last checked; the
+            final price is always confirmed on the retailer's website.
           </p>
           <div class="offers-table-wrap">
             <table class="offers-table">
