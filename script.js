@@ -56,7 +56,7 @@ const PRODUCTS = [
     addedOrder: 1,
     image: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=800&q=80&auto=format&fit=crop',
     imageNote: 'Representative image — not the official product photo.',
-    amazonAsin: 'B0HPGSTXX',
+    amazonAsin: 'B0GR1JTFP8',
     amazonUrl: null,
     aliExpressUrl: null,
     specs: {
@@ -1593,7 +1593,7 @@ function setFooterYear() {
    29. Phase 4: Live Price Fetching
    -------------------------------------------------------------------------- */
 async function fetchLivePrices() {
-  const API_URL = 'https://techsania.saniasarwar0007.workers.dev/live-prices'; 
+  const API_URL = 'https://techsania.saniasarwar0007.workers.dev/'; 
   
   try {
     const response = await fetch(API_URL);
