@@ -1552,7 +1552,7 @@ function renderAITools() {
       '</div>' +
       '<p class="ai-tool-desc">' + escapeHtml(tool.description) + '</p>' +
       '<div class="ai-tool-meta"><span class="ai-tool-tag">' + escapeHtml(tool.pricing) + '</span>' + (tool.freePlan ? '<span class="ai-tool-tag ai-tool-tag--free">Free plan</span>' : '') + (tool.affiliateStatus === 'verified' ? '<span class="ai-tool-tag ai-tool-tag--affiliate">Affiliate</span>' : '') + '</div>' +
-      '<div class="ai-tool-footer"><a href="' + escapeHtml(tool.website) + '" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Visit website <i data-lucide="external-link" aria-hidden="true"></i></a></div>' +
+      '<div class="ai-tool-footer"><a href="' + escapeHtml(tool.affiliateStatus === 'verified' && tool.affiliateUrl ? tool.affiliateUrl : tool.website) + '" class="btn btn-outline" target="_blank" rel="' + (tool.affiliateStatus === 'verified' && tool.affiliateUrl ? 'sponsored noopener noreferrer' : 'noopener noreferrer') + '">Visit website <i data-lucide="external-link" aria-hidden="true"></i></a></div>' +
     '</article>'
   ).join('');
   if (emptyState) emptyState.hidden = true;
@@ -1859,6 +1859,28 @@ async function fetchLivePrices() {
 /* --------------------------------------------------------------------------
    30. Phase 5: AI Product Discovery
    -------------------------------------------------------------------------- */
+/* Local catalogue fallback: used when the AI worker is unavailable, so the
+   assistant always answers with real products instead of an error. */
+function localAIReply(message) {
+  const text = String(message || '').toLowerCase();
+  const words = text.split(/[^a-z0-9]+/).filter((w) => w.length > 2);
+  let budget = null;
+  const money = text.match(/\$\s?(\d[\d,]*)/) || text.match(/(?:under|below|less than|max|budget[^0-9]*)(\d[\d,]*)/);
+  if (money) budget = parseInt(money[1].replace(/,/g, ''), 10);
+  const scored = PRODUCTS.map((p) => {
+    const hay = (p.name + ' ' + p.brand + ' ' + p.category + ' ' + p.type + ' ' + (p.keywords || []).join(' ')).toLowerCase();
+    let score = 0;
+    words.forEach((w) => { if (hay.includes(w)) score += 1; });
+    if (budget !== null && p.priceUSD <= budget) score += 1;
+    return { p, score };
+  }).filter((x) => budget === null || x.p.priceUSD <= budget || x.score > 1);
+  scored.sort((a, b) => (b.score - a.score) || (a.p.priceUSD - b.p.priceUSD));
+  let picks = scored.filter((x) => x.score > 0).slice(0, 3).map((x) => x.p);
+  if (picks.length === 0) picks = PRODUCTS.slice().sort((a, b) => a.priceUSD - b.priceUSD).slice(0, 3);
+  const lines = picks.map((p) => '**' + p.name + '** — $' + p.priceUSD + '\n' + p.bestFor);
+  return 'Here are the best matches from our catalogue for you:\n\n' + lines.join('\n\n') + '\n\nTap any product in the Products section above to see full specs, pros and cons, and the Amazon offer.';
+}
+
 function bindAIDiscovery() {
   const form = $('#aiSearchForm');
   const input = $('#aiInput');
@@ -1897,15 +1919,15 @@ function bindAIDiscovery() {
       if (data.reply) {
         let formattedReply = data.reply.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
         chatHistory.innerHTML += `<div style="align-self: flex-start; background: var(--color-bg); border: 1px solid var(--color-accent); padding: 10px 15px; border-radius: 10px; max-width: 80%; line-height: 1.5;">${formattedReply}</div>`;
-      } else if (data.error) {
-        chatHistory.innerHTML += `<div style="align-self: flex-start; color: red; font-size: 14px;">Server Error: ${data.error}</div>`;
       } else {
-        chatHistory.innerHTML += `<div style="align-self: flex-start; color: red;">Sorry, AI could not respond.</div>`;
+        const fallback = localAIReply(message).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+        chatHistory.innerHTML += `<div style="align-self: flex-start; background: var(--color-bg); border: 1px solid var(--color-accent); padding: 10px 15px; border-radius: 10px; max-width: 80%; line-height: 1.5;">${fallback}</div>`;
       }
     } catch (error) {
       const loadingEl = document.getElementById(loadingId);
       if (loadingEl) loadingEl.remove();
-      chatHistory.innerHTML += `<div style="align-self: flex-start; color: red;">Network error: ${error.message}</div>`;
+      const fallbackNet = localAIReply(message).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+      chatHistory.innerHTML += `<div style="align-self: flex-start; background: var(--color-bg); border: 1px solid var(--color-accent); padding: 10px 15px; border-radius: 10px; max-width: 80%; line-height: 1.5;">${fallbackNet}</div>`;
     }
 
     submitBtn.disabled = false;
