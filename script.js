@@ -1898,28 +1898,243 @@ async function fetchLivePrices() {
 /* --------------------------------------------------------------------------
    30. Phase 5: AI Product Discovery
    -------------------------------------------------------------------------- */
-/* Local catalogue fallback: used when the AI worker is unavailable, so the
-   assistant always answers with real products instead of an error. */
-function localAIReply(message) {
-  const text = String(message || '').toLowerCase();
-  const words = text.split(/[^a-z0-9]+/).filter((w) => w.length > 2);
+/* Site brain: a catalogue assistant that lives in this file, so the chat
+   always answers from the site's real data — every product, price and AI
+   tool — even when the AI worker is slow or unavailable. It understands
+   greetings, cheapest/most-expensive questions, budgets, categories,
+   product details, comparisons and AI-tool questions. */
+function brainMoney(n) {
+  return '$' + (Number.isInteger(n) ? String(n) : n.toFixed(2));
+}
+function brainTokens(s) {
+  return String(s || '').toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2);
+}
+/* Distinctive name tokens per product (tokens that appear in only one
+   product's name/brand), so "airtag" or "macbook" identifies one product.
+   Matching is word-based, never raw substring — otherwise "air" inside
+   "airtag" would wrongly match the MacBook Air. */
+const BRAIN_STOP = ['apple', 'amazon', 'with', 'wireless', 'smart', 'inch', 'the', 'and', 'for'];
+function brainWordSet(s) {
+  return new Set(brainTokens(s));
+}
+function brainTokenHit(set, t) {
+  return set.has(t) || set.has(t + 's') || (t.length > 3 && t.endsWith('s') && set.has(t.slice(0, -1)));
+}
+function brainProductKeys(p, all) {
+  const toks = [...new Set(brainTokens(p.name + ' ' + p.brand).filter((t) => !BRAIN_STOP.includes(t)))];
+  const rare = toks.filter((t) => all.filter((q) => brainTokens(q.name + ' ' + q.brand).includes(t)).length === 1);
+  return { toks, rare };
+}
+function brainFindProducts(text) {
+  const set = brainWordSet(text);
+  const found = [];
+  PRODUCTS.forEach((p) => {
+    const keys = brainProductKeys(p, PRODUCTS);
+    const hits = keys.toks.filter((t) => brainTokenHit(set, t)).length;
+    const rareHit = keys.rare.some((t) => brainTokenHit(set, t));
+    if (hits >= 2 || rareHit) found.push(p);
+  });
+  return found;
+}
+const BRAIN_CATEGORIES = [
+  { words: ['laptop', 'notebook', 'macbook', 'ultrabook'], test: (p) => /laptop/i.test(p.category + ' ' + p.type) },
+  { words: ['headphone', 'headphones', 'over-ear', 'over ear'], test: (p) => /headphone/i.test(p.type) || (p.keywords || []).includes('headphones') },
+  { words: ['earbud', 'earbuds', 'earpods', 'airpods', 'in-ear', 'in ear'], test: (p) => /earbud|earpod|airpod/i.test(p.name) || (p.keywords || []).includes('earbuds') },
+  { words: ['speaker', 'echo', 'smart speaker', 'alexa'], test: (p) => /speaker|echo/i.test(p.type + ' ' + p.name) },
+  { words: ['tablet', 'ipad'], test: (p) => /tablet|ipad/i.test(p.type + ' ' + p.name) },
+  { words: ['tracker', 'airtag', 'tracking', 'find my', 'lost'], test: (p) => /track/i.test(p.type + ' ' + p.name) || (p.keywords || []).includes('tracker') },
+  { words: ['streaming', 'fire tv', 'tv stick', 'firestick'], test: (p) => /stream/i.test(p.category + ' ' + p.type + ' ' + p.name) },
+  { words: ['phone', 'iphone', 'smartphone'], test: (p) => /phone/i.test(p.type + ' ' + p.name) },
+  { words: ['watch', 'smartwatch'], test: (p) => /watch/i.test(p.type + ' ' + p.name) },
+  { words: ['gaming', 'console', 'playstation', 'xbox'], test: (p) => /gaming|console/i.test(p.category + ' ' + p.type) },
+  { words: ['camera'], test: (p) => /camera/i.test(p.type + ' ' + p.name) }
+];
+function brainCategory(text) {
+  const set = brainWordSet(text);
+  for (const c of BRAIN_CATEGORIES) {
+    const hit = c.words.some((w) => (w.includes(' ') || w.includes('-')) ? text.includes(w) : brainTokenHit(set, w));
+    if (hit) return PRODUCTS.filter(c.test);
+  }
+  return null;
+}
+const BRAIN_TOOL_NEEDS = [
+  { words: ['video'], cat: 'AI Video Generation' },
+  { words: ['voice', 'audio', 'text to speech', 'narration'], cat: 'AI Voice & Audio' },
+  { words: ['writing', 'write', 'essay', 'grammar'], cat: 'AI Writing' },
+  { words: ['coding', 'code', 'programming', 'developer'], cat: 'AI Coding' },
+  { words: ['image', 'photo', 'art', 'picture', 'drawing'], cat: 'AI Image Generation' },
+  { words: ['design', 'logo', 'ui'], cat: 'AI Design' },
+  { words: ['research', 'search', 'answers'], cat: 'AI Research' },
+  { words: ['automation', 'automate', 'workflow', 'zapier'], cat: 'AI Automation' },
+  { words: ['notes', 'productivity', 'organize'], cat: 'AI Productivity' },
+  { words: ['chatbot', 'chat', 'assistant', 'conversation'], cat: 'AI Chatbots' }
+];
+function brainTools(text, wantsFree) {
+  const set = brainWordSet(text);
+  let list = null;
+  for (const n of BRAIN_TOOL_NEEDS) {
+    const hit = n.words.some((w) => w.includes(' ') ? text.includes(w) : brainTokenHit(set, w));
+    if (hit) { list = AI_TOOLS.filter((t) => t.category === n.cat); break; }
+  }
+  if (!list && /ai tool|ai app|ai software|artificial intelligence/.test(text)) list = AI_TOOLS.slice();
+  if (!list) return null;
+  if (wantsFree) {
+    const free = list.filter((t) => t.freePlan);
+    if (free.length) list = free.concat(list.filter((t) => !t.freePlan));
+  }
+  return list.slice(0, 4);
+}
+function brainProductLine(p) {
+  return '**' + p.name + '** — ' + brainMoney(p.priceUSD) + '\n' + p.bestFor;
+}
+function brainProductDetail(p) {
+  const specs = Object.entries(p.specs || {}).slice(0, 3).map(([k, v]) => k + ': ' + v).join(' · ');
+  const pros = (p.pros || []).slice(0, 3).map((x) => '• ' + x).join('\n');
+  return '**' + p.name + '** — ' + brainMoney(p.priceUSD) + '\n' + p.description + '\n\n**Best for:** ' + p.bestFor + '\n\n**Why people like it:**\n' + pros + (specs ? '\n\n**Key specs:** ' + specs : '') + '\n\nTap "View" on the card below for full specs, pros and cons — or "Amazon" to see the final price and buy.';
+}
+function siteBrain(message) {
+  const raw = String(message || '');
+  const text = ' ' + raw.toLowerCase().replace(/\s+/g, ' ') + ' ';
+  const byPriceAsc = PRODUCTS.slice().sort((a, b) => a.priceUSD - b.priceUSD);
+  const priceNote = '\n\n(Prices are from our catalogue — the final price is always shown on Amazon.)';
+
+  if (/\b(hi|hello|hey|salam|assalam|aoa)\b/.test(text) || text.includes('how are you') || text.includes('how r u')) {
+    return { text: 'Hello! I\'m the TechVault AI assistant — I know every product and AI tool on this site, with real prices.\n\nYou can ask me things like:\n• "What is the cheapest product?"\n• "Show me earbuds under $50"\n• "Compare AirPods Pro 3 vs Beats Solo 4"\n• "Which AI tool is best for video editing?"\n\nWhat are you looking for today?', products: [], tools: [] };
+  }
+  if (/\b(thank|thanks|shukriya)\b/.test(text)) {
+    return { text: 'You\'re welcome! If you need anything else — a price, a comparison, or a recommendation — just ask.', products: [], tools: [] };
+  }
+  if (/\b(bye|goodbye|allah hafiz)\b/.test(text)) {
+    return { text: 'Goodbye, and happy shopping! Come back any time — I\'ll be here to help you compare products and prices.', products: [], tools: [] };
+  }
+
   let budget = null;
-  const money = text.match(/\$\s?(\d[\d,]*)/) || text.match(/(?:under|below|less than|max|budget[^0-9]*)(\d[\d,]*)/);
-  if (money) budget = parseInt(money[1].replace(/,/g, ''), 10);
+  const m1 = text.match(/\$\s?(\d[\d,]*)/);
+  const m2 = text.match(/(?:under|below|less than|max(?:imum)?|up to|within|budget(?: of)?|around|about)\s?\$?\s?(\d[\d,]*)/);
+  if (m1) budget = parseInt(m1[1].replace(/,/g, ''), 10);
+  else if (m2) budget = parseInt(m2[1].replace(/,/g, ''), 10);
+
+  const named = brainFindProducts(text);
+  const inCategory = brainCategory(text);
+  const wantsCheap = /(cheap|cheapest|sasta|lowest|least expensive|most affordable)/.test(text);
+  const wantsPremium = /(most expensive|premium|flagship|high.?end|best quality)/.test(text);
+
+  if (named.length >= 2 || text.includes(' vs ') || text.includes('compare')) {
+    if (named.length >= 2) {
+      const a = named[0], b = named[1];
+      const diff = Math.abs(a.priceUSD - b.priceUSD);
+      const cheaper = a.priceUSD <= b.priceUSD ? a : b;
+      const cmp = '**' + a.name + '** (' + brainMoney(a.priceUSD) + ') vs **' + b.name + '** (' + brainMoney(b.priceUSD) + ')\n\n' +
+        '**' + a.name + '** is best for: ' + a.bestFor + '\nTop points: ' + (a.pros || []).slice(0, 2).join('; ') + '\n\n' +
+        '**' + b.name + '** is best for: ' + b.bestFor + '\nTop points: ' + (b.pros || []).slice(0, 2).join('; ') + '\n\n' +
+        '**' + cheaper.name + '** is ' + brainMoney(diff) + ' cheaper.' + priceNote;
+      return { text: cmp, products: [a, b], tools: [] };
+    }
+  }
+
+  if (wantsCheap) {
+    const pool = (inCategory && inCategory.length ? inCategory : byPriceAsc).slice().sort((a, b) => a.priceUSD - b.priceUSD);
+    const picks = pool.slice(0, 3);
+    return { text: 'Here are the most affordable picks' + (inCategory && inCategory.length ? ' in that category' : ' on our whole site') + ':\n\n' + picks.map(brainProductLine).join('\n\n') + priceNote, products: picks, tools: [] };
+  }
+  if (wantsPremium) {
+    const pool = (inCategory && inCategory.length ? inCategory : PRODUCTS).slice().sort((a, b) => b.priceUSD - a.priceUSD);
+    const picks = pool.slice(0, 3);
+    return { text: 'Here are the premium picks:\n\n' + picks.map(brainProductLine).join('\n\n') + priceNote, products: picks, tools: [] };
+  }
+
+  if (named.length === 1) {
+    const p = named[0];
+    let detail = brainProductDetail(p);
+    if (budget !== null && p.priceUSD > budget) {
+      detail += '\n\nNote: this one is above the ' + brainMoney(budget) + ' budget you mentioned — its current catalogue price is ' + brainMoney(p.priceUSD) + '.';
+    }
+    return { text: detail, products: [p], tools: [] };
+  }
+
+  if (inCategory && inCategory.length) {
+    let pool = inCategory.slice().sort((a, b) => a.priceUSD - b.priceUSD);
+    if (budget !== null) pool = pool.filter((p) => p.priceUSD <= budget);
+    if (pool.length === 0) {
+      const closest = inCategory.slice().sort((a, b) => a.priceUSD - b.priceUSD)[0];
+      return { text: 'Nothing in that category is under ' + brainMoney(budget) + ' right now. The closest option is:\n\n' + brainProductLine(closest) + priceNote, products: [closest], tools: [] };
+    }
+    const picks = pool.slice(0, 4);
+    const intro = budget !== null ? 'Here is what we have in that category under ' + brainMoney(budget) + ':' : 'Here is what we have in that category:';
+    return { text: intro + '\n\n' + picks.map(brainProductLine).join('\n\n') + priceNote, products: picks, tools: [] };
+  }
+
+  const tools = brainTools(text, /\bfree\b/.test(text));
+  if (tools && tools.length) {
+    const lines = tools.map((t) => '**' + t.name + '** (' + t.category + ', ' + t.pricing + ') — ' + t.description);
+    return { text: 'From the AI tools directory on this site:\n\n' + lines.join('\n\n') + '\n\nTap "Visit" under a tool to open it.', products: [], tools };
+  }
+
+  if (/(how to buy|how can i buy|how do i buy|order|shipping|delivery|deliver|payment|pay for)/.test(text)) {
+    return { text: 'Buying is simple:\n\n1. Pick a product and tap **View Details** to see full specs, pros and cons.\n2. Tap the **Amazon** button — you\'ll go to that product\'s Amazon page with the final price.\n3. Complete your purchase on Amazon as usual.\n\nFull honesty: TechVault AI is an Amazon Associate, so if you buy through our links we may earn a small commission — it never changes the price you pay.', products: [], tools: [] };
+  }
+  if (/(what is techvault|about (this|your) (site|website)|who are you|what do you (do|sell))/.test(text)) {
+    return { text: 'TechVault AI is a curated tech store: **' + PRODUCTS.length + ' hand-picked products** (laptops, headphones, earbuds, tablets, smart home and more) plus a directory of **' + AI_TOOLS.length + ' AI tools**. Every product page has full specs, honest pros and cons, and an Amazon offer. Ask me for the cheapest product, a budget pick, or a comparison — I\'ll put the best options right here.', products: byPriceAsc.slice(0, 3), tools: [] };
+  }
+
+  if (budget !== null) {
+    const pool = byPriceAsc.filter((p) => p.priceUSD <= budget);
+    if (pool.length === 0) {
+      const cheapest = byPriceAsc[0];
+      return { text: 'Nothing on the site is under ' + brainMoney(budget) + ' right now. Our cheapest product is:\n\n' + brainProductLine(cheapest) + priceNote, products: [cheapest], tools: [] };
+    }
+    const picks = pool.slice(0, 4);
+    return { text: 'Here are our products under ' + brainMoney(budget) + ':\n\n' + picks.map(brainProductLine).join('\n\n') + priceNote, products: picks, tools: [] };
+  }
+
+  const words = brainTokens(raw);
   const scored = PRODUCTS.map((p) => {
     const hay = (p.name + ' ' + p.brand + ' ' + p.category + ' ' + p.type + ' ' + (p.keywords || []).join(' ')).toLowerCase();
     let score = 0;
     words.forEach((w) => { if (hay.includes(w)) score += 1; });
-    if (budget !== null && p.priceUSD <= budget) score += 1;
     return { p, score };
-  }).filter((x) => budget === null || x.p.priceUSD <= budget || x.score > 1);
-  scored.sort((a, b) => (b.score - a.score) || (a.p.priceUSD - b.p.priceUSD));
-  let picks = scored.filter((x) => x.score > 0).slice(0, 3).map((x) => x.p);
-  if (picks.length === 0) picks = PRODUCTS.slice().sort((a, b) => a.priceUSD - b.priceUSD).slice(0, 3);
-  const lines = picks.map((p) => '**' + p.name + '** — $' + p.priceUSD + '\n' + p.bestFor);
-  return 'Here are the best matches from our catalogue for you:\n\n' + lines.join('\n\n') + '\n\nTap any product in the Products section above to see full specs, pros and cons, and the Amazon offer.';
+  }).filter((x) => x.score > 0).sort((a, b) => b.score - a.score || a.p.priceUSD - b.p.priceUSD);
+  if (scored.length) {
+    const picks = scored.slice(0, 3).map((x) => x.p);
+    return { text: 'Here are the best matches from our catalogue:\n\n' + picks.map(brainProductLine).join('\n\n') + priceNote, products: picks, tools: [] };
+  }
+
+  return { text: 'I couldn\'t find an exact match for that in our catalogue yet — but I can help with prices, comparisons and recommendations. Here are our most affordable products to get you started, or ask me about laptops, headphones, earbuds, tablets, smart home, or AI tools.', products: byPriceAsc.slice(0, 3), tools: [] };
+}
+function localAIReply(message) {
+  return siteBrain(message).text;
+}
+function chatProductCard(p) {
+  const amazon = buildAmazonUrl(p);
+  return '<div style="display:flex;gap:10px;align-items:center;background:var(--color-bg);border:1px solid var(--color-border);border-radius:10px;padding:8px;">' +
+    '<img src="' + escapeHtml(p.image) + '" alt="" style="width:56px;height:56px;object-fit:cover;border-radius:8px;flex:none;">' +
+    '<div style="flex:1;min-width:0;"><div style="font-weight:600;line-height:1.3;">' + escapeHtml(p.name) + '</div>' +
+    '<div style="color:var(--color-accent);font-weight:700;">' + brainMoney(p.priceUSD) + '</div></div>' +
+    '<div style="display:flex;flex-direction:column;gap:6px;flex:none;">' +
+    '<button type="button" class="btn btn-primary" style="padding:6px 12px;font-size:0.85rem;" onclick="openProductModal(\'' + escapeHtml(p.id) + '\')">View</button>' +
+    (amazon ? '<a href="' + escapeHtml(amazon) + '" target="_blank" rel="sponsored noopener noreferrer" class="btn btn-amazon" style="padding:6px 12px;font-size:0.85rem;text-align:center;">Amazon</a>' : '') +
+    '</div></div>';
+}
+function chatToolLine(t) {
+  const url = t.affiliateStatus === 'verified' && t.affiliateUrl ? t.affiliateUrl : t.website;
+  const rel = t.affiliateStatus === 'verified' ? 'sponsored noopener noreferrer' : 'noopener noreferrer';
+  return '<div style="display:flex;gap:10px;align-items:center;background:var(--color-bg);border:1px solid var(--color-border);border-radius:10px;padding:8px 10px;">' +
+    '<div style="flex:1;min-width:0;"><span style="font-weight:600;">' + escapeHtml(t.name) + '</span> <span style="opacity:0.75;font-size:0.85rem;">' + escapeHtml(t.category) + ' · ' + escapeHtml(t.pricing) + '</span></div>' +
+    '<a href="' + escapeHtml(url) + '" target="_blank" rel="' + rel + '" class="btn btn-primary" style="padding:6px 12px;font-size:0.85rem;flex:none;">Visit</a></div>';
+}
+function appendBotAnswer(chatHistory, answer) {
+  const textHtml = escapeHtml(answer.text).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+  let inner = '<div>' + textHtml + '</div>';
+  if (answer.products && answer.products.length) {
+    inner += '<div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">' + answer.products.map(chatProductCard).join('') + '</div>';
+  }
+  if (answer.tools && answer.tools.length) {
+    inner += '<div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">' + answer.tools.map(chatToolLine).join('') + '</div>';
+  }
+  chatHistory.innerHTML += '<div style="align-self: flex-start; background: var(--color-bg); border: 1px solid var(--color-accent); padding: 10px 15px; border-radius: 10px; max-width: 85%; line-height: 1.5;">' + inner + '</div>';
 }
 
+let aiWorkerDown = false;
 function bindAIDiscovery() {
   const form = $('#aiSearchForm');
   const input = $('#aiInput');
@@ -1940,34 +2155,39 @@ function bindAIDiscovery() {
     const loadingId = 'loading-' + Date.now();
     chatHistory.innerHTML += `<div id="${loadingId}" style="align-self: flex-start; background: var(--color-bg); border: 1px solid var(--color-border); padding: 10px 15px; border-radius: 10px; max-width: 80%;">AI is finding the best products...</div>`;
 
-    try {
-      const response = await fetch('https://techsania.saniasarwar0007.workers.dev/ai', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          message: message,
-          products: PRODUCTS.map(p => ({ name: p.name, price: p.priceUSD, specs: p.specs, category: p.category })) 
-        })
-      });
-
-      const data = await response.json();
-      
-      const loadingEl = document.getElementById(loadingId);
-      if (loadingEl) loadingEl.remove();
-
-      if (data.reply) {
-        let formattedReply = data.reply.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
-        chatHistory.innerHTML += `<div style="align-self: flex-start; background: var(--color-bg); border: 1px solid var(--color-accent); padding: 10px 15px; border-radius: 10px; max-width: 80%; line-height: 1.5;">${formattedReply}</div>`;
-      } else {
-        const fallback = localAIReply(message).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
-        chatHistory.innerHTML += `<div style="align-self: flex-start; background: var(--color-bg); border: 1px solid var(--color-accent); padding: 10px 15px; border-radius: 10px; max-width: 80%; line-height: 1.5;">${fallback}</div>`;
+    /* Try the AI worker first, with a 9-second limit. If it is slow or
+       down, the built-in site brain answers instead — and for the rest of
+       this visit the brain answers instantly, so the chat never hangs. */
+    let answer = null;
+    if (!aiWorkerDown) {
+      try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 9000);
+        const response = await fetch('https://techsania.saniasarwar0007.workers.dev/ai', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: ctrl.signal,
+          body: JSON.stringify({
+            message: message,
+            products: PRODUCTS.map(p => ({ name: p.name, price: p.priceUSD, category: p.category, bestFor: p.bestFor })),
+            tools: AI_TOOLS.map(t => ({ name: t.name, category: t.category, pricing: t.pricing }))
+          })
+        });
+        clearTimeout(timer);
+        const data = await response.json();
+        if (data && data.reply) {
+          answer = { text: data.reply, products: brainFindProducts(String(data.reply).toLowerCase()).slice(0, 3), tools: [] };
+        } else {
+          aiWorkerDown = true;
+        }
+      } catch (error) {
+        aiWorkerDown = true;
       }
-    } catch (error) {
-      const loadingEl = document.getElementById(loadingId);
-      if (loadingEl) loadingEl.remove();
-      const fallbackNet = localAIReply(message).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
-      chatHistory.innerHTML += `<div style="align-self: flex-start; background: var(--color-bg); border: 1px solid var(--color-accent); padding: 10px 15px; border-radius: 10px; max-width: 80%; line-height: 1.5;">${fallbackNet}</div>`;
     }
+    if (!answer) answer = siteBrain(message);
+    const loadingEl = document.getElementById(loadingId);
+    if (loadingEl) loadingEl.remove();
+    appendBotAnswer(chatHistory, answer);
 
     submitBtn.disabled = false;
     submitBtn.textContent = 'Ask AI';
