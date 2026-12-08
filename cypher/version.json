@@ -1,5 +1,5 @@
 {
-  "version": "1.2.4",
-  "url": "cypher-update-1.2.4.zip",
-  "notes": "Bolne ka fix: har jawab ke liye naya saaf tareeqa + Windows ka dusra bolne wala backup. Ab console mein 'bola:' likha ayega jab woh bolega, aur rukawat ayi to us ki wajah bhi likhi ayegi. Poora code ek saath."
+  "version": "1.2.5",
+  "url": "cypher-update-1.2.5.zip",
+  "notes": "Dimagh ki khata ab kabhi nahi chhupegi: Cypher khulte hi apne dimagh ka test karke OK ya FAIL wajah ke saath batayega, aur jawab na aye to bol kar bhi batayega. Poora code ek saath."
 }
