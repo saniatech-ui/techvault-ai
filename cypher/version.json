@@ -1,5 +1,5 @@
 {
-  "version": "1.1.1",
-  "url": "cypher-update-1.1.1.zip",
-  "notes": "Nakli mic button hamesha ke liye khatam — ab sirf bolna hai, Stonic ki tarah. Screen ab Cypher ki asal haalat dikhayegi: jab woh sunega to Listening chamkega, aur jo woh sunega woh screen par 'You said' mein likha ayega."
+  "version": "1.1.2",
+  "url": "cypher-update-1.1.2.zip",
+  "notes": "Chat bar hamesha ke liye delete — ab sirf bolna hai, Stonic ki tarah. Neeche wali line bhi gayi. Aur mic ka meter laga diya hai: kaali window mein 'mic level' % mein likha ayega taake pata chale awaaz andar ja rahi hai ya nahi."
 }
