@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
-  "url": "",
-  "notes": "CYPHER v1 tayyar hai. Aane wali behtariyan yahin se khud pohanchengi — koi download nahi karna hoga."
+  "version": "1.1.0",
+  "url": "cypher-update-1.1.0.zip",
+  "notes": "Awaaz ka fix: ab Cypher aap ki awaaz theek se sunega aur jo sunega woh screen par bhi likha ayega. Pehli dafa chalne par behtar sunne wala model download hoga — thoda waqt lagega, ghabrana nahi."
 }
