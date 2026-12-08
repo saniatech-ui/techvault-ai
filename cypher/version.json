@@ -1,5 +1,5 @@
 {
-  "version": "1.2.6",
-  "url": "cypher-update-1.2.6.zip",
-  "notes": "Awaaz ab aaram se bolegi (speed kam kar di). Gemini ki quota khatam ho to Gemma backup models se jawab milega, aur quota ka error naam ke saath nazar ayega."
+  "version": "1.2.7",
+  "url": "cypher-update-1.2.7.zip",
+  "notes": "Do baray fix: (1) Ab Cypher Urdu aur English dono khud pehchanta hai aur nakli tayyar jumle (I am sorry / you are welcome) hukum nahi banenge. (2) Cypher ki awaaz ab Gemini ki asal saaf awaaz hai (robot awaaz sirf backup)."
 }
