@@ -1,5 +1,5 @@
 {
-  "version": "1.2.8",
-  "url": "cypher-update-1.2.8.zip",
-  "notes": "Der wala fix: Cypher ab bolna band hote hi sunna band kar deta hai aur poora jumla ek saath samajhta hai; jawab jumla-dar-jumla bolta hai. Saaf (Gemini) awaaz fail ho to ek retry hogi aur console par wajah likhi jayegi."
+  "version": "1.2.9",
+  "url": "cypher-update-1.2.9.zip",
+  "notes": "Laptop control aa gaya: YouTube aur websites kholna, gana lagana (YouTube par dhoond kar), apps kholna, waqt, note, lock — aur laptop band karna aap ki haan ke baad. Der wala fix aur saaf awaaz ki retry bhi shamil hai."
 }
