@@ -1,5 +1,5 @@
 {
-  "version": "1.2.0",
-  "url": "cypher-update-1.2.0.zip",
-  "notes": "Naya sunne ka nizam, Stonic ki tarah: ek tez wake-scanner sirf 'Hey Cypher' sunta hai (aas-paas ki baat ab kahin nahi likhi jati), aur jagte hi bara model sirf aap ka hukum pehchanta hai. Pehli dafa dono model download honge, thoda waqt lagega."
+  "version": "1.2.1",
+  "url": "cypher-update-1.2.1.zip",
+  "notes": "Naya sunne ka engine (wake-scanner + bara model) AUR golden arrow splashes: jab Cypher bolega, orbit se golden arrows andar/bahar ayenge. Pehli dafa jagane par bara model download hoga, thoda waqt lagega."
 }
