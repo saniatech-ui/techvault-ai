@@ -1,5 +1,5 @@
 {
-  "version": "1.2.3",
-  "url": "cypher-update-1.2.3.zip",
-  "notes": "Hukum wala model wapas 'base' — ye pehle se aap ke laptop mein hai, koi download nahi, koi intezar nahi. Poora code ek saath bheja hai."
+  "version": "1.2.4",
+  "url": "cypher-update-1.2.4.zip",
+  "notes": "Bolne ka fix: har jawab ke liye naya saaf tareeqa + Windows ka dusra bolne wala backup. Ab console mein 'bola:' likha ayega jab woh bolega, aur rukawat ayi to us ki wajah bhi likhi ayegi. Poora code ek saath."
 }
