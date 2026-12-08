@@ -1,5 +1,5 @@
 {
-  "version": "1.2.7",
-  "url": "cypher-update-1.2.7.zip",
-  "notes": "Do baray fix: (1) Ab Cypher Urdu aur English dono khud pehchanta hai aur nakli tayyar jumle (I am sorry / you are welcome) hukum nahi banenge. (2) Cypher ki awaaz ab Gemini ki asal saaf awaaz hai (robot awaaz sirf backup)."
+  "version": "1.2.8",
+  "url": "cypher-update-1.2.8.zip",
+  "notes": "Der wala fix: Cypher ab bolna band hote hi sunna band kar deta hai aur poora jumla ek saath samajhta hai; jawab jumla-dar-jumla bolta hai. Saaf (Gemini) awaaz fail ho to ek retry hogi aur console par wajah likhi jayegi."
 }
