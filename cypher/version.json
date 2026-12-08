@@ -1,5 +1,5 @@
 {
-  "version": "1.2.5",
-  "url": "cypher-update-1.2.5.zip",
-  "notes": "Dimagh ki khata ab kabhi nahi chhupegi: Cypher khulte hi apne dimagh ka test karke OK ya FAIL wajah ke saath batayega, aur jawab na aye to bol kar bhi batayega. Poora code ek saath."
+  "version": "1.2.6",
+  "url": "cypher-update-1.2.6.zip",
+  "notes": "Awaaz ab aaram se bolegi (speed kam kar di). Gemini ki quota khatam ho to Gemma backup models se jawab milega, aur quota ka error naam ke saath nazar ayega."
 }
