@@ -1,1 +1,5 @@
-{ "version": "1.4.0", "url": "cypher-update-1.4.0.zip", "notes": "Naya dashboard design — saari nakli/fazool cheezein delete, sirf asal settings aur asal haalat; Settings mein alag Update button wala hisa" }
+{
+  "version": "1.5.0",
+  "url": "cypher-update-1.5.0.zip",
+  "notes": "Apna local brain (Ollama) jud gaya hai — internet fail ho to Cypher laptop ke andar wale dimagh se jawab dega; is ke liye laptop par Ollama aur model hona chahiye (uska step alag se diya jayega)."
+}
