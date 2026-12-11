@@ -1,5 +1,1 @@
-{
-  "version": "1.5.0",
-  "url": "cypher-update-1.5.0.zip",
-  "notes": "Apna local brain (Ollama) jud gaya hai — internet fail ho to Cypher laptop ke andar wale dimagh se jawab dega; is ke liye laptop par Ollama aur model hona chahiye (uska step alag se diya jayega)."
-}
+{"version":"1.6.0","url":"cypher-update-1.6.0.zip","notes":"Naya dimagh system: Groq, OpenRouter, Gemini aur local dimagh ki line. Settings mein Dimagh ki Keys mein apni keys dalen."}
