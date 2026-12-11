@@ -1,1 +1,1 @@
-{"version":"1.7.3","url":"cypher-update-1.7.3.zip","notes":"Speech recognition fixed: auto language, gibberish detection, echo guard."}
+{"version":"1.7.4","url":"cypher-update-1.7.4.zip","notes":"Microphone device selection, test button, stronger gain."}
