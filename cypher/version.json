@@ -1,1 +1,1 @@
-{"version":"1.8.5","url":"cypher-update-1.8.5.zip","notes":"Listening rebuilt: command after wake is captured live."}
+{"version":"1.8.6","url":"cypher-update-1.8.6.zip","notes":"Echo guard no longer blocks listening."}
