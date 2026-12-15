@@ -824,7 +824,7 @@ function saveCurrency() { try { localStorage.setItem(STORAGE_KEYS.currency, stat
    "air-pods" and "airpods" all match "AirPods"; every query word must
    match (token matching), with common aliases for product types. */
 const SEARCH_ALIASES = {
-  airpods: ['airpods'], airpod: ['airpods'],
+  airpods: ['airpods','earbuds'], airpod: ['airpods','earbuds'],
   earbuds: ['earbuds', 'airpods', 'earpods'], earbud: ['earbuds', 'airpods', 'earpods'],
   earpods: ['earpods', 'earbuds'], earpod: ['earpods', 'earbuds'],
   pendrive: ['pendrive', 'flashdrive', 'usbdrive'], pendrives: ['pendrive', 'flashdrive', 'usbdrive'],
@@ -837,7 +837,9 @@ const SEARCH_ALIASES = {
   phone: ['phone', 'iphone', 'smartphone'], smartphone: ['smartphone', 'phone', 'iphone'],
   watch: ['watch', 'smartwatch'], smartwatch: ['smartwatch', 'watch'],
   tablet: ['tablet', 'ipad'], ipad: ['ipad', 'tablet'],
-  tv: ['tv', 'television', 'streaming'], television: ['television', 'tv']
+  tv: ['tv', 'television', 'streaming'], television: ['television', 'tv'],
+  powerbank: ['powerbank'], powerbanks: ['powerbank'],
+  keycaps: ['keycaps','keycap'], hub: ['hub'], stand: ['stand']
 };
 function normalizeSearchText(s) {
   return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
@@ -847,6 +849,7 @@ function searchMatches(query, haystackText) {
   const whole = normalizeSearchText(query);
   if (!whole) return true;
   if (haystack.includes(whole)) return true;
+  if ((SEARCH_ALIASES[whole] || []).some((a) => haystack.includes(a))) return true;
   const tokens = String(query || '').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
   return tokens.every((token) => {
     if (haystack.includes(token)) return true;
@@ -950,21 +953,37 @@ function productCardHTML(product) {
   );
 }
 
+/* AliExpress picks are static cards; main search filters them too. */
+function filterAliExpressPicks() {
+  const section = document.getElementById('aliexpress-picks');
+  if (!section) return 0;
+  const query = (state.filters.search || '').trim();
+  let shown = 0;
+  section.querySelectorAll('.ali-card').forEach((card) => {
+    const match = !query || searchMatches(query, card.textContent + ' AliExpress budget');
+    card.hidden = !match;
+    if (match) shown++;
+  });
+  section.hidden = Boolean(query) && shown === 0;
+  return query ? shown : 0;
+}
 function renderProducts() {
   const grid = $('#productGrid');
   const resultsCount = $('#resultsCount');
   const emptyState = $('#productEmptyState');
   if (!grid) return;
   const filtered = sortProducts(getFilteredProducts());
+  const aliShown = filterAliExpressPicks();
+  const total = filtered.length + aliShown;
   if (filtered.length === 0) {
     grid.innerHTML = '';
-    if (emptyState) emptyState.hidden = false;
+    if (emptyState) emptyState.hidden = aliShown > 0;
   } else {
     grid.innerHTML = filtered.map(productCardHTML).join('');
     if (emptyState) emptyState.hidden = true;
   }
   if (resultsCount) {
-    resultsCount.textContent = filtered.length === 1 ? '1 product found' : filtered.length + ' products found';
+    resultsCount.textContent = total === 1 ? '1 product found' : total + ' products found';
   }
   refreshIcons();
   updateCategoryCounts();
