@@ -1404,6 +1404,9 @@ p { line-height: 1.65; }
   display: none;
 }
 
+/* Hidden elements must never show, whatever display a component sets */
+[hidden] { display: none !important; }
+
 .empty-icon {
   display: inline-flex;
   align-items: center;
@@ -3204,4 +3207,12 @@ p { line-height: 1.65; }
   justify-content: center;
   gap: 0.5rem;
   cursor: not-allowed;
+}
+.bundle-buy-link {
+  display: inline-block;
+  margin-left: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-accent, #b8860b);
+  text-decoration: underline;
 }
