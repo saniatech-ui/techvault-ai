@@ -820,6 +820,42 @@ function saveCurrency() { try { localStorage.setItem(STORAGE_KEYS.currency, stat
 /* --------------------------------------------------------------------------
    9. Filtering and sorting
    -------------------------------------------------------------------------- */
+/* Search matching: ignore case, spaces and punctuation so "air pods",
+   "air-pods" and "airpods" all match "AirPods"; every query word must
+   match (token matching), with common aliases for product types. */
+const SEARCH_ALIASES = {
+  airpods: ['airpods'], airpod: ['airpods'],
+  earbuds: ['earbuds', 'airpods', 'earpods'], earbud: ['earbuds', 'airpods', 'earpods'],
+  earpods: ['earpods', 'earbuds'], earpod: ['earpods', 'earbuds'],
+  pendrive: ['pendrive', 'flashdrive', 'usbdrive'], pendrives: ['pendrive', 'flashdrive', 'usbdrive'],
+  flashdrive: ['flashdrive', 'pendrive', 'usbdrive'],
+  charger: ['charger', 'charging', 'poweradapter'], chargers: ['charger', 'charging'],
+  headphones: ['headphones', 'headset'], headphone: ['headphones', 'headset'],
+  mouse: ['mouse', 'mice'], mice: ['mice', 'mouse'],
+  speaker: ['speaker', 'speakers'], speakers: ['speakers', 'speaker'],
+  laptop: ['laptop', 'notebook', 'macbook'], notebook: ['notebook', 'laptop'],
+  phone: ['phone', 'iphone', 'smartphone'], smartphone: ['smartphone', 'phone', 'iphone'],
+  watch: ['watch', 'smartwatch'], smartwatch: ['smartwatch', 'watch'],
+  tablet: ['tablet', 'ipad'], ipad: ['ipad', 'tablet'],
+  tv: ['tv', 'television', 'streaming'], television: ['television', 'tv']
+};
+function normalizeSearchText(s) {
+  return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+}
+function searchMatches(query, haystackText) {
+  const haystack = normalizeSearchText(haystackText);
+  const whole = normalizeSearchText(query);
+  if (!whole) return true;
+  if (haystack.includes(whole)) return true;
+  const tokens = String(query || '').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  return tokens.every((token) => {
+    if (haystack.includes(token)) return true;
+    const singular = token.length > 3 && token.endsWith('s') ? token.slice(0, -1) : token;
+    if (haystack.includes(singular)) return true;
+    const aliases = SEARCH_ALIASES[token] || SEARCH_ALIASES[singular] || [];
+    return aliases.some((alias) => haystack.includes(alias));
+  });
+}
 function getFilteredProducts() {
   const f = state.filters;
   const search = f.search.trim().toLowerCase();
@@ -834,8 +870,8 @@ function getFilteredProducts() {
     if (f.retailer !== 'all') { if (!product.offers.some((o) => o.retailer === f.retailer)) return false; }
     if (f.availability !== 'all') { if (!product.offers.some((o) => o.availability === f.availability)) return false; }
     if (search) {
-      const haystack = [product.name, product.brand, product.category, product.type, ...(product.keywords || [])].join(' ').toLowerCase();
-      if (!haystack.includes(search)) return false;
+      const haystack = [product.name, product.brand, product.category, product.type, product.description || '', ...(product.keywords || []), ...(product.highlights || [])].join(' ');
+      if (!searchMatches(search, haystack)) return false;
     }
     return true;
   });
