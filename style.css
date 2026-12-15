@@ -3225,6 +3225,7 @@ p { line-height: 1.65; }
 .ali-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-5); }
 .ali-card { display: flex; flex-direction: column; gap: 0.6rem; padding: var(--space-5); background: #ffffff; border: 1px solid rgba(212,175,55,.45); border-radius: var(--radius-md); transition: box-shadow var(--transition-base), transform var(--transition-base); }
 .ali-card:hover { box-shadow: 0 12px 32px rgba(0,0,0,.35); transform: translateY(-2px); }
+.ali-img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: calc(var(--radius-md) - 4px); background: #f1f5f9; }
 .ali-card-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
 .ali-retailer { font-size: .72rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #b45309; }
 .ali-title { font-size: 1rem; line-height: 1.35; color: #0f172a; }
