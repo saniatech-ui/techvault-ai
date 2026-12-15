@@ -1395,7 +1395,7 @@ function renderCompare() {
     '<td><div class="compare-actions"><button type="button" class="btn btn-primary btn-sm" data-view-product="' + escapeHtml(p.id) + '">View Details</button></div></td>'
   ).join('') + '</tr>';
 
-  wrap.innerHTML = '<table class="compare-table"><caption class="sr-only">Product comparison</caption><thead><tr><th scope="col" aria-label="Specification"></th>' + headerCells + '</tr></thead><tbody>' + priceRow + specRows + actionsRow + '</tbody></table>';
+  wrap.innerHTML = '<p class="compare-saved-note">Your saved comparison — stored in this browser. Use “Clear comparison” above to start fresh with different products.</p><table class="compare-table"><caption class="sr-only">Product comparison</caption><thead><tr><th scope="col" aria-label="Specification"></th>' + headerCells + '</tr></thead><tbody>' + priceRow + specRows + actionsRow + '</tbody></table>';
   wrap.hidden = false;
   emptyState.hidden = true;
   refreshIcons();
@@ -1582,98 +1582,295 @@ function bindModalCloseHandlers() {
 }
 
 /* --------------------------------------------------------------------------
-   19. Setup finder
+   19. Setup finder — recommendation engine
+   Picks genuinely vary by purpose, budget, setup type and experience level.
+   Pool: Amazon catalogue (PRODUCTS) + AliExpress budget picks (below, prices
+   checked 15 Dec 2026, may change) + AI tools for software setups.
    -------------------------------------------------------------------------- */
-const PURPOSE_CATEGORIES = {
-  study: ['Laptops', 'Keyboards & Mice'],
-  programming: ['Laptops', 'Monitors', 'Keyboards & Mice'],
-  ai: ['Laptops'],
-  gaming: ['Laptops', 'Gaming Accessories'],
-  video: ['Laptops', 'Monitors'],
-  content: ['Laptops', 'Headphones & Audio', 'Monitors'],
-  office: ['Laptops', 'Monitors', 'Keyboards & Mice', 'Headphones & Audio'],
-  general: ['Laptops', 'Keyboards & Mice', 'Headphones & Audio', 'Monitors']
+const FINDER_LABELS = {
+  purpose: { study: 'University / Study', programming: 'Programming', ai: 'AI / Machine Learning', gaming: 'Gaming', video: 'Video Editing', content: 'Content Creation', office: 'Office / Business', general: 'General Use' },
+  type: { laptop: 'Laptop', desktop: 'Desktop PC', desk: 'Complete Desk Setup', accessories: 'Accessories', software: 'Software / AI Tools' },
+  budget: { 'under-500': 'Under $500', '500-1000': '$500 – $1,000', '1000-2000': '$1,000 – $2,000', '2000-3500': '$2,000 – $3,500', '3500-plus': '$3,500 and above' },
+  level: { beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced', professional: 'Professional' }
 };
-const TYPE_CATEGORIES = {
-  laptop: ['Laptops'],
-  desktop: ['PC Components', 'Monitors'],
-  desk: ['Monitors', 'Keyboards & Mice', 'Headphones & Audio', 'Desk Setup'],
-  accessories: ['Keyboards & Mice', 'Headphones & Audio', 'Monitors', 'Gaming Accessories'],
-  software: []
+const FINDER_BUDGET_MIN = { 'under-500': 0, '500-1000': 500, '1000-2000': 1000, '2000-3500': 2000, '3500-plus': 3500 };
+
+/* role + purpose fit (0-10) + tier (1 budget, 2 mid, 3 premium) per item */
+const FINDER_META = {
+  'macbook-air-m5':        { role: 'laptop',   tier: 3, fit: { study: 9, programming: 10, ai: 5, gaming: 2, video: 6, content: 8, office: 9, general: 8 } },
+  'asus-rog-zephyrus-g14': { role: 'laptop',   tier: 3, fit: { study: 4, programming: 8, ai: 9, gaming: 10, video: 9, content: 9, office: 5, general: 5 } },
+  'apple-ipad-a16':        { role: 'tablet',   tier: 2, fit: { study: 10, programming: 3, ai: 3, gaming: 5, video: 5, content: 8, office: 6, general: 8 } },
+  'dell-ultrasharp-u2723qe': { role: 'monitor', tier: 2, fit: { study: 6, programming: 9, ai: 7, gaming: 6, video: 9, content: 8, office: 9, general: 7 } },
+  'keychron-k8-pro':       { role: 'keyboard', tier: 2, fit: { study: 7, programming: 9, ai: 7, gaming: 6, video: 6, content: 7, office: 8, general: 7 } },
+  'logitech-mx-master-4':  { role: 'mouse',    tier: 2, fit: { study: 6, programming: 8, ai: 7, gaming: 3, video: 8, content: 8, office: 9, general: 7 } },
+  'sony-wh1000xm5':        { role: 'audio',    tier: 3, fit: { study: 8, programming: 7, ai: 6, gaming: 6, video: 8, content: 9, office: 8, general: 8 } },
+  'apple-airpods-pro-3':   { role: 'earbuds',  tier: 2, fit: { study: 8, programming: 6, ai: 5, gaming: 5, video: 6, content: 7, office: 8, general: 9 } },
+  'beats-solo-4':          { role: 'audio',    tier: 2, fit: { study: 7, programming: 5, ai: 4, gaming: 6, video: 6, content: 7, office: 6, general: 8 } },
+  'apple-earpods-usbc':    { role: 'earbuds',  tier: 1, fit: { study: 8, programming: 5, ai: 4, gaming: 4, video: 5, content: 5, office: 7, general: 8 } },
+  'amazon-echo-dot-5':     { role: 'smart',    tier: 1, fit: { study: 6, programming: 4, ai: 5, gaming: 4, video: 4, content: 5, office: 6, general: 8 } },
+  'fire-tv-stick-hd-2026': { role: 'tv',       tier: 1, fit: { study: 3, programming: 2, ai: 2, gaming: 5, video: 5, content: 6, office: 2, general: 9 } },
+  'apple-airtag-2':        { role: 'tracker',  tier: 1, fit: { study: 6, programming: 3, ai: 2, gaming: 2, video: 3, content: 4, office: 5, general: 7 } }
 };
-const TYPE_REASONS = {
-  Laptops: 'Portable performance that matches your workflow.',
-  'Keyboards & Mice': 'Comfortable input gear for long sessions.',
-  'Headphones & Audio': 'Audio gear for focus, calls, and entertainment.',
-  Monitors: 'More screen space for productivity and focus.',
-  'Gaming Accessories': 'Gear tuned for interactive play.',
-  'PC Components': 'Desktop-class components for heavier workloads.',
-  'Desk Setup': 'Desk essentials that improve comfort.'
+
+/* AliExpress budget picks — same items/links as the Budget Desk Picks section.
+   Prices in PKR as checked 15 Dec 2026; USD is approximate (PKR / 278). */
+const FINDER_ALI = [
+  { id: 'ali-laptop-stand', name: 'Folding Adjustable Aluminum Laptop Stand', pricePKR: 1534, url: 'https://s.click.aliexpress.com/e/_c3Uq9viZ', image: 'https://ae01.alicdn.com/kf/H8d8d960f5dab4a5aa71bbff83300831bp/Aluminum-Alloy-Laptop-Holder-Stand-Adjustable-Foldable-Portable-for-Notebook-Computer-Bracket-Lifting-Cooling-Holder-Non.jpg', role: 'stand', tier: 1, fit: { study: 8, programming: 9, ai: 7, gaming: 5, video: 7, content: 7, office: 8, general: 6 } },
+  { id: 'ali-usbc-hub', name: 'USB-C Hub 7-in-1 with 4K HDMI', pricePKR: 2566, url: 'https://s.click.aliexpress.com/e/_c3YGJcTn', image: 'https://ae-pic-a1.aliexpress-media.com/kf/S08f2141d5b07423fabec5516ecc9e044e.jpg', role: 'hub', tier: 1, fit: { study: 7, programming: 9, ai: 7, gaming: 5, video: 8, content: 8, office: 8, general: 6 } },
+  { id: 'ali-keycaps', name: 'Gradient Side-Print PBT Keycaps Full Set', pricePKR: 3192, url: 'https://s.click.aliexpress.com/e/_c2yVji6H', image: 'https://ae-pic-a1.aliexpress-media.com/kf/S0ca3175be59a4007adead263bc6bc094n.jpg', role: 'keycaps', tier: 1, fit: { study: 5, programming: 7, ai: 5, gaming: 8, video: 4, content: 6, office: 5, general: 5 } },
+  { id: 'ali-monitor-light', name: '50cm Monitor Light Bar', pricePKR: 6506, url: 'https://s.click.aliexpress.com/e/_c3xz3qPf', image: 'https://ae-pic-a1.aliexpress-media.com/kf/S4e9b96bce06d4eddb0d0a6a24b67f036n.jpg', role: 'light', tier: 1, fit: { study: 9, programming: 8, ai: 7, gaming: 6, video: 6, content: 7, office: 8, general: 6 } },
+  { id: 'ali-cable-organizer', name: 'USB Cable Storage Organizer Box', pricePKR: 736, url: 'https://s.click.aliexpress.com/e/_c3DJitOt', image: 'https://ae04.alicdn.com/kf/Hd8d837a4de9e4804a094cd5285db46c38.jpg', role: 'organizer', tier: 1, fit: { study: 6, programming: 6, ai: 5, gaming: 5, video: 5, content: 6, office: 7, general: 6 } },
+  { id: 'ali-wireless-mouse', name: 'Wireless Bluetooth Mouse with Display', pricePKR: 3489, url: 'https://s.click.aliexpress.com/e/_c3JdUU7J', image: 'https://ae01.alicdn.com/kf/Sef21d6601eed4f7d997122f272f11c79L.jpg', role: 'mouse', tier: 1, fit: { study: 8, programming: 7, ai: 6, gaming: 4, video: 6, content: 6, office: 8, general: 8 } },
+  { id: 'ali-charger', name: 'UGREEN 65W GaN Fast Charger', pricePKR: 9545, url: 'https://s.click.aliexpress.com/e/_c4dJEgV7', image: 'https://ae-pic-a1.aliexpress-media.com/kf/S2d83bd65792d42f5a7eb5f4bf325093ez.jpg', role: 'charger', tier: 1, fit: { study: 8, programming: 8, ai: 7, gaming: 6, video: 7, content: 8, office: 8, general: 8 } },
+  { id: 'ali-flash-drive', name: 'JASTER 2-in-1 USB Flash Drive 128GB', pricePKR: 3573, url: 'https://s.click.aliexpress.com/e/_c31QU2hL', image: 'https://ae01.alicdn.com/kf/Se92795ea8de24760bdbe8985f475aa5bA.jpg', role: 'storage', tier: 1, fit: { study: 9, programming: 7, ai: 6, gaming: 5, video: 8, content: 8, office: 7, general: 7 } },
+  { id: 'ali-speaker', name: 'Waterproof Bluetooth Speaker', pricePKR: 1410, url: 'https://s.click.aliexpress.com/e/_c32NSZAt', image: 'https://ae01.alicdn.com/kf/S0ee58ed7bf764ca986d1ac8fd8a310f9Q.jpg', role: 'speaker', tier: 1, fit: { study: 5, programming: 3, ai: 3, gaming: 6, video: 5, content: 6, office: 4, general: 8 } },
+  { id: 'ali-gaming-mouse', name: 'NexusClick Wireless Gaming Mouse', pricePKR: 3418, url: 'https://s.click.aliexpress.com/e/_c3JIoxe1', image: 'https://ae-pic-a1.aliexpress-media.com/kf/Saba936fbd8da4b2db41dc923b65beab0V.jpeg', role: 'mouse', tier: 1, fit: { study: 4, programming: 5, ai: 4, gaming: 10, video: 4, content: 5, office: 4, general: 5 } },
+  { id: 'ali-earbuds', name: 'Lenovo LP75 Wireless Earbuds', pricePKR: 4322, url: 'https://s.click.aliexpress.com/e/_c3iJ9GwN', image: 'https://ae-pic-a1.aliexpress-media.com/kf/S69314da165114ce2b8c11234aeb02395C.png', role: 'earbuds', tier: 1, fit: { study: 8, programming: 5, ai: 4, gaming: 6, video: 5, content: 6, office: 7, general: 8 } },
+  { id: 'ali-power-bank', name: 'Baseus 45W Mini Power Bank 10000mAh', pricePKR: 11052, url: 'https://s.click.aliexpress.com/e/_c3gz2RzR', image: 'https://ae-pic-a1.aliexpress-media.com/kf/S3f2f7fdbbb044527a7a69ad9d1ee73abv.jpg', role: 'powerbank', tier: 1, fit: { study: 8, programming: 6, ai: 5, gaming: 6, video: 7, content: 8, office: 7, general: 8 } }
+];
+
+/* AI tools by purpose, best first (ids from AI_TOOLS) */
+const FINDER_TOOLS = {
+  study: ['perplexity', 'chatgpt', 'grammarly', 'gemini'],
+  programming: ['cursor', 'copilot', 'claude', 'chatgpt'],
+  ai: ['chatgpt', 'claude', 'gemini', 'perplexity'],
+  gaming: ['chatgpt', 'gemini', 'elevenlabs', 'runway'],
+  video: ['runway', 'elevenlabs', 'chatgpt', 'midjourney'],
+  content: ['chatgpt', 'elevenlabs', 'midjourney', 'grammarly'],
+  office: ['chatgpt', 'zapier', 'grammarly', 'claude'],
+  general: ['chatgpt', 'gemini', 'grammarly', 'perplexity']
 };
+const FINDER_TOOL_REASONS = {
+  chatgpt: 'Everyday assistant for questions, writing and problem-solving.',
+  claude: 'Strong at long documents, reasoning and careful writing.',
+  gemini: 'Multimodal help that fits Google-based study and work.',
+  copilot: 'Code completions and chat inside your editor while you program.',
+  cursor: 'AI-first editor that understands your whole codebase.',
+  midjourney: 'High-quality AI images for thumbnails, posts and designs.',
+  runway: 'AI video generation and editing for clips and content.',
+  grammarly: 'Fixes grammar and tone in assignments, emails and posts.',
+  perplexity: 'Research answers with citations — ideal for study topics.',
+  zapier: 'Automates repetitive office tasks between your apps.',
+  elevenlabs: 'Natural AI voice-overs for videos and content.'
+};
+
+/* What each setup type is built from, in priority order */
+const FINDER_PLANS = {
+  laptop: [['laptop', 'tablet'], ['mouse', 'keyboard'], ['audio', 'earbuds'], ['stand', 'hub', 'charger']],
+  desktop: [['monitor'], ['keyboard', 'keycaps'], ['mouse'], ['audio', 'light', 'speaker']],
+  desk: [['monitor'], ['keyboard'], ['mouse'], ['audio', 'light', 'stand', 'organizer']],
+  accessories: null /* purpose-driven, see below */
+};
+const FINDER_ACCESSORY_ROLES = {
+  study: ['light', 'earbuds', 'storage', 'stand', 'powerbank', 'charger'],
+  programming: ['keyboard', 'mouse', 'hub', 'stand', 'light', 'keycaps'],
+  ai: ['hub', 'storage', 'keyboard', 'mouse', 'charger', 'stand'],
+  gaming: ['mouse', 'keycaps', 'audio', 'earbuds', 'speaker', 'light'],
+  video: ['storage', 'audio', 'hub', 'monitor', 'charger', 'powerbank'],
+  content: ['audio', 'earbuds', 'storage', 'powerbank', 'charger', 'speaker'],
+  office: ['mouse', 'keyboard', 'hub', 'organizer', 'earbuds', 'light'],
+  general: ['earbuds', 'speaker', 'smart', 'tv', 'tracker', 'powerbank']
+};
+
+const FINDER_ROLE_REASONS = {
+  laptop: { programming: 'Your main machine for coding — fast, quiet and portable.', gaming: 'Dedicated GPU power for smooth, high-refresh gaming.', ai: 'GPU performance for local AI experiments and training.', video: 'Powerful enough for smooth timeline editing and exports.', content: 'Handles editing, design and publishing in one machine.', study: 'Light, long battery life — built for classes and coursework.', office: 'Reliable all-day performance for work and meetings.', general: 'A balanced everyday laptop for work and entertainment.' },
+  tablet: { study: 'Notes, reading and classes in a light, affordable device.', general: 'Great for reading, video and everyday tasks.', content: 'Sketching, notes and content planning on the go.' },
+  monitor: { programming: 'A second 4K screen means code and docs side by side.', video: 'Colour-accurate 4K for editing timelines and previews.', office: 'More screen space for documents, sheets and calls.', gaming: 'A bigger, sharper display for immersive play.' },
+  keyboard: { programming: 'Comfortable mechanical keys for long coding sessions.', office: 'Comfortable typing for documents and email all day.', gaming: 'Responsive keys that keep up with fast play.' },
+  mouse: { gaming: 'Lightweight, low-latency control made for gaming.', office: 'Ergonomic precision for documents and spreadsheets.', programming: 'Precise, comfortable control through long sessions.', video: 'Fine control for timeline scrubbing and edits.' },
+  audio: { content: 'Noise cancelling and clear sound for creating and reviewing content.', study: 'Noise cancelling helps you focus in busy places.', office: 'Clear calls and focus in a noisy room.', gaming: 'Immersive sound so you hear every detail.' },
+  earbuds: { study: 'Lectures, calls and focus without bulky headphones.', general: 'Everyday music and calls, anywhere.', office: 'Quick calls and focus between meetings.' },
+  stand: { programming: 'Raises your laptop to eye level — better posture while coding.', study: 'Better posture for long study sessions at your desk.' },
+  hub: { programming: 'Extra ports and HDMI for monitors and devices.', video: 'Connect drives, cards and a display with one cable.', content: 'One cable for your display, drives and accessories.' },
+  light: { study: 'Eye-friendly desk light for late-night study.', programming: 'Reduces eye strain during long screen sessions.' },
+  keycaps: { gaming: 'A fresh gaming look and feel for your keyboard.', programming: 'Side-printed keys that look great on a coding desk.' },
+  organizer: { office: 'Keeps chargers and cables tidy on your desk.' },
+  charger: { study: 'One fast charger for laptop, tablet and phone.', general: 'Fast charging for all your devices in one brick.' },
+  storage: { study: 'Carry assignments and files between home and university.', video: 'Move large video files quickly between devices.', content: 'Backup and transfer your content files easily.' },
+  speaker: { general: 'Room-filling sound for music and movies.', gaming: 'Loud, fun sound for casual gaming sessions.' },
+  powerbank: { study: 'Backup power for long days on campus.', content: 'Keep cameras and phones charged while creating.' },
+  smart: { general: 'Voice control, music and smart-home help at home.' },
+  tv: { general: 'Turn any TV into a smart streaming TV.' },
+  tracker: { study: 'Keep track of your bag, keys and luggage.', general: 'Find your keys, bag or luggage in seconds.' }
+};
+
+function finderPool() {
+  const amazon = PRODUCTS.filter((p) => FINDER_META[p.id]).map((p) => {
+    const meta = FINDER_META[p.id];
+    return { id: p.id, name: p.name, image: p.image, priceUSD: p.priceUSD, pricePKR: null, retailer: 'Amazon', role: meta.role, tier: meta.tier, fit: meta.fit, product: p };
+  });
+  const ali = FINDER_ALI.map((a) => ({
+    id: a.id, name: a.name, image: a.image, priceUSD: a.pricePKR / 278, pricePKR: a.pricePKR,
+    retailer: 'AliExpress', role: a.role, tier: a.tier, fit: a.fit, url: a.url
+  }));
+  return amazon.concat(ali);
+}
+
+function finderScore(item, values, remaining) {
+  const fit = (item.fit && item.fit[values.purpose]) || 3;
+  let score = fit * 3;
+  const targetTier = { beginner: 1, intermediate: 2, advanced: 3, professional: 3 }[values.level] || 2;
+  score -= Math.abs(item.tier - targetTier) * 2;
+  /* Budget awareness: prefer items that leave room for the rest of the setup */
+  if (isFinite(remaining) && remaining > 0) {
+    const share = item.priceUSD / remaining;
+    if (share > 1) score -= 25;            /* does not fit what is left */
+    else if (share > 0.85) score -= 4;     /* eats almost everything */
+    else if (share >= 0.25) score += 2;    /* meaningful part of the budget */
+  }
+  /* Low budgets and accessory setups lean on AliExpress value picks */
+  if (item.retailer === 'AliExpress' && (values.budget === 'under-500' || values.type === 'accessories')) score += 3;
+  return score;
+}
+
+function finderReason(item, values) {
+  const byRole = FINDER_ROLE_REASONS[item.role] || {};
+  let reason = byRole[values.purpose] || byRole.general || 'A practical pick for your setup.';
+  if (item.retailer === 'AliExpress') reason += ' Budget-friendly AliExpress pick.';
+  else if (item.tier === 3 && (values.level === 'advanced' || values.level === 'professional')) reason += ' Premium tier, matched to your experience level.';
+  else if (item.tier === 1 && values.level === 'beginner') reason += ' Simple and affordable for getting started.';
+  return reason;
+}
 
 function runFinder(values) {
-  const { purpose, budget, type, level } = values;
-  if (type === 'software') {
-    return { message: 'Software and AI tool recommendations are available in the AI Tools Directory. Filter by category and pricing to find tools that match your workflow.', products: [], total: null, budgetMax: BUDGET_BANDS[budget] };
+  const budgetMax = BUDGET_BANDS[values.budget] ?? Infinity;
+  const budgetMin = FINDER_BUDGET_MIN[values.budget] || 0;
+
+  if (values.type === 'software') {
+    const ids = FINDER_TOOLS[values.purpose] || FINDER_TOOLS.general;
+    let tools = ids.map((id) => AI_TOOLS.find((t) => t.id === id)).filter(Boolean);
+    /* Tight budget: free-plan tools first; bigger budget can include paid */
+    if (values.budget === 'under-500') tools = tools.filter((t) => t.freePlan).concat(tools.filter((t) => !t.freePlan));
+    tools = tools.slice(0, 4);
+    return {
+      kind: 'software', budgetMax, budgetMin, total: null,
+      items: tools.map((t) => ({ tool: t, reason: FINDER_TOOL_REASONS[t.id] || t.description })),
+      note: values.budget === 'under-500'
+        ? 'These tools have free plans, so you can start without spending. Paid plans are optional upgrades later.'
+        : 'Start with the free plans where available; upgrade only the tool you use every day.'
+    };
   }
-  const budgetMax = BUDGET_BANDS[budget] ?? Infinity;
-  const typeCats = TYPE_CATEGORIES[type] || [];
-  const purposeCats = PURPOSE_CATEGORIES[purpose] || [];
-  const allowedCats = new Set([...typeCats, ...purposeCats]);
 
-  let candidates = PRODUCTS.filter((p) => allowedCats.has(p.category) && p.priceUSD <= budgetMax);
-  if (candidates.length === 0) candidates = PRODUCTS.filter((p) => allowedCats.has(p.category));
-
-  const scored = candidates.map((p) => {
-    let score = 0;
-    if (typeCats.includes(p.category)) score += 3;
-    if (purposeCats.includes(p.category)) score += 2;
-    if (level === 'beginner' && p.priceUSD <= 600) score += 2;
-    if (level === 'intermediate' && p.priceUSD > 400) score += 1;
-    if (level === 'advanced' && p.priceUSD >= 900) score += 1;
-    if (level === 'professional' && p.priceUSD >= 1200) score += 2;
-    return { product: p, score };
-  });
-  scored.sort((a, b) => b.score - a.score);
+  const pool = finderPool();
+  let plan = values.type === 'accessories'
+    ? (FINDER_ACCESSORY_ROLES[values.purpose] || FINDER_ACCESSORY_ROLES.general).map((r) => [r])
+    : (FINDER_PLANS[values.type] || FINDER_PLANS.desk).map((roles) => roles.slice());
+  /* A tablet is only an honest laptop alternative for study/general/content/office */
+  if (values.type === 'laptop' && !['study', 'general', 'content', 'office'].includes(values.purpose)) {
+    plan[0] = ['laptop'];
+  }
 
   const picked = [];
+  const usedRoles = new Set();
   let total = 0;
-  for (const { product } of scored) {
-    if (picked.length >= 3) break;
-    if (total + product.priceUSD <= budgetMax) {
-      picked.push(product);
-      total += product.priceUSD;
+  let accessoryTotal = 0; /* spend excluding an over-budget core item */
+  let coreOverBudget = false;
+  let note = null;
+
+  const bestForRoles = (roles, remaining, allowOver) => {
+    const candidates = pool.filter((i) => roles.includes(i.role) && !picked.some((p) => p.id === i.id) && !usedRoles.has(i.role));
+    if (!candidates.length) return null;
+    const scored = candidates.map((i) => ({ item: i, score: finderScore(i, values, remaining) }))
+      .sort((a, b) => b.score - a.score || a.item.priceUSD - b.item.priceUSD);
+    const fitting = scored.find((s) => total + s.item.priceUSD <= budgetMax || (coreOverBudget && accessoryTotal + s.item.priceUSD <= budgetMax));
+    if (fitting) return fitting.item;
+    return allowOver ? scored[0].item : null;
+  };
+
+  plan.forEach((roles, idx) => {
+    if (picked.length >= 4) return;
+    const isCore = idx === 0;
+    const remaining = isFinite(budgetMax) ? budgetMax - total : Infinity;
+    let item = bestForRoles(roles, remaining, false);
+    if (!item && isCore) {
+      /* Core item does not fit the budget: be honest, show closest match
+         only for laptop/desktop/desk, and fill the rest within budget. */
+      item = bestForRoles(roles, remaining, true);
+      if (item && total + item.priceUSD > budgetMax) coreOverBudget = true;
+      if (item && values.type === 'laptop' && item.role === 'laptop') {
+        note = 'Honest note: no laptop in our catalogue fits ' + FINDER_LABELS.budget[values.budget] + ' yet, so the laptop below is the closest match and goes over budget. The accessories with it are budget picks you can buy first.';
+      }
+    }
+    if (item) {
+      picked.push(item); usedRoles.add(item.role); total += item.priceUSD;
+      if (!isCore || !coreOverBudget) accessoryTotal += item.priceUSD;
+      if (isCore && item.role === 'tablet' && !note) {
+        note = 'Within ' + FINDER_LABELS.budget[values.budget] + ' the best main device we list is this tablet — a full laptop in our catalogue starts higher. The accessories below complete the setup.';
+      }
+    }
+  });
+
+  /* Fill leftover budget with one or two useful extras (different roles) */
+  if (isFinite(budgetMax)) {
+    const extras = pool
+      .filter((i) => !usedRoles.has(i.role) && i.role !== 'laptop' && total + i.priceUSD <= budgetMax)
+      .map((i) => ({ item: i, score: finderScore(i, values, budgetMax - total) }))
+      .filter((s) => s.score >= 18)
+      .sort((a, b) => b.score - a.score);
+    for (const { item } of extras) {
+      if (picked.length >= 4) break;
+      if (total + item.priceUSD > budgetMax) continue;
+      picked.push(item); usedRoles.add(item.role); total += item.priceUSD;
     }
   }
+
+  if (values.type === 'desktop' && !note) {
+    note = 'We do not list a full desktop PC yet, so this is the desk gear around your PC — monitor, keyboard, mouse and audio.';
+  }
+
   return {
-    products: picked.map((p) => ({ product: p, reason: TYPE_REASONS[p.category] || 'Recommended for your needs.' })),
-    total: picked.length > 0 ? total : null,
-    budgetMax
+    kind: 'hardware', budgetMax, budgetMin, total: picked.length ? total : null,
+    overBy: isFinite(budgetMax) && total > budgetMax ? total - budgetMax : 0,
+    items: picked.map((i) => ({ item: i, reason: finderReason(i, values) })),
+    note
   };
 }
 
 function renderFinderResults(result, values) {
   const container = $('#finderResults');
   if (!container) return;
-  if (result.message) {
-    container.innerHTML = '<div class="finder-results-head"><h3 class="finder-results-title">Guidance for ' + escapeHtml(values.purpose) + '</h3><p class="finder-results-sub">' + escapeHtml(result.message) + '</p></div><a href="#ai-tools" class="btn btn-primary">Open AI Tools Directory</a>';
+  const answers = FINDER_LABELS.purpose[values.purpose] + ' · ' + FINDER_LABELS.type[values.type] + ' · ' + FINDER_LABELS.budget[values.budget] + ' · ' + FINDER_LABELS.level[values.level];
+  if (!result.items.length) {
+    container.innerHTML = '<div class="finder-results-head"><h3 class="finder-results-title">No setup matched that combination</h3><p class="finder-results-sub">Try a wider budget band or a different setup type.</p></div>';
     return;
   }
-  if (result.products.length === 0) {
-    container.innerHTML = '<div class="finder-results-head"><h3 class="finder-results-title">No products matched that combination</h3><p class="finder-results-sub">Try widening your budget band or choosing a different setup type.</p></div>';
-    return;
+  const items = result.items.map(({ item, tool, reason }) => {
+    if (tool) {
+      const href = tool.affiliateStatus === 'verified' && tool.affiliateUrl ? tool.affiliateUrl : tool.website;
+      const rel = tool.affiliateStatus === 'verified' && tool.affiliateUrl ? 'sponsored noopener noreferrer' : 'noopener noreferrer';
+      return '<div class="finder-item">' +
+        '<div class="finder-item-icon" aria-hidden="true"><i data-lucide="' + escapeHtml(tool.icon || 'sparkles') + '"></i></div>' +
+        '<div class="finder-item-info"><p class="finder-item-name">' + escapeHtml(tool.name) +
+        ' <span class="finder-tag">' + escapeHtml(tool.pricing) + (tool.freePlan ? ' · Free plan' : '') + '</span></p>' +
+        '<p class="finder-item-reason">' + escapeHtml(reason) + '</p></div>' +
+        '<a href="' + escapeHtml(href) + '" class="btn btn-ghost btn-sm" target="_blank" rel="' + rel + '" data-item-name="' + escapeHtml(tool.name) + '" data-retailer="' + escapeHtml(tool.name) + '">Visit</a></div>';
+    }
+    const price = item.pricePKR
+      ? 'Rs. ' + item.pricePKR.toLocaleString('en-US') + ' <span class="finder-price-approx">(≈ ' + escapeHtml(formatPrice(item.priceUSD)) + ')</span>'
+      : escapeHtml(formatPrice(item.priceUSD));
+    const action = item.retailer === 'AliExpress'
+      ? '<a href="' + escapeHtml(item.url) + '" class="btn btn-ghost btn-sm" target="_blank" rel="sponsored noopener noreferrer" data-item-name="' + escapeHtml(item.name) + '" data-retailer="AliExpress">Buy on AliExpress</a>'
+      : '<button type="button" class="btn btn-ghost btn-sm" data-view-product="' + escapeHtml(item.id) + '">View</button>';
+    return '<div class="finder-item">' +
+      '<img class="finder-item-img" src="' + escapeHtml(item.image) + '" alt="' + escapeHtml(item.name) + '" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'" />' +
+      '<div class="finder-item-info"><p class="finder-item-name">' + escapeHtml(item.name) +
+      ' <span class="finder-tag">' + escapeHtml(item.retailer) + '</span></p>' +
+      '<p class="finder-item-price">' + price + '</p>' +
+      '<p class="finder-item-reason">' + escapeHtml(reason) + '</p></div>' + action + '</div>';
+  }).join('');
+
+  let totalHtml = '';
+  if (result.kind === 'hardware' && result.total !== null) {
+    const pill = result.overBy > 0
+      ? '<span class="finder-pill finder-pill--over">Closest match — ' + escapeHtml(formatPrice(result.overBy)) + ' over your budget</span>'
+      : '<span class="finder-pill finder-pill--ok">Within your ' + escapeHtml(FINDER_LABELS.budget[values.budget]) + ' budget</span>';
+    totalHtml = '<div class="finder-total"><span>Estimated total ' + pill + '</span><strong>' + escapeHtml(formatPrice(result.total)) + '</strong></div>' +
+      '<p class="finder-total-note">Approximate total. Amazon prices are reference prices and AliExpress prices were checked 15 Dec 2026 (shipping may be extra) — the final price is confirmed on the retailer\'s website.</p>';
   }
-  const items = result.products.map(({ product, reason }) =>
-    '<div class="finder-item">' +
-      '<img class="finder-item-img" src="' + escapeHtml(product.image) + '" alt="' + escapeHtml(product.name) + '" loading="lazy" onerror="this.style.display=\'none\'" />' +
-      '<div class="finder-item-info"><p class="finder-item-name">' + escapeHtml(product.name) + '</p><p class="finder-item-reason">' + escapeHtml(reason) + '</p></div>' +
-      '<button type="button" class="btn btn-ghost btn-sm" data-view-product="' + escapeHtml(product.id) + '">View</button>' +
-    '</div>'
-  ).join('');
-  const totalHtml = result.total !== null
-    ? '<div class="finder-total"><span>Estimated total</span><strong>' + escapeHtml(formatPrice(result.total)) + '</strong></div><p class="finder-total-note">Prices are checked against retailer listings; the final price is confirmed on the retailer\'s website. Totals follow the currency selector in the header.</p>'
-    : '';
-  container.innerHTML = '<div class="finder-results-head"><h3 class="finder-results-title">Your recommended setup</h3><p class="finder-results-sub">Based on your answers: ' + escapeHtml(values.purpose) + ' · ' + escapeHtml(values.type) + ' · ' + escapeHtml(values.budget) + ' · ' + escapeHtml(values.level) + '</p></div><div class="finder-product-list">' + items + '</div>' + totalHtml;
+  const noteHtml = result.note ? '<p class="finder-note">' + escapeHtml(result.note) + '</p>' : '';
+  container.innerHTML = '<div class="finder-results-head"><h3 class="finder-results-title">Your recommended setup</h3>' +
+    '<p class="finder-results-sub">Built from your answers: ' + escapeHtml(answers) + '. Change any answer and press “Update my setup” to see a different setup.</p></div>' +
+    noteHtml + '<div class="finder-product-list">' + items + '</div>' + totalHtml;
   container.querySelectorAll('[data-view-product]').forEach((btn) => {
     btn.addEventListener('click', () => openProductModal(btn.getAttribute('data-view-product')));
   });
