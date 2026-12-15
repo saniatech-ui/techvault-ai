@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sania_tech.github.io/techvault-ai/sitemap.xml
+Sitemap: https://saniatech-ui.github.io/techvault-ai/sitemap.xml
