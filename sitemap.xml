@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://sania_tech.github.io/techvault-ai/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://saniatech-ui.github.io/techvault-ai/</loc></url>
+  <url><loc>https://saniatech-ui.github.io/techvault-ai/guides/best-laptop-specs-cs-students.html</loc></url>
+  <url><loc>https://saniatech-ui.github.io/techvault-ai/guides/how-much-ram-do-you-need.html</loc></url>
+  <url><loc>https://saniatech-ui.github.io/techvault-ai/guides/ssd-vs-hdd.html</loc></url>
+  <url><loc>https://saniatech-ui.github.io/techvault-ai/guides/how-to-choose-laptop-for-programming.html</loc></url>
+  <url><loc>https://saniatech-ui.github.io/techvault-ai/guides/best-budget-desk-setup-students.html</loc></url>
+  <url><loc>https://saniatech-ui.github.io/techvault-ai/guides/how-to-choose-monitor-productivity.html</loc></url>
+  <url><loc>https://saniatech-ui.github.io/techvault-ai/guides/beginners-guide-pc-components.html</loc></url>
+  <url><loc>https://saniatech-ui.github.io/techvault-ai/guides/choosing-right-ai-tools.html</loc></url>
 </urlset>
