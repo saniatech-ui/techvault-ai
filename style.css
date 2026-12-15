@@ -3243,3 +3243,14 @@ p { line-height: 1.65; }
 .icon-btn.is-active { color: #ffffff; background-color: var(--color-accent); border-color: var(--color-accent); }
 .icon-btn.is-active svg { fill: currentColor; }
 .mobile-nav-link.is-active { color: #ffffff; background-color: var(--color-accent); }
+
+/* Setup finder: prices, tags, budget pill, notes */
+.finder-item-price { font-size: 0.85rem; font-weight: 700; margin: 0.15rem 0; }
+.finder-price-approx { font-weight: 400; color: var(--color-text-secondary); font-size: 0.78rem; }
+.finder-tag { display: inline-block; font-size: 0.68rem; font-weight: 600; padding: 0.1rem 0.45rem; border-radius: 999px; background-color: var(--color-bg-secondary); border: 1px solid var(--color-border); color: var(--color-text-secondary); vertical-align: middle; }
+.finder-item-icon { width: 48px; height: 48px; border-radius: var(--radius-sm); background-color: var(--color-bg-secondary); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.finder-note { font-size: 0.85rem; line-height: 1.5; padding: var(--space-3); margin-bottom: var(--space-4); background-color: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-sm); }
+.finder-pill { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 0.15rem 0.55rem; border-radius: 999px; margin-left: 0.4rem; vertical-align: middle; }
+.finder-pill--ok { background-color: #dcfce7; color: #166534; }
+.finder-pill--over { background-color: #fef3c7; color: #92400e; }
+.compare-saved-note { font-size: 0.82rem; color: var(--color-text-secondary); margin-bottom: var(--space-3); }
