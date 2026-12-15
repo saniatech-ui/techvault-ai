@@ -757,12 +757,12 @@ function buildPurchaseButtonsHTML(product, includeComingSoon) {
   let html = '';
 
   if (amazonUrl) {
-    html += '<a href="' + escapeHtml(amazonUrl) + '" class="btn btn-amazon btn-block" target="_blank" rel="sponsored noopener noreferrer" data-retailer="Amazon" data-product-id="' + escapeHtml(product.id) + '" aria-label="Buy ' + escapeHtml(product.name) + ' on Amazon (opens in new tab)">' +
+    html += '<a href="' + escapeHtml(amazonUrl) + '" class="btn btn-amazon btn-block" target="_blank" rel="sponsored noopener noreferrer" data-retailer="Amazon" data-item-name="' + escapeHtml(product.name) + '" data-product-id="' + escapeHtml(product.id) + '" aria-label="Buy ' + escapeHtml(product.name) + ' on Amazon (opens in new tab)">' +
       '<i data-lucide="shopping-cart" aria-hidden="true"></i> Buy on Amazon</a>';
   }
 
   if (aliUrl) {
-    html += '<a href="' + escapeHtml(aliUrl) + '" class="btn btn-aliexpress btn-block" target="_blank" rel="sponsored noopener noreferrer" data-retailer="AliExpress" data-product-id="' + escapeHtml(product.id) + '" aria-label="Buy ' + escapeHtml(product.name) + ' on AliExpress (opens in new tab)">' +
+    html += '<a href="' + escapeHtml(aliUrl) + '" class="btn btn-aliexpress btn-block" target="_blank" rel="sponsored noopener noreferrer" data-retailer="AliExpress" data-item-name="' + escapeHtml(product.name) + '" data-product-id="' + escapeHtml(product.id) + '" aria-label="Buy ' + escapeHtml(product.name) + ' on AliExpress (opens in new tab)">' +
       '<i data-lucide="shopping-cart" aria-hidden="true"></i> Buy on AliExpress</a>';
   }
 
@@ -1587,7 +1587,7 @@ function renderAITools() {
       '</div>' +
       '<p class="ai-tool-desc">' + escapeHtml(tool.description) + '</p>' +
       '<div class="ai-tool-meta"><span class="ai-tool-tag">' + escapeHtml(tool.pricing) + '</span>' + (tool.freePlan ? '<span class="ai-tool-tag ai-tool-tag--free">Free plan</span>' : '') + (tool.affiliateStatus === 'verified' ? '<span class="ai-tool-tag ai-tool-tag--affiliate">Affiliate</span>' : '') + '</div>' +
-      '<div class="ai-tool-footer"><a href="' + escapeHtml(tool.affiliateStatus === 'verified' && tool.affiliateUrl ? tool.affiliateUrl : tool.website) + '" class="btn btn-outline" target="_blank" rel="' + (tool.affiliateStatus === 'verified' && tool.affiliateUrl ? 'sponsored noopener noreferrer' : 'noopener noreferrer') + '">Visit website <i data-lucide="external-link" aria-hidden="true"></i></a></div>' +
+      '<div class="ai-tool-footer"><a href="' + escapeHtml(tool.affiliateStatus === 'verified' && tool.affiliateUrl ? tool.affiliateUrl : tool.website) + '" class="btn btn-outline" data-item-name="' + escapeHtml(tool.name) + '" data-retailer="' + escapeHtml(tool.name) + '" target="_blank" rel="' + (tool.affiliateStatus === 'verified' && tool.affiliateUrl ? 'sponsored noopener noreferrer' : 'noopener noreferrer') + '">Visit website <i data-lucide="external-link" aria-hidden="true"></i></a></div>' +
     '</article>'
   ).join('');
   if (emptyState) emptyState.hidden = true;
@@ -1671,7 +1671,7 @@ const INFO_CONTENT = {
   selection: { title: 'How We Select Products', body: '<p>Product selection at TechVault AI considers technical specifications, practical requirements, and the needs of our target audiences: students, developers, AI enthusiasts, gamers, creators, and everyday technology buyers.</p><p>We do not accept payment to influence product rankings. Where affiliate relationships exist, they are disclosed clearly and do not affect product selection or ranking.</p><p>We do not claim independent lab testing unless it has genuinely been performed. Information about specifications and offers is drawn from public sources and clearly labelled.</p>' },
   affiliate: { title: 'Affiliate Disclosure', body: '<p>TechVault AI participates in the Amazon Associates affiliate program. When you purchase through a qualifying link on this site, we may earn a commission — this does not increase the price you pay.</p><p>Affiliate buttons are only displayed for products where a valid, approved affiliate URL has been configured. Products without an approved link show a neutral "Retailer links coming soon" notice instead.</p><p>Affiliate relationships do not determine our product rankings. Product selection is based on specifications, practical fit, and the needs of our target audiences.</p>' },
   editorial: { title: 'Editorial Policy', body: '<p>Our editorial content focuses on practical buying guidance and technical explanation. We avoid unsupported performance claims and clearly label sample or estimated data.</p><p>We do not fabricate authors, testing credentials, or research claims. Where information is uncertain, we say so explicitly.</p><p>Corrections and reader feedback are welcomed through the contact page.</p>' },
-  privacy: { title: 'Privacy Policy', body: '<p>This site stores wishlist, comparison, and currency preferences in your browser\'s localStorage only.</p><p>If you subscribe to the newsletter, your email address is sent to our form provider so your subscription can be processed. Questions you type into the AI assistant are sent to a cloud service, which generates the reply.</p><p>Fonts and icons are loaded from third-party content delivery networks. This site does not load advertising trackers.</p><p>Outbound affiliate links (Amazon) use standard affiliate tracking parameters so the destination retailer can credit purchases. These links open in a new tab and are marked <code>rel="sponsored noopener noreferrer"</code>.</p>' },
+  privacy: { title: 'Privacy Policy', body: '<p>This site stores wishlist, comparison, and currency preferences in your browser\'s localStorage only.</p><p>If you subscribe to the newsletter, your email address is sent to our form provider so your subscription can be processed. Questions you type into the AI assistant are sent to a cloud service, which generates the reply.</p><p>Fonts and icons are loaded from third-party content delivery networks. This site uses Google Analytics to count visits and outbound affiliate clicks; it does not load advertising trackers.</p><p>Outbound affiliate links (Amazon) use standard affiliate tracking parameters so the destination retailer can credit purchases. These links open in a new tab and are marked <code>rel="sponsored noopener noreferrer"</code>.</p>' },
   terms: { title: 'Terms & Conditions', body: '<p>Prices, offers, and availability shown on this site are checked against retailer listings, and each offer shows the date it was last checked where available. Prices can change at any time; the price shown on the retailer\'s website at checkout is the final price.</p><p>Product specifications are provided for reference. Always verify details with the manufacturer or retailer before purchasing.</p><p>Affiliate buttons open the retailer\'s product page in a new tab. TechVault AI does not process transactions or handle payments.</p>' },
   contact: { title: 'Contact', body: '<p>The fastest way to reach the TechVault AI team is through our social channels — Instagram, Facebook, and Pinterest. The links are in the footer of every page.</p><p>Send us a direct message there with questions, corrections, or product suggestions.</p>' }
 };
@@ -2238,3 +2238,30 @@ function init() {
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
 else init();
+/* GA4 affiliate click tracking */
+document.addEventListener('click', function (e) {
+  var a = e.target.closest ? e.target.closest('a[href]') : null;
+  if (!a || typeof window.gtag !== 'function') return;
+  var url;
+  try { url = new URL(a.href); } catch (err) { return; }
+  var host = url.hostname.toLowerCase();
+  var retailer = a.getAttribute('data-retailer') || '';
+  var isAffiliate = false;
+  if (host.indexOf('amazon.') !== -1) { retailer = 'Amazon'; isAffiliate = true; }
+  else if (host.indexOf('aliexpress.') !== -1) { retailer = 'AliExpress'; isAffiliate = true; }
+  else if (host === 'try.elevenlabs.io') { retailer = 'ElevenLabs'; isAffiliate = true; }
+  else if (a.closest('.ai-tool-card') || a.classList.contains('bundle-buy-link')) { isAffiliate = true; }
+  if (!isAffiliate) return;
+  var item = a.getAttribute('data-item-name') || '';
+  if (!item) {
+    var card = a.closest('.ai-tool-card, .product-card, .bundle-product, article, li, div');
+    var nameEl = card ? card.querySelector('.ai-tool-name, .product-name, .bundle-product-name, h3') : null;
+    item = nameEl ? nameEl.textContent.replace(/Buy on Amazon/g, '').trim() : (a.getAttribute('aria-label') || a.textContent.trim());
+  }
+  if (!retailer) retailer = host;
+  window.gtag('event', 'affiliate_click', {
+    item_name: item,
+    retailer: retailer,
+    link_url: a.href
+  });
+}, true);
