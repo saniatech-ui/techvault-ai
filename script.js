@@ -801,7 +801,7 @@ function showToast(message, variant = 'default') {
 function loadState() {
   try {
     const wl = localStorage.getItem(STORAGE_KEYS.wishlist);
-    if (wl) { const parsed = JSON.parse(wl); if (Array.isArray(parsed)) state.wishlist = parsed.filter((id) => getProductById(id)); }
+    if (wl) { const parsed = JSON.parse(wl); if (Array.isArray(parsed)) state.wishlist = parsed.filter((id) => getProductById(id) || getAliWishlistItem(id)); }
   } catch (err) { state.wishlist = []; }
   try {
     const cmp = localStorage.getItem(STORAGE_KEYS.compare);
@@ -1142,8 +1142,98 @@ function bindProductGridEvents() {
 /* --------------------------------------------------------------------------
    16. Wishlist
    -------------------------------------------------------------------------- */
+
+/* AliExpress picks are static HTML cards (not in PRODUCTS), so wishlist
+   support reads them from the DOM: stable id from the title slug. */
+function aliWishlistItems() {
+  const items = {};
+  $$('#aliexpress-picks .ali-card').forEach((card) => {
+    const titleEl = card.querySelector('.ali-title');
+    const buyEl = card.querySelector('.ali-buy');
+    if (!titleEl || !buyEl) return;
+    const name = titleEl.textContent.trim();
+    const id = 'ali-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    const imgEl = card.querySelector('.ali-img');
+    const priceEl = card.querySelector('.ali-price');
+    const descEl = card.querySelector('.ali-desc');
+    items[id] = {
+      id: id, name: name, url: buyEl.getAttribute('href') || '',
+      image: imgEl ? (imgEl.getAttribute('src') || '') : '',
+      priceText: priceEl ? priceEl.textContent.trim() : '',
+      description: descEl ? descEl.textContent.trim() : ''
+    };
+  });
+  return items;
+}
+function getAliWishlistItem(id) { return aliWishlistItems()[id] || null; }
+
+function syncAliWishlistButtons() {
+  $$('.ali-wishlist-btn').forEach((btn) => {
+    const saved = state.wishlist.includes(btn.getAttribute('data-product-id'));
+    btn.classList.toggle('is-active', saved);
+    btn.setAttribute('aria-pressed', String(saved));
+    btn.setAttribute('aria-label', saved ? 'Remove from wishlist' : 'Add to wishlist');
+    btn.title = saved ? 'Remove from wishlist' : 'Add to wishlist';
+  });
+}
+
+function bindAliWishlistButtons() {
+  const section = document.getElementById('aliexpress-picks');
+  if (!section) return;
+  const items = aliWishlistItems();
+  $$('#aliexpress-picks .ali-card').forEach((card) => {
+    if (card.querySelector('.ali-wishlist-btn')) return;
+    const titleEl = card.querySelector('.ali-title');
+    if (!titleEl) return;
+    const id = 'ali-' + titleEl.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    if (!items[id]) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'corner-btn ali-wishlist-btn';
+    btn.setAttribute('data-action', 'wishlist');
+    btn.setAttribute('data-product-id', id);
+    btn.innerHTML = '<i data-lucide="heart" aria-hidden="true"></i>';
+    card.appendChild(btn);
+  });
+  if (!section.dataset.wishlistBound) {
+    section.dataset.wishlistBound = '1';
+    section.addEventListener('click', (e) => {
+      const btn = e.target.closest('.ali-wishlist-btn');
+      if (btn) toggleWishlist(btn.getAttribute('data-product-id'));
+    });
+  }
+  syncAliWishlistButtons();
+  refreshIcons();
+}
+
+function aliWishlistCardHTML(item) {
+  return (
+    '<article class="product-card" data-product-id="' + escapeHtml(item.id) + '">' +
+      '<div class="product-media">' +
+        (item.image ? '<img src="' + escapeHtml(item.image) + '" alt="' + escapeHtml(item.name) + '" loading="lazy" referrerpolicy="no-referrer" />' : '<span>Image unavailable</span>') +
+        '<span class="product-cat-badge">AliExpress</span>' +
+        '<div class="product-actions-corner">' +
+          '<button type="button" class="corner-btn is-active" data-action="wishlist" data-product-id="' + escapeHtml(item.id) + '" aria-label="Remove from wishlist" title="Remove from wishlist" aria-pressed="true">' +
+            '<i data-lucide="heart" aria-hidden="true"></i>' +
+          '</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="product-body">' +
+        '<p class="product-brand">AliExpress</p>' +
+        '<h3 class="product-name">' + escapeHtml(item.name) + '</h3>' +
+        '<p class="product-desc">' + escapeHtml(item.description) + '</p>' +
+        '<div class="product-offer"><div class="product-price">' +
+          '<span class="price-main">' + escapeHtml(item.priceText) + '</span>' +
+          '<span class="price-retailer">Price checked 15 Dec 2026, may change</span>' +
+        '</div></div>' +
+        '<div class="product-cta"><a class="btn btn-primary btn-block ali-buy" href="' + escapeHtml(item.url) + '" target="_blank" rel="sponsored noopener noreferrer" data-item-name="' + escapeHtml(item.name) + '" data-retailer="AliExpress">Buy on AliExpress</a></div>' +
+      '</div>' +
+    '</article>'
+  );
+}
+
 function toggleWishlist(productId) {
-  const product = getProductById(productId);
+  const product = getProductById(productId) || getAliWishlistItem(productId);
   if (!product) return;
   const idx = state.wishlist.indexOf(productId);
   if (idx >= 0) { state.wishlist.splice(idx, 1); showToast('Removed ' + product.name + ' from wishlist', 'warning'); }
@@ -1153,6 +1243,7 @@ function toggleWishlist(productId) {
   renderProducts();
   renderWishlist();
   renderTrending();
+  syncAliWishlistButtons();
   refreshIcons();
 }
 
@@ -1173,7 +1264,7 @@ function renderWishlist() {
     if (emptyState) emptyState.hidden = false;
     return;
   }
-  grid.innerHTML = state.wishlist.map((id) => { const product = getProductById(id); return product ? productCardHTML(product) : ''; }).join('');
+  grid.innerHTML = state.wishlist.map((id) => { const product = getProductById(id); if (product) return productCardHTML(product); const ali = getAliWishlistItem(id); return ali ? aliWishlistCardHTML(ali) : ''; }).join('');
   if (emptyState) emptyState.hidden = true;
   refreshIcons();
 }
@@ -1188,12 +1279,17 @@ function bindWishlistControls() {
       updateWishlistCount();
       renderWishlist();
       renderProducts();
+      renderTrending();
+      syncAliWishlistButtons();
+      refreshIcons();
       showToast('Wishlist cleared', 'success');
     });
   }
   const navWishlistBtn = $('#navWishlistBtn');
   if (navWishlistBtn) {
     navWishlistBtn.addEventListener('click', () => {
+      setActiveNav('wishlist');
+      try { history.replaceState(null, '', '#wishlist'); } catch (err) {}
       const wishlistSection = $('#wishlist');
       if (wishlistSection) wishlistSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
@@ -1896,18 +1992,28 @@ function bindNavigation() {
 /* --------------------------------------------------------------------------
    27. Scroll spy
    -------------------------------------------------------------------------- */
+function setActiveNav(id) {
+  $$('.nav-link, .mobile-nav-link').forEach((link) =>
+    link.classList.toggle('is-active', link.getAttribute('href') === '#' + id));
+  const heartBtn = $('#navWishlistBtn');
+  if (heartBtn) {
+    heartBtn.classList.toggle('is-active', id === 'wishlist');
+    if (id === 'wishlist') heartBtn.setAttribute('aria-current', 'true');
+    else heartBtn.removeAttribute('aria-current');
+  }
+}
+
 function bindScrollSpy() {
-  const sections = ['home', 'products', 'categories', 'compare', 'ai-tools', 'guides'];
-  const links = $$('.nav-link');
+  const sections = ['home', 'categories', 'trending', 'products', 'finder', 'compare', 'wishlist', 'bundles', 'aliexpress-picks', 'ai-tools', 'guides'];
   if (!('IntersectionObserver' in window)) return;
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
-      const id = entry.target.id;
-      links.forEach((link) => link.classList.toggle('is-active', link.getAttribute('href') === '#' + id));
+      setActiveNav(entry.target.id);
     });
   }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
   sections.forEach((id) => { const el = document.getElementById(id); if (el) observer.observe(el); });
+  if (window.location.hash === '#wishlist') setActiveNav('wishlist');
 }
 
 /* --------------------------------------------------------------------------
@@ -2302,6 +2408,7 @@ function init() {
   bindProductGridEvents();
   bindTrendingEvents();
   bindWishlistControls();
+  bindAliWishlistButtons();
   bindCompareControls();
   bindFinder();
   bindAITools();
