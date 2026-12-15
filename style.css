@@ -3216,3 +3216,22 @@ p { line-height: 1.65; }
   color: var(--color-accent, #b8860b);
   text-decoration: underline;
 }
+
+/* Budget Desk Picks on AliExpress */
+.ali-section { background: linear-gradient(180deg, #0f172a 0%, #16213b 100%); }
+.ali-section .section-title { color: #ffffff; }
+.ali-section .section-subtitle { color: #cbd5e1; }
+.ali-section .section-eyebrow { color: #d4af37; }
+.ali-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-5); }
+.ali-card { display: flex; flex-direction: column; gap: 0.6rem; padding: var(--space-5); background: #ffffff; border: 1px solid rgba(212,175,55,.45); border-radius: var(--radius-md); transition: box-shadow var(--transition-base), transform var(--transition-base); }
+.ali-card:hover { box-shadow: 0 12px 32px rgba(0,0,0,.35); transform: translateY(-2px); }
+.ali-card-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.ali-retailer { font-size: .72rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #b45309; }
+.ali-title { font-size: 1rem; line-height: 1.35; color: #0f172a; }
+.ali-desc { font-size: .82rem; color: var(--color-text-secondary); line-height: 1.55; flex: 1; }
+.ali-price { font-size: 1.25rem; font-weight: 800; color: #0f172a; }
+.ali-note { font-size: .78rem; color: var(--color-text-secondary); }
+.ali-checked { font-size: .72rem; color: var(--color-text-muted); }
+.ali-buy { align-self: flex-start; margin-top: .25rem; background: #b8860b; border-color: #b8860b; }
+.ali-buy:hover { background: #966f08; border-color: #966f08; }
+.ali-disclosure { margin-top: var(--space-5); font-size: .78rem; line-height: 1.6; color: #cbd5e1; text-align: center; }
