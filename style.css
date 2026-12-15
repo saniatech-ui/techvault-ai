@@ -3236,3 +3236,10 @@ p { line-height: 1.65; }
 .ali-buy { align-self: flex-start; margin-top: .25rem; background: #b8860b; border-color: #b8860b; }
 .ali-buy:hover { background: #966f08; border-color: #966f08; }
 .ali-disclosure { margin-top: var(--space-5); font-size: .78rem; line-height: 1.6; color: #cbd5e1; text-align: center; }
+
+/* Wishlist hearts on AliExpress cards + active nav heart */
+.ali-card { position: relative; }
+.ali-wishlist-btn { position: absolute; top: calc(var(--space-5) + 0.5rem); right: calc(var(--space-5) + 0.5rem); z-index: 2; }
+.icon-btn.is-active { color: #ffffff; background-color: var(--color-accent); border-color: var(--color-accent); }
+.icon-btn.is-active svg { fill: currentColor; }
+.mobile-nav-link.is-active { color: #ffffff; background-color: var(--color-accent); }
