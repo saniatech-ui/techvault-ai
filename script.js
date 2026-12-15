@@ -631,6 +631,8 @@ const GUIDES = {
    5. Bundles
    -------------------------------------------------------------------------- */
 const BUNDLES = [
+  { id: 'cs-student-starter-kit', title: 'CS Student Starter Kit', tag: 'Student', description: 'Affordable essentials for a computer science student: a tablet for notes and reading, wired earbuds for lectures, and a tracker so your bag never gets lost.', targetUser: 'CS students', productIds: ['apple-ipad-a16', 'apple-earpods-usbc', 'apple-airtag-2'] },
+  { id: 'remote-developer-desk-setup', title: 'Remote Developer Desk Setup', tag: 'Remote Work', description: 'A focused desk for remote development: a colour-accurate 4K monitor, a mechanical keyboard, and an ergonomic mouse for long coding sessions.', targetUser: 'Remote developers', productIds: ['dell-ultrasharp-u2723qe', 'keychron-k8-pro', 'logitech-mx-master-4'] },
   { id: 'student-essentials', title: 'Student Essentials Setup', tag: 'Student', description: 'A practical starting point for coursework and note-taking, built around a portable laptop and reliable input devices.', targetUser: 'University and college students', productIds: ['macbook-air-m5', 'keychron-k8-pro', 'logitech-mx-master-4'] },
   { id: 'beginner-programmer', title: 'Beginner Programmer Setup', tag: 'Programming', description: 'Comfortable gear for learning to code, with a quiet laptop, responsive keyboard, and a mouse that supports long sessions.', targetUser: 'Beginner developers and CS students', productIds: ['macbook-air-m5', 'keychron-k8-pro', 'logitech-mx-master-4'] },
   { id: 'ai-developer', title: 'AI Developer Setup', tag: 'AI', description: 'A performance-focused setup for local AI experiments, model training, and demanding developer workflows.', targetUser: 'AI engineers and ML practitioners', productIds: ['asus-rog-zephyrus-g14', 'dell-ultrasharp-u2723qe', 'keychron-k8-pro'] },
@@ -1622,7 +1624,9 @@ function renderBundles() {
       if (products.length === 0) return '';
       const productRows = products.map((p) => {
         const best = getBestOffer(p);
-        return '<div class="bundle-product"><span class="bundle-product-name">' + escapeHtml(p.name) + '</span><span class="bundle-product-price">' + (best ? escapeHtml(formatPrice(best.priceUSD)) : '—') + '</span></div>';
+        const buyUrl = buildAmazonUrl(p);
+        const buyLink = buyUrl ? ' <a class="bundle-buy-link" href="' + escapeHtml(buyUrl) + '" target="_blank" rel="sponsored noopener noreferrer" aria-label="Buy ' + escapeHtml(p.name) + ' on Amazon (opens in new tab)">Buy on Amazon</a>' : '';
+        return '<div class="bundle-product"><span class="bundle-product-name">' + escapeHtml(p.name) + buyLink + '</span><span class="bundle-product-price">' + (best ? escapeHtml(formatPrice(best.priceUSD)) : '—') + '</span></div>';
       }).join('');
       const allHavePrices = products.every((p) => getBestOffer(p));
       const totalUSD = allHavePrices ? products.reduce((sum, p) => sum + getBestOffer(p).priceUSD, 0) : null;
