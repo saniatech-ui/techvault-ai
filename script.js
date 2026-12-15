@@ -1992,6 +1992,34 @@ function brainProductDetail(p) {
   const pros = (p.pros || []).slice(0, 3).map((x) => '• ' + x).join('\n');
   return '**' + p.name + '** — ' + brainMoney(p.priceUSD) + '\n' + p.description + '\n\n**Best for:** ' + p.bestFor + '\n\n**Why people like it:**\n' + pros + (specs ? '\n\n**Key specs:** ' + specs : '') + '\n\nTap "View" on the card below for full specs, pros and cons — or "Amazon" to see the final price and buy.';
 }
+/* Voice / text-to-speech questions are answered straight from the site
+   catalogue, before the AI worker is consulted, so the directory's voice
+   tool is never missed. Product questions (laptops, headphones, cheapest
+   product, etc.) do not match and keep the existing path. */
+function voiceToolAnswer(message) {
+  const text = ' ' + String(message || '').toLowerCase().replace(/\s+/g, ' ') + ' ';
+  const named = /\b(elevenlabs|eleven labs)\b/.test(text);
+  const hardware = /\b(laptop|notebook|macbook|headphones?|earbuds?|earpods?|airpods?|speaker|tablet|ipad|phone|iphone|smartphone|watch|smartwatch|camera|console)\b/.test(text)
+    || /\b(cheapest|best|top)\s+product\b/.test(text);
+  if (hardware && !named) return null;
+  const voiceIntent = named
+    || /\b(text[-\s]to[-\s]speech|tts|speech synthesis|voice cloning|clone (my |a )?voice|voice clone)\b/.test(text)
+    || /\b(ai voice|voice ai|ai speech|speech ai|ai narration|ai dubbing|voice ?over)\b/.test(text)
+    || /\b(voice|speech|narration|dubbing)\s+(tool|app|software|platform|service|generator|generation)\b/.test(text)
+    || /\b(tool|app|software|platform|service)s?\b[^.?!]{0,40}\b(voice|speech|narration|dubbing)\b/.test(text);
+  if (!voiceIntent) return null;
+  const tool = AI_TOOLS.find((t) => t.id === 'elevenlabs');
+  if (!tool) return null;
+  const url = tool.affiliateStatus === 'verified' && tool.affiliateUrl ? tool.affiliateUrl : tool.website;
+  let answerText = 'For AI voice and text-to-speech, the tool in our directory is **' + tool.name + '** (' + tool.category + ', ' + tool.pricing + ') — ' + tool.description
+    + '\n\nKey features: ' + tool.features.join(', ') + '.'
+    + (tool.freePlan ? ' It has a free plan, so you can try it before paying.' : '')
+    + '\n\nTap "Visit" below to open ' + tool.name + ': ' + url;
+  if (tool.affiliateStatus === 'verified' && tool.affiliateUrl) {
+    answerText += '\n\nFull honesty: that is our affiliate link, so if you sign up or buy through it we may earn a small commission — it never changes the price you pay.';
+  }
+  return { text: answerText, products: [], tools: [tool] };
+}
 function siteBrain(message) {
   const raw = String(message || '');
   const text = ' ' + raw.toLowerCase().replace(/\s+/g, ' ') + ' ';
@@ -2007,6 +2035,9 @@ function siteBrain(message) {
   if (/\b(bye|goodbye|allah hafiz)\b/.test(text)) {
     return { text: 'Goodbye, and happy shopping! Come back any time — I\'ll be here to help you compare products and prices.', products: [], tools: [] };
   }
+
+  const voiceAnswer = voiceToolAnswer(raw);
+  if (voiceAnswer) return voiceAnswer;
 
   let budget = null;
   const m1 = text.match(/\$\s?(\d[\d,]*)/);
@@ -2158,8 +2189,8 @@ function bindAIDiscovery() {
     /* Try the AI worker first, with a 9-second limit. If it is slow or
        down, the built-in site brain answers instead — and for the rest of
        this visit the brain answers instantly, so the chat never hangs. */
-    let answer = null;
-    if (!aiWorkerDown) {
+    let answer = voiceToolAnswer(message);
+    if (!answer && !aiWorkerDown) {
       try {
         const ctrl = new AbortController();
         const timer = setTimeout(() => ctrl.abort(), 9000);
