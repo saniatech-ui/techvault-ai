@@ -41,7 +41,8 @@
 
   <!-- Stylesheet (Stage 2) -->
   <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="vault.css" />
+  <link rel="stylesheet" href="film.css" />
+  <link rel="preload" as="image" href="film/arrival.webp" fetchpriority="high" />
   <meta name="p:domain_verify" content="29d52d82708191fea84b989ee3df9a30"/>
   <meta name="impact-site-verification" value="3dce1f3b-6c62-4fb4-93ce-aa6af09402fc"/>
 </head>
@@ -137,23 +138,28 @@
   </header>
 
   <main id="main">
-<section class="vault" id="home" aria-label="Welcome to the Vault, a luxury mall for technology">
-<div class="vault-sticky">
-<canvas id="vaultCanvas" aria-hidden="true"></canvas>
-<div class="vault-vignette"></div>
-<div class="vault-beats">
-<div class="vault-beat"><p class="vault-kicker">Welcome to the</p><h1 class="vault-title">VAULT</h1><p class="vault-sub">A luxury mall for technology. Scroll, and walk inside.</p><div class="vault-line"></div></div>
-<div class="vault-beat"><p class="vault-kicker">The Grand Mall</p><h2 class="vault-title">Shop in <em>Style</em></h2><p class="vault-sub">People are shopping the boutiques: laptops, audio, AI tools and budget picks.</p><div class="vault-line"></div></div>
-<div class="vault-beat"><p class="vault-kicker">The Laptop Film</p><h2 class="vault-title">Engineered <em>Beautifully</em></h2><p class="vault-sub">Watch it open, flip and reveal the power inside, like the ads.</p><div class="vault-line"></div></div>
-<div class="vault-beat low"><p class="vault-kicker">The Orbit Collection</p><h2 class="vault-title" style="font-size:clamp(30px,5.5vw,64px)">Tap a <em>Product</em></h2><p class="vault-sub">Products orbit around you. Tap one to see its price and what it is for.</p></div>
-<div class="vault-beat"><p class="vault-kicker">The Collection</p><h2 class="vault-title">Begin <em>Exploring</em></h2><p class="vault-sub">Every product, guide and deal is waiting inside, just below.</p><div class="vault-line"></div></div>
+<section class="film" id="home" aria-label="Welcome to the Vault, a luxury mall for technology">
+<div class="film-sticky">
+<img class="film-frame" src="film/arrival.webp" srcset="film/arrival-m.webp 700w, film/arrival.webp 1600w" sizes="100vw" alt="" fetchpriority="high">
+<img class="film-frame" data-src="film/mall.webp" data-srcset="film/mall-m.webp 700w, film/mall.webp 1600w" sizes="100vw" alt="">
+<img class="film-frame" data-src="film/laptop.webp" data-srcset="film/laptop-m.webp 700w, film/laptop.webp 1600w" sizes="100vw" alt="">
+<img class="film-frame" data-src="film/orbit.webp" data-srcset="film/orbit-m.webp 700w, film/orbit.webp 1600w" sizes="100vw" alt="">
+<img class="film-frame" data-src="film/mall.webp" data-srcset="film/mall-m.webp 700w, film/mall.webp 1600w" sizes="100vw" alt="">
+<div class="film-shade"></div><div class="film-grain"></div>
+<div class="film-bar top"></div><div class="film-bar bot"></div>
+<div class="film-beats">
+<div class="film-beat"><p class="film-kicker">Welcome to the</p><h1 class="film-title">VAULT</h1><p class="film-sub">A luxury mall for technology. Scroll, and walk inside.</p><div class="film-line"></div></div>
+<div class="film-beat"><p class="film-kicker">The Grand Mall</p><h2 class="film-title">Shop in <em>Style</em></h2><p class="film-sub">Real shoppers, glowing boutiques: laptops, audio, AI tools and budget picks.</p><div class="film-line"></div></div>
+<div class="film-beat"><p class="film-kicker">The Laptop Film</p><h2 class="film-title">Engineered <em>Beautifully</em></h2><p class="film-sub">Opened, flipped and revealed, like the ads.</p><div class="film-line"></div></div>
+<div class="film-beat"><p class="film-kicker">The Orbit Collection</p><h2 class="film-title" style="font-size:clamp(34px,6vw,72px)">Tap a <em>Product</em></h2><p class="film-sub">Every product orbits around you. Tap one to see its price and what it is for.</p></div>
+<div class="film-beat"><p class="film-kicker">The Collection</p><h2 class="film-title">Begin <em>Exploring</em></h2><p class="film-sub">Every product, guide and deal is waiting inside, just below.</p><div class="film-line"></div></div>
 </div>
-<div class="vault-orbit" id="vaultOrbit" aria-label="Featured products"></div>
-<div class="vault-card" id="vaultCard" role="dialog" aria-label="Product details"></div>
-<div class="vault-floor">THE ARRIVAL</div>
-<div class="vault-dots"><button class="vault-dot on" aria-label="Arrival"></button><button class="vault-dot" aria-label="Grand mall"></button><button class="vault-dot" aria-label="Laptop film"></button><button class="vault-dot" aria-label="Orbit collection"></button><button class="vault-dot" aria-label="Collection"></button></div>
-<div class="vault-hud"><div class="vault-hint">Scroll to enter ↓</div>
-<div class="vault-actions"><button type="button" class="vault-btn" id="vaultTour">▶ Slow Tour</button><a class="vault-btn ghost" href="#products">Skip to Products</a></div></div>
+<div class="film-orbit" id="filmOrbit" aria-label="All products"></div>
+<div class="film-card" id="filmCard" role="dialog" aria-label="Product details"></div>
+<div class="film-floor">THE ARRIVAL</div>
+<div class="film-dots"><button class="film-dot on" aria-label="Arrival"></button><button class="film-dot" aria-label="Grand mall"></button><button class="film-dot" aria-label="Laptop film"></button><button class="film-dot" aria-label="Orbit collection"></button><button class="film-dot" aria-label="Collection"></button></div>
+<div class="film-hud"><div class="film-hint">Scroll to enter &#8595;</div>
+<div class="film-actions"><button type="button" class="film-btn" id="filmTour">&#9654; Slow Tour</button><a class="film-btn" href="#products">Skip to Products</a></div></div>
 </div></section>
 
     <!-- ============================================================
@@ -1517,6 +1523,6 @@
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
   <!-- Application script (Stage 3) -->
   <script src="script.js" defer></script>
-  <script type="module" src="vault.js"></script>
+  <script src="film.js" defer></script>
 </body>
 </html>
