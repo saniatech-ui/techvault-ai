@@ -47,12 +47,54 @@ function openCard(p){
  if(window.gtag)gtag("event","film_product_open",{item_name:p.name,retailer:p.store});
 }
 
+
+/* one-by-one spotlight: each product takes the centre in turn */
+var spot=document.getElementById("filmSpot"),spotIdx=-1,spotStart=0;
+function updateSpot(now,oo){
+ if(!spot)return;
+ var live=oo>.6;
+ spot.classList.toggle("live",live);
+ if(!live){spotIdx=-1;return;}
+ if(spotIdx<0){spotStart=now;spotIdx=0;showSpot();}
+ else if(now-spotStart>2600&&!reduced){spotStart=now;spotIdx=(spotIdx+1)%PRODUCTS.length;showSpot();}
+}
+function showSpot(){
+ var p=PRODUCTS[spotIdx];
+ spot.innerHTML=(p.img?'<img alt="" onerror="this.outerHTML=\'<span class=&quot;ai&quot;>'+p.name.charAt(0)+'</span>\'" src="'+p.img+'">':'<span class="ai">'+p.name.charAt(0)+'</span>')+
+  '<span class="tag">'+(spotIdx+1)+' / '+PRODUCTS.length+' \u00b7 '+p.store+'</span><span class="nm">'+p.name+'</span><span class="p">'+p.price+'</span><span class="tap">Tap to see price &amp; use</span>';
+ spot.setAttribute("aria-label",p.name+", "+p.price+". Tap for details");
+ chips.forEach(function(c,i){c.el.classList.toggle("spot-on",i===spotIdx);});
+}
+if(spot)spot.addEventListener("click",function(){if(spotIdx>=0)openCard(PRODUCTS[spotIdx]);});
+/* moving technology background: cyan circuit light trails on canvas */
+var tech=document.getElementById("filmTech");
+if(tech&&!reduced){
+ var tx=tech.getContext("2d"),trails=[];
+ function sizeTech(){tech.width=Math.min(1280,innerWidth);tech.height=Math.min(800,innerHeight);}
+ sizeTech();addEventListener("resize",sizeTech);
+ for(var ti=0;ti<26;ti++)trails.push({x:Math.random(),y:Math.random(),s:.0006+Math.random()*.0018,l:.03+Math.random()*.09,h:Math.random()<.22});
+ (function drawTech(now){
+   var W=tech.width,H=tech.height;tx.clearRect(0,0,W,H);
+   trails.forEach(function(t){
+     t.x+=t.s; if(t.x-t.l>1){t.x=-t.l;t.y=Math.random();}
+     var y=t.y*H+Math.sin(now/1400+t.y*20)*6;
+     var g=tx.createLinearGradient((t.x-t.l)*W,y,t.x*W,y);
+     var col=t.h?"243,210,122":"56,189,248";
+     g.addColorStop(0,"rgba("+col+",0)");g.addColorStop(1,"rgba("+col+",.55)");
+     tx.strokeStyle=g;tx.lineWidth=t.h?2:1.4;tx.beginPath();
+     tx.moveTo((t.x-t.l)*W,y);tx.lineTo(t.x*W,y);tx.stroke();
+     tx.fillStyle="rgba("+col+",.9)";tx.beginPath();tx.arc(t.x*W,y,2,0,7);tx.fill();
+   });
+   requestAnimationFrame(drawTech);
+ })(0);
+}
+
 /* film engine */
 var frames=[].slice.call(document.querySelectorAll(".film-frame"));
 var beats=[].slice.call(document.querySelectorAll(".film-beat"));
 var dots=[].slice.call(document.querySelectorAll(".film-dot"));
 var floorEl=document.querySelector(".film-floor");
-var FLOORS=["THE ARRIVAL","THE GRAND MALL","THE LAPTOP FILM","THE ORBIT COLLECTION","THE COLLECTION"];
+var FLOORS=["THE STOREFRONT","INSIDE THE STORE","THE LAPTOP FILM","PRODUCTS ORBITING","AT THE COUNTER"];
 /* scene windows in scroll progress: [fadeInStart, full, fadeOutStart, out] */
 var SC=[[0,0,.16,.24],[.16,.24,.40,.48],[.40,.48,.62,.70],[.62,.70,.88,.96],[.88,.96,1.01,1.02]];
 var BEAT=[[0,.05,.13,.19],[.21,.27,.36,.42],[.45,.51,.58,.64],[.67,.73,.82,.88],[.90,.95,1.01,1.02]];
@@ -92,18 +134,24 @@ function render(now){
  var oo=ease(seg(p,.68,.76))*(1-ease(seg(p,.90,.97)));
  orbit.style.opacity=oo.toFixed(3);
  orbit.classList.toggle("live",oo>.55);
+ if(oo>.55&&!orbit.dataset.since)orbit.dataset.since=now;
+ if(oo<.2)delete orbit.dataset.since;
+ updateSpot(now,oo);
  if(oo>.01){
    var W=innerWidth,H=innerHeight,mobile=W<640;
    var radii=mobile?[[.30,.20],[.42,.30],[.52,.40]]:[[.26,.30],[.36,.40],[.46,.50]];
    var speeds=[.000045,-.000032,.000024];
+   var revealT=orbit.dataset.since? (now-(+orbit.dataset.since))/1000 : 99;
    chips.forEach(function(c){
+     var born=reduced?1:clamp((revealT-c.idx*0.09)/0.5,0,1);
+     c.born=ease(born);
      var n=ringCounts[c.ring];
      var a=(c.slot/n)*Math.PI*2 + now*speeds[c.ring] + p*2.2;
      var rx=radii[c.ring][0]*W, ry=radii[c.ring][1]*H;
      var x=Math.cos(a)*rx, y=Math.sin(a)*ry;
-     var depth=.72+.28*((Math.sin(a)+1)/2);
+     var depth=(.72+.28*((Math.sin(a)+1)/2))*(0.4+0.6*c.born);
      c.el.style.transform="translate(-50%,-50%) translate("+x.toFixed(1)+"px,"+y.toFixed(1)+"px) scale("+depth.toFixed(3)+")";
-     c.el.style.opacity=(oo*(.45+.55*depth)).toFixed(3);
+     c.el.style.opacity=(oo*c.born*(.45+.55*depth)).toFixed(3);
      c.el.style.zIndex=Math.round(depth*100);
    });
  }
