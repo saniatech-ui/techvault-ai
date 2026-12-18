@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lahore Skyline 360 — Concept Demo | Pin. Building. Floor. Inside.</title>
+<meta name="description" content="Premium 3D concept demo: tap a Lahore location pin, see the building, tap a floor, step inside a 360 view.">
+<link rel="modulepreload" href="three.min.js">
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#070b14;color:#eef2f8;overflow-x:hidden}
+:root{--gold:#d4af6a;--gold2:#f0d49a;--mut:#9fb0c3;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12)}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;background:linear-gradient(#070b14e6,#070b1400)}
+.logo{font-weight:800;letter-spacing:.22em}.logo b{color:var(--gold)} .tag{font-size:11px;letter-spacing:.18em;color:var(--mut);border:1px solid var(--line);padding:6px 10px;border-radius:99px}
+.cta{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#171106;border:0;padding:11px 18px;border-radius:99px;font-weight:800}
+.hero{padding:88px 5vw 26px;display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:end;max-width:1440px;margin:auto}
+.eyebrow{color:var(--gold);letter-spacing:.28em;font-size:12px;font-weight:800}
+h1{font-family:Georgia,serif;font-size:clamp(42px,6vw,84px);line-height:.98;font-weight:500;margin:14px 0}
+h1 em{color:var(--gold2);font-style:italic}
+.sub{color:var(--mut);font-size:18px;line-height:1.6;max-width:620px}
+.steps{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.step{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;font-size:14px}.step b{color:var(--gold)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{border:1px solid var(--line);border-radius:18px;padding:18px;background:var(--card)}.stat strong{font-size:30px;color:var(--gold2);display:block}.stat span{color:var(--mut);font-size:13px}
+.stageWrap{padding:10px 5vw 30px;max-width:1440px;margin:auto}
+.stage{position:relative;height:min(78vh,760px);min-height:540px;border:1px solid var(--line);border-radius:28px;overflow:hidden;background:radial-gradient(900px 500px at 70% 0%,#27405f,#0a1220 60%);box-shadow:0 40px 100px #0009}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#map{position:absolute;inset:0;transition:opacity .6s,transform .6s;background:radial-gradient(700px 420px at 78% 18%,#1d3a2e55,transparent),linear-gradient(160deg,#0d1a2b,#08101d)}
+#map.hide{opacity:0;pointer-events:none;transform:scale(1.04)}
+.mapTitle{position:absolute;left:26px;top:24px;z-index:3}.mapTitle h2{font-family:Georgia,serif;font-size:34px;font-weight:500}.mapTitle p{color:var(--mut)}
+.pin{position:absolute;z-index:4;transform:translate(-50%,-100%);background:none;border:0;color:#fff;text-align:center;filter:drop-shadow(0 10px 18px #000a)}
+.pin i{display:block;width:34px;height:34px;margin:auto;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:linear-gradient(135deg,var(--gold2),#b8862f);border:2px solid #fff3;position:relative;animation:bob 2.2s ease-in-out infinite}
+.pin i:after{content:"";position:absolute;inset:9px;border-radius:50%;background:#101827}
+.pin span{display:block;margin-top:7px;background:#0a1220d9;border:1px solid var(--line);padding:6px 10px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
+.pin:hover i{scale:1.15}@keyframes bob{50%{translate:0 -7px}}
+.hud{position:absolute;z-index:6;left:20px;bottom:20px;right:20px;display:flex;justify-content:space-between;gap:14px;align-items:end;pointer-events:none}
+.panel{pointer-events:auto;background:#0a1220d9;backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:20px;padding:18px;max-width:460px}
+.panel h3{font-family:Georgia,serif;font-size:28px;font-weight:500}.panel p{color:var(--mut);line-height:1.55;margin-top:6px}
+.price{color:var(--gold2);font-weight:800;font-size:20px;margin-top:10px}
+.btns{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.btn{border:1px solid var(--line);background:#ffffff14;color:#fff;padding:10px 14px;border-radius:99px;font-weight:700}.btn.gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#171106;border:0}
+.floors{pointer-events:auto;display:flex;flex-direction:column;gap:7px;background:#0a1220c9;border:1px solid var(--line);border-radius:18px;padding:12px;backdrop-filter:blur(12px)}
+.floors small{color:var(--mut);letter-spacing:.16em;font-weight:800}.floor{border:1px solid transparent;background:#ffffff10;color:#fff;border-radius:11px;padding:8px 12px;text-align:left;font-weight:700}.floor:hover,.floor.on{border-color:var(--gold);background:#d4af6a26}
+.badge{position:absolute;z-index:6;top:20px;right:20px;background:#0a1220c9;border:1px solid var(--line);padding:9px 13px;border-radius:99px;font-size:13px;font-weight:800}.badge b{color:var(--gold2)}
+.hint{position:absolute;z-index:6;top:20px;left:50%;transform:translateX(-50%);background:#0008;border:1px solid var(--line);padding:8px 14px;border-radius:99px;color:#dbe6f2;font-size:13px;white-space:nowrap}
+section{padding:64px 5vw;max-width:1440px;margin:auto}h2.sec{font-family:Georgia,serif;font-size:clamp(32px,4vw,54px);font-weight:500;margin-bottom:12px}.lead{color:var(--mut);line-height:1.7;max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}.card{border:1px solid var(--line);background:var(--card);border-radius:22px;padding:22px;transition:.3s}.card:hover{transform:translateY(-5px);border-color:#d4af6a88}.card h3{font-size:21px;margin:8px 0}.card p{color:var(--mut);line-height:1.6}.card .price{font-size:17px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px;max-width:820px}input,select,textarea{background:#0d1626;border:1px solid var(--line);color:#fff;border-radius:14px;padding:15px;font:inherit}textarea{grid-column:1/-1}form button{grid-column:1/-1}
+#ok{display:none;margin-top:16px;color:#9fe8b1;font-weight:700}
+footer{padding:34px 5vw;border-top:1px solid var(--line);color:var(--mut);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.reveal{opacity:0;transform:translateY(24px);transition:.8s}.reveal.in{opacity:1;transform:none}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.stage{height:72vh;min-height:560px}.floors{display:none}.hint{display:none}.panel{max-width:78vw}}
+@media(max-width:560px){.grid,form{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr 1fr}.stat strong{font-size:20px}nav .tag{display:none}}
+</style></head><body>
+<nav><div class="logo">LAHORE <b>SKYLINE</b> 360</div><span class="tag">CONCEPT DEMO</span><a class="cta" href="#enquiry">Book a Viewing</a></nav>
+
+<header class="hero">
+ <div><div class="eyebrow">360° PROPERTY EXPERIENCE</div>
+ <h1>Tap the pin.<br>Enter the <em>building.</em><br>Live the floor.</h1>
+ <p class="sub">No office visit needed. Your client opens one link, sees every project on the Lahore map, taps a location, walks into the building in 3D, chooses a floor — and steps inside a full 360° view.</p>
+ <div class="steps"><div class="step"><b>1</b> Location pin</div><div class="step"><b>2</b> 3D building</div><div class="step"><b>3</b> Choose floor</div><div class="step"><b>4</b> 360° inside</div></div></div>
+ <div class="stats"><div class="stat"><strong data-n="4">0</strong><span>Lahore locations</span></div><div class="stat"><strong data-n="32">0</strong><span>floors to explore</span></div><div class="stat"><strong data-n="360">0</strong><span>degree inside view</span></div></div>
+</header>
+
+<div class="stageWrap"><div class="stage" id="stage">
+ <canvas id="gl"></canvas>
+ <div id="map">
+  <svg width="100%" height="100%" viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true">
+   <path d="M-20 470 C220 400 330 520 560 430 S880 300 1030 360" stroke="#2e6f8e" stroke-width="34" fill="none" opacity=".45"/>
+   <g stroke="#ffffff22" stroke-width="10"><path d="M60 620 L360 0"/><path d="M0 180 L1000 90"/><path d="M180 620 L760 0"/><path d="M0 430 L1000 520"/><path d="M520 620 L900 0"/></g>
+   <g stroke="#d4af6a55" stroke-width="3" stroke-dasharray="14 12"><path d="M60 620 L360 0"/><path d="M0 180 L1000 90"/><path d="M180 620 L760 0"/></g>
+   <g fill="#ffffff14"><circle cx="210" cy="150" r="70"/><circle cx="790" cy="430" r="95"/><circle cx="610" cy="170" r="55"/></g>
+   
+   <text x="430" y="500" fill="#7fb6cc" font-size="17" letter-spacing="4">RIVER RAVI</text>
+  </svg>
+  <div class="mapTitle"><h2>Our locations in Lahore</h2><p>Tap any golden pin to see the building.</p></div>
+ </div>
+ <div class="hint" id="hint">👆 Tap a golden pin</div>
+ <div class="badge" id="badge">Step <b>1 / 4</b> · Map</div>
+ <div class="hud">
+  <div class="panel"><h3 id="pTitle">Four addresses. One link.</h3><p id="pText">DHA, Gulberg, Bahria Town and Johar Town — every project pinned on one map, ready for a client sitting anywhere.</p><div class="price" id="pPrice"></div>
+   <div class="btns"><button class="btn" id="backBtn" style="display:none">← Back</button><button class="btn gold" id="mainBtn" style="display:none">Step inside 360° →</button><a class="btn" href="#enquiry">Enquire</a></div></div>
+  <div class="floors" id="floors" style="display:none"><small>CHOOSE A FLOOR</small></div>
+ </div>
+</div></div>
+
+<section class="reveal"><h2 class="sec">Why this closes clients</h2><p class="lead">A client who cannot visit still sees the exact location, the building from outside, every floor, and the inside in 360°. Everything is shown right there, on their phone — so the decision becomes easy.</p>
+ <div class="grid" id="cards"></div></section>
+
+<section class="reveal"><h2 class="sec">Built for selling, not just showing</h2>
+ <div class="grid">
+  <div class="card"><h3>📍 Map pins</h3><p>Every project and office pinned on the city map. One tap opens that building.</p></div>
+  <div class="card"><h3>🏙️ 3D building</h3><p>The tower rises in front of the client and slowly rotates, floor by floor.</p></div>
+  <div class="card"><h3>🌀 360° inside</h3><p>Drag to look around the floor — living, kitchen, bedroom and the city view.</p></div>
+  <div class="card"><h3>⚡ Fast on mobile</h3><p>Lightweight 3D, no heavy downloads. Opens in seconds on a normal phone.</p></div>
+ </div></section>
+
+<section id="enquiry" class="reveal"><h2 class="sec">Book a private viewing</h2><p class="lead">Tell us which location you liked. We will call you back with floor plans and payment details.</p>
+ <form id="form"><input required placeholder="Your name"><input required placeholder="WhatsApp number"><select id="sel"></select><select><option>Preferred floor: Any</option><option>Lower floors</option><option>Middle floors</option><option>Penthouse</option></select><textarea rows="3" placeholder="Anything you want to ask?"></textarea><button class="cta">Request a call back</button></form>
+ <div id="ok">✓ Thank you. Your viewing request is noted — we will contact you shortly. (Demo form)</div></section>
+
+<footer><span>LAHORE SKYLINE 360 — Concept Demo</span><span>Prices & projects are demo content. Real projects, photos and 360° tours plug into the same engine.</span></footer>
+
+<script type="module">
+import * as THREE from "./three.min.js";
+const PROJECTS=[
+ {name:"DHA Phase 6 Residences",area:"DHA Phase 6, Lahore",x:74,y:66,tint:0xd4af6a,price:"From PKR 2.85 Crore",desc:"Corner tower by the main boulevard. Wide balconies, double-height lobby and a rooftop deck over DHA.",floors:8},
+ {name:"Gulberg Heights",area:"Main Boulevard, Gulberg",x:46,y:38,tint:0x9fc7e8,price:"From PKR 3.40 Crore",desc:"In the heart of the city — offices below, residences above, Lahore spread out on every side.",floors:8},
+ {name:"Bahria Sky Villas",area:"Bahria Town, Lahore",x:20,y:74,tint:0xa8e0b8,price:"From PKR 2.20 Crore",desc:"Quiet, green and gated. Family floors with park views and evening light in every room.",floors:8},
+ {name:"Johar Town Tower",area:"Johar Town, Lahore",x:34,y:56,tint:0xf0b8c8,price:"From PKR 1.95 Crore",desc:"Smart-size luxury near the Expo Centre — the easiest first step onto the property ladder.",floors:8}];
+const FLOOR_NAMES=["Lobby & Amenities","1 Bed Residence","2 Bed Residence","2 Bed Corner","3 Bed Residence","3 Bed Sky","Duplex Residence","Penthouse"];
+let mode="map",cur=null,curFloor=4,yaw=0,pitch=0,drag=null,auto=true;
+const $=id=>document.getElementById(id);
+// pins + cards
+PROJECTS.forEach((p,i)=>{
+ const b=document.createElement("button");b.className="pin";b.style.left=p.x+"%";b.style.top=p.y+"%";
+ b.innerHTML=`<i></i><span>${p.area.split(",")[0]}</span>`;b.onclick=()=>openProject(i);$("map").appendChild(b);
+ $("cards").innerHTML+=`<div class="card"><div class="eyebrow">${p.area.toUpperCase()}</div><h3>${p.name}</h3><p>${p.desc}</p><div class="price">${p.price}</div><div class="btns"><button class="btn gold" onclick="openProject(${i});document.getElementById('stage').scrollIntoView({behavior:'smooth'})">View in 3D →</button></div></div>`;
+ $("sel").innerHTML+=`<option>${p.name}</option>`;
+});
+FLOOR_NAMES.forEach((n,i)=>{const b=document.createElement("button");b.className="floor";b.textContent=(i+1)+" · "+n;b.onclick=()=>enterFloor(i);$("floors").appendChild(b);});
+
+// three setup
+const canvas=$("gl"),renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x0a1424,60,160);
+const camera=new THREE.PerspectiveCamera(50,1,.1,400);
+scene.add(new THREE.HemisphereLight(0xcfe4ff,0x2a2118,1.15));
+const sun=new THREE.DirectionalLight(0xffe3b0,2.2);sun.position.set(30,45,25);scene.add(sun);
+function tex(w,h,fn){const c=document.createElement("canvas");c.width=w;c.height=h;fn(c.getContext("2d"),w,h);const t=new THREE.CanvasTexture(c);return t}
+const winTex=tex(256,256,(g,w,h)=>{g.fillStyle="#16233a";g.fillRect(0,0,w,h);for(let y=0;y<8;y++)for(let x=0;x<6;x++){g.fillStyle=Math.random()>.35?"#ffd98f":"#3d5a7d";g.globalAlpha=.55+Math.random()*.45;g.fillRect(14+x*40,14+y*30,26,18)}});
+const marble=tex(256,256,(g,w,h)=>{g.fillStyle="#e8e2d6";g.fillRect(0,0,w,h);g.strokeStyle="#b9ac93";for(let i=0;i<26;i++){g.beginPath();g.moveTo(Math.random()*w,0);g.bezierCurveTo(Math.random()*w,h*.3,Math.random()*w,h*.6,Math.random()*w,h);g.stroke()}});
+marble.wrapS=marble.wrapT=THREE.RepeatWrapping;marble.repeat.set(4,4);
+const mat=(c,r=.6,m=.1)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+function box(parent,w,h,d,x,y,z,material){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);o.position.set(x,y,z);parent.add(o);return o}
+
+// building group
+const building=new THREE.Group();scene.add(building);
+const ground=new THREE.Mesh(new THREE.CircleGeometry(55,48),mat(0x12233a,.95));ground.rotation.x=-Math.PI/2;building.add(ground);
+const road=new THREE.Mesh(new THREE.RingGeometry(20,27,48),mat(0x0b1626,.95));road.rotation.x=-Math.PI/2;road.position.y=.02;building.add(road);
+for(let i=0;i<26;i++){const a=i/26*Math.PI*2,r=31+Math.random()*14,t=new THREE.Group();
+ const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.18,.25,1.6,6),mat(0x5a4230));trunk.position.y=.8;t.add(trunk);
+ const leaf=new THREE.Mesh(new THREE.SphereGeometry(1.3+Math.random(),10,8),mat(0x2e6b45,.9));leaf.position.y=2.6;t.add(leaf);
+ t.position.set(Math.cos(a)*r,0,Math.sin(a)*r);building.add(t)}
+for(let i=0;i<14;i++){const a=Math.random()*Math.PI*2,r=38+Math.random()*22,h=6+Math.random()*20;
+ box(building,5,h,5,Math.cos(a)*r,h/2,Math.sin(a)*r,new THREE.MeshStandardMaterial({map:winTex,roughness:.8}))}
+let floorMeshes=[],towerTop=null;
+function buildTower(tint){
+ floorMeshes.forEach(f=>building.remove(f));if(towerTop)building.remove(towerTop);floorMeshes=[];
+ box(building,17,1.2,15,0,.6,0,mat(0x24344d,.7));
+ for(let i=0;i<8;i++){
+  const m=new THREE.MeshStandardMaterial({map:winTex,roughness:.45,metalness:.25,emissive:0x000000});
+  const f=box(building,12-i*.35,3.1,11-i*.3,0,2.8+i*3.25,0,m);f.userData.floor=i;floorMeshes.push(f);
+  box(building,12.7-i*.35,.28,11.7-i*.3,0,4.45+i*3.25,0,mat(tint,.35,.7));
+ }
+ towerTop=new THREE.Group();
+ box(towerTop,8,1.6,7,0,0,0,mat(0x1b2a44,.5,.4));
+ const spire=new THREE.Mesh(new THREE.CylinderGeometry(.06,.35,6,8),mat(tint,.3,.9));spire.position.y=3.8;towerTop.add(spire);
+ const beacon=new THREE.Mesh(new THREE.SphereGeometry(.42,12,10),new THREE.MeshBasicMaterial({color:0xffd98f}));beacon.position.y=6.9;towerTop.add(beacon);
+ towerTop.position.y=29.4;building.add(towerTop);
+ building.scale.set(1,.001,1); // rise animation
+}
+
+// interior group
+const room=new THREE.Group();room.visible=false;scene.add(room);
+(function buildRoom(){
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(26,18),new THREE.MeshStandardMaterial({map:marble,roughness:.25,metalness:.15}));
+ floor.rotation.x=-Math.PI/2;room.add(floor);
+ const ceil=box(room,26,.3,18,0,6.2,0,mat(0xf2ead9,.9));
+ box(room,26,6.2,.3,0,3.1,-9,mat(0xe9dfca,.9));           // back wall
+ box(room,.3,6.2,18,-13,3.1,0,mat(0xdfd2b8,.9));           // left
+ box(room,.3,6.2,18,13,3.1,0,mat(0xe9dfca,.9));            // right
+ // glass wall + city view (front, +z)
+ const city=tex(1024,384,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,"#f7c873");gr.addColorStop(.55,"#e88ca0");gr.addColorStop(1,"#33415e");g.fillStyle=gr;g.fillRect(0,0,w,h);
+  g.fillStyle="#ffe9b0";g.beginPath();g.arc(w*.72,h*.42,42,0,7);g.fill();
+  for(let x=0;x<w;){const bw=30+Math.random()*70,bh=70+Math.random()*190;g.fillStyle="#1c2942";g.fillRect(x,h-bh,bw,bh);
+   g.fillStyle="#ffd98f";for(let i=0;i<40;i++)if(Math.random()>.4)g.fillRect(x+4+Math.random()*(bw-10),h-bh+6+Math.random()*(bh-14),4,5);x+=bw+6}});
+ const glass=new THREE.Mesh(new THREE.PlaneGeometry(26,6.2),new THREE.MeshBasicMaterial({map:city}));
+ glass.position.set(0,3.1,9);glass.rotation.y=Math.PI;room.add(glass);
+ for(let i=-3;i<=3;i++)box(room,.18,6.2,.18,i*3.7,3.1,8.9,mat(0x8a6d35,.35,.8));
+ // rug, sofa, table, kitchen, bed corner, plants, chandelier
+ const rug=new THREE.Mesh(new THREE.CircleGeometry(4.6,36),mat(0x7a2e3a,.95));rug.rotation.x=-Math.PI/2;rug.position.set(-3,.03,1);room.add(rug);
+ const sofaM=mat(0x2e4a5e,.85);box(room,6,1.1,2.2,-3,.75,-1.4,sofaM);box(room,6,1.6,.6,-3,1.5,-2.4,sofaM);
+ box(room,.7,1.5,2.2,-6.2,1,-1.4,sofaM);box(room,.7,1.5,2.2,.2,1,-1.4,sofaM);
+ box(room,3.2,.18,1.5,-3,.55,1.2,mat(0xd4af6a,.3,.8));
+ box(room,7,1.15,1.6,8.6,.58,-7.6,mat(0x33455e,.5));box(room,7,.16,1.8,8.6,1.24,-7.6,mat(0xe8e2d6,.3));
+ for(let i=0;i<4;i++){const s=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.12,14),mat(0xd4af6a,.4,.7));s.position.set(6.2+i*1.6,1.05,-6.2);room.add(s);
+  const leg=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,1,8),mat(0x555555,.4,.8));leg.position.set(6.2+i*1.6,.5,-6.2);room.add(leg)}
+ box(room,4.6,.9,3.2,-9.8,.45,5.4,mat(0xf4efe4,.9));box(room,4.6,1.7,.35,-9.8,1.2,7.1,mat(0x8a6d35,.6));
+ box(room,4.7,.35,3.3,-9.8,.98,5.4,mat(0xb8862f,.85));
+ [[-11.5,-7.5],[11.8,6.8],[-11.8,7.6]].forEach(([x,z])=>{const pot=new THREE.Mesh(new THREE.CylinderGeometry(.55,.42,1,12),mat(0x8a6d35,.5,.6));pot.position.set(x,.5,z);room.add(pot);
+  const leaf=new THREE.Mesh(new THREE.SphereGeometry(1.15,10,8),mat(0x2e7d4f,.9));leaf.position.set(x,2.1,z);room.add(leaf)});
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(1.7,.09,10,40),mat(0xd4af6a,.25,.95));
+ ring.rotation.x=Math.PI/2;ring.position.set(-3,5.2,0);room.add(ring);
+ for(let i=0;i<12;i++){const a=i/12*Math.PI*2,bulb=new THREE.Mesh(new THREE.SphereGeometry(.14,10,8),new THREE.MeshBasicMaterial({color:0xffe9b0}));
+  bulb.position.set(-3+Math.cos(a)*1.7,5.05,Math.sin(a)*1.7);room.add(bulb)}
+ const warm=new THREE.PointLight(0xffd9a0,60,40);warm.position.set(-3,5,0);room.add(warm);
+ const warm2=new THREE.PointLight(0xffe3b0,35,34);warm2.position.set(8,4.6,-5);room.add(warm2);
+ // wood slats + TV + dining (premium detail)
+ for(let i=0;i<14;i++)box(room,.28,6.2,.16,-12.7,.0+3.1,-6+i*.92,mat(0x6e4f2c,.55));
+ box(room,.18,2.5,4.6,12.75,3.2,-2,mat(0x0c1422,.3,.6));
+ box(room,.1,2.2,4.3,12.62,3.2,-2,new THREE.MeshBasicMaterial({color:0x1d3a5f}));
+ box(room,4.4,.18,2,5.5,1.02,4.6,mat(0x4a3826,.5));
+ [[3.8,3.4],[5.5,3.4],[7.2,3.4],[3.8,5.8],[5.5,5.8],[7.2,5.8]].forEach(([x,z])=>{box(room,.85,1,.85,x,.5,z,mat(0x2e4a5e,.85))});
+ const pend=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,1.6,8),mat(0x8a6d35,.4,.8));pend.position.set(5.5,5.4,4.6);room.add(pend);
+ const shade=new THREE.Mesh(new THREE.ConeGeometry(.85,.8,20,1,true),mat(0xd4af6a,.35,.8));shade.position.set(5.5,4.5,4.6);room.add(shade);
+ // wall art
+ const art=tex(256,320,(g,w,h)=>{g.fillStyle="#14263f";g.fillRect(0,0,w,h);g.strokeStyle="#d4af6a";g.lineWidth=7;
+  for(let i=0;i<6;i++){g.beginPath();g.arc(w/2,h/2,24+i*19,0,7);g.stroke()}});
+ const artM=new THREE.Mesh(new THREE.PlaneGeometry(3,3.8),new THREE.MeshBasicMaterial({map:art}));
+ artM.position.set(-3,3.4,-8.8);room.add(artM);
+})();
+
+function setPanel(title,text,price,step,stepName){
+ $("pTitle").textContent=title;$("pText").textContent=text;$("pPrice").textContent=price||"";
+ $("badge").innerHTML=`Step <b>${step} / 4</b> · ${stepName}`;
+}
+function openProject(i){
+ cur=PROJECTS[i];mode="building";auto=true;
+ $("map").classList.add("hide");building.visible=true;room.visible=false;
+ buildTower(cur.tint);
+ $("floors").style.display="flex";$("backBtn").style.display="";$("mainBtn").style.display="";
+ $("mainBtn").textContent="Step inside 360° →";$("hint").textContent="🏙️ Tap a floor — or use the floor list";
+ document.querySelectorAll(".floor").forEach(f=>f.classList.remove("on"));
+ setPanel(cur.name,cur.desc+" Tap any floor of the tower to step inside it.",cur.price+"  ·  "+cur.area,2,"3D Building");
+}
+function enterFloor(i){
+ if(!cur)return;curFloor=i;mode="inside";yaw=.6;pitch=0;auto=true;
+ building.visible=false;room.visible=true;$("floors").style.display="flex";
+ document.querySelectorAll(".floor").forEach((f,j)=>f.classList.toggle("on",j===i));
+ $("mainBtn").textContent="Book this floor →";$("hint").textContent="🌀 Drag to look around 360°";
+ const sizes=["—","650 sq ft","1,050 sq ft","1,180 sq ft","1,450 sq ft","1,520 sq ft","2,100 sq ft","2,800 sq ft"];
+ setPanel("Floor "+(i+1)+" · "+FLOOR_NAMES[i],
+  "You are standing inside. Drag to look all around — living space, kitchen, bedroom corner and the Lahore skyline through the glass wall.",
+  cur.price+"  ·  "+sizes[i],4,"360° Inside");
+}
+$("mainBtn").onclick=()=>{if(mode==="building")enterFloor(curFloor);else document.getElementById("enquiry").scrollIntoView({behavior:"smooth"})};
+$("backBtn").onclick=()=>{
+ if(mode==="inside"){mode="building";room.visible=false;building.visible=true;auto=true;
+  $("mainBtn").textContent="Step inside 360° →";$("hint").textContent="🏙️ Tap a floor — or use the floor list";
+  setPanel(cur.name,cur.desc,cur.price+"  ·  "+cur.area,2,"3D Building");}
+ else{mode="map";$("map").classList.remove("hide");$("floors").style.display="none";
+  $("backBtn").style.display="none";$("mainBtn").style.display="none";$("hint").textContent="👆 Tap a golden pin";
+  setPanel("Four addresses. One link.","DHA, Gulberg, Bahria Town and Johar Town — every project pinned on one map, ready for a client sitting anywhere.","",1,"Map");}
+};
+// drag look + floor picking
+const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();let downAt=null;
+canvas.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY};downAt=[e.clientX,e.clientY];auto=false});
+addEventListener("pointerup",e=>{
+ if(downAt&&mode==="building"&&Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])<6){
+  const r=canvas.getBoundingClientRect();
+  ptr.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);
+  ray.setFromCamera(ptr,camera);
+  const hit=ray.intersectObjects(floorMeshes)[0];
+  if(hit)enterFloor(hit.object.userData.floor);
+ }
+ drag=null;downAt=null;setTimeout(()=>auto=true,3500);
+});
+canvas.addEventListener("pointermove",e=>{
+ if(!drag)return;
+ if(mode==="inside"){yaw-=(e.clientX-drag.x)*.005;pitch=Math.max(-.55,Math.min(.55,pitch-(e.clientY-drag.y)*.004));}
+ drag={x:e.clientX,y:e.clientY};
+});
+function resize(){const s=$("stage"),w=s.clientWidth,h=s.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+addEventListener("resize",resize);resize();
+let t=0;
+(function loop(){
+ requestAnimationFrame(loop);t+=.016;
+ if(building.scale.y<1)building.scale.y=Math.min(1,building.scale.y+.022);
+ if(mode==="map"){camera.position.set(Math.sin(t*.12)*46,26,46);camera.lookAt(0,10,0);scene.background=new THREE.Color(0x0a1424)}
+ else if(mode==="building"){
+  if(auto)yaw+=.0035;
+  camera.position.set(Math.sin(yaw)*44,20+Math.sin(t*.5)*1.6,Math.cos(yaw)*44);camera.lookAt(0,13,0);
+  scene.background=new THREE.Color(0x0d1a2e);
+  floorMeshes.forEach((f,i)=>f.material.emissive.setHex(i===curFloor?0x664d14:0x000000));
+ }else{
+  if(auto)yaw+=.0016;
+  camera.position.set(0,3.1,0);
+  camera.lookAt(Math.sin(yaw)*10,3.1+Math.tan(pitch)*10,Math.cos(yaw)*10);
+  scene.background=new THREE.Color(0x1a140d);
+ }
+ renderer.render(scene,camera);
+})();
+// counters + reveal + form
+document.querySelectorAll("[data-n]").forEach(el=>{let n=+el.dataset.n,v=0;const iv=setInterval(()=>{v+=Math.ceil(n/40);if(v>=n){v=n;clearInterval(iv)}el.textContent=v+(n===360?"°":"")},40)});
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("in")));document.querySelectorAll(".reveal").forEach(e=>io.observe(e));
+$("form").onsubmit=e=>{e.preventDefault();$("ok").style.display="block";$("form").reset()};
+window.openProject=openProject;window.__demo={openProject,enterFloor,get mode(){return mode}};
+</script></body></html>
