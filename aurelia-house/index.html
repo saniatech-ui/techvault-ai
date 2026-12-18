@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AURELIA HOUSE — Concept Demo | Scroll Through Luxury</title>
+<meta name="description" content="Premium concept demo: scroll-driven 3D luxury residence walkthrough with floor plans, amenities, gallery and private viewing enquiry.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141210;--paper:#f4efe7;--sand:#c9a876;--gold:#a8895c;--mut:#7a7267;--line:rgba(20,18,16,.14);--dark:#100e0c}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:Manrope,system-ui,sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+#loader{position:fixed;inset:0;background:var(--dark);color:#f4efe7;z-index:99;display:grid;place-items:center;transition:opacity .8s,visibility .8s}
+#loader.done{opacity:0;visibility:hidden}.load{text-align:center}.load h1{font-family:"Cormorant Garamond",serif;font-size:clamp(42px,8vw,84px);letter-spacing:.18em;font-weight:500}
+.load p{letter-spacing:.35em;font-size:11px;text-transform:uppercase;color:var(--sand);margin:10px 0 28px}.bar{width:min(320px,70vw);height:1px;background:#3a342c;margin:auto}.bar i{display:block;height:100%;width:0;background:var(--sand);transition:width .3s}
+header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(18px,4vw,54px);color:#fff;mix-blend-mode:difference}
+.logo{font-family:"Cormorant Garamond",serif;font-size:26px;letter-spacing:.22em}.logo small{display:block;font-family:Manrope;font-size:9px;letter-spacing:.4em}
+nav{display:flex;gap:30px;font-size:12px;letter-spacing:.18em;text-transform:uppercase}nav a{opacity:.85}nav a:hover{opacity:1;color:var(--sand)}
+.cta{border:1px solid #fff;padding:11px 18px;border-radius:99px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;background:transparent;color:#fff}.cta:hover{background:#fff;color:#000}
+@media(max-width:760px){nav{display:none}}
+#journey{height:650vh;position:relative;background:var(--dark)}
+.sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.55) 100%),linear-gradient(to top,rgba(0,0,0,.55),transparent 35%)}
+.beat{position:absolute;left:clamp(20px,6vw,84px);right:clamp(20px,6vw,84px);bottom:11vh;max-width:640px;color:#fff;opacity:0;transform:translateY(34px);transition:opacity .7s,transform .7s;pointer-events:none;text-shadow:0 2px 30px rgba(0,0,0,.5)}
+.beat.on{opacity:1;transform:none}.eyebrow{color:var(--sand);letter-spacing:.38em;text-transform:uppercase;font-size:11px;font-weight:800;margin-bottom:14px}
+.beat h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(42px,7vw,88px);line-height:.92}.beat h2 em{color:var(--sand)}
+.beat p{margin-top:18px;font-size:clamp(15px,2vw,19px);line-height:1.65;color:rgba(255,255,255,.86);max-width:520px}
+.facts{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.facts span{border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(8px);padding:9px 14px;border-radius:99px;font-size:12px;letter-spacing:.08em}
+.hud{position:absolute;right:clamp(18px,4vw,54px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;align-items:center;color:#fff}
+.hud button{width:10px;height:10px;border-radius:50%;border:1px solid #fff;background:transparent;padding:0;transition:.3s}.hud button.on{background:var(--sand);transform:scale(1.5);border-color:var(--sand)}
+.hud small{writing-mode:vertical-rl;letter-spacing:.3em;font-size:10px;text-transform:uppercase;opacity:.8}
+.scrollhint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:#fff;font-size:11px;letter-spacing:.35em;text-transform:uppercase;text-align:center;animation:bob 2s infinite}
+@keyframes bob{50%{transform:translate(-50%,8px)}}
+.progress{position:absolute;bottom:0;left:0;height:3px;background:var(--sand);width:0;z-index:5}
+.roomtag{position:absolute;top:96px;left:clamp(20px,6vw,84px);color:#fff;font-size:12px;letter-spacing:.3em;text-transform:uppercase}.roomtag b{color:var(--sand)}
+.mode{position:absolute;top:88px;right:clamp(18px,4vw,54px);z-index:6;background:rgba(0,0,0,.35);color:#fff;border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(10px);padding:10px 16px;border-radius:99px;font-size:12px;letter-spacing:.12em}
+section{padding:clamp(70px,10vw,130px) clamp(20px,6vw,84px)}
+.kicker{color:var(--gold);letter-spacing:.35em;text-transform:uppercase;font-size:11px;font-weight:800}
+h3.title{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(40px,6vw,76px);line-height:1;margin:14px 0 18px}h3.title em{color:var(--gold)}
+.lead{color:var(--mut);line-height:1.75;max-width:640px;font-size:17px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:54px}
+.stat{padding:30px 18px;border-right:1px solid var(--line)}.stat b{font-family:"Cormorant Garamond",serif;font-size:52px;font-weight:500;display:block}.stat span{color:var(--mut);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.stat{border-bottom:1px solid var(--line)}}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:50px}@media(max-width:900px){.cards{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:.4s}.card:hover{transform:translateY(-8px);box-shadow:0 30px 60px rgba(0,0,0,.14)}
+.card img{width:100%;height:260px;object-fit:cover;display:block}.card div{padding:26px}.card h4{font-family:"Cormorant Garamond",serif;font-size:34px;font-weight:600}
+.price{color:var(--gold);font-weight:800;margin:8px 0}.card p{color:var(--mut);line-height:1.65}.card ul{list-style:none;padding:16px 0;color:#4c463e;line-height:2;font-size:14px}
+.card button{width:100%;padding:14px;border-radius:99px;border:1px solid var(--ink);background:var(--ink);color:#fff;letter-spacing:.1em}.card button:hover{background:var(--gold);border-color:var(--gold)}
+.dark{background:var(--dark);color:var(--paper)}.dark .lead{color:#b7ad9f}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:36px 0}.tabs button{padding:12px 20px;border-radius:99px;border:1px solid #4a443b;background:transparent;color:inherit}.tabs button.on{background:var(--sand);color:#171310;border-color:var(--sand);font-weight:800}
+.plan{display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:center}@media(max-width:900px){.plan{grid-template-columns:1fr}}
+.plan svg{width:100%;background:#191612;border:1px solid #373128;border-radius:22px}
+.room{fill:#24201a;stroke:#6d604d;transition:.3s;cursor:pointer}.room:hover,.room.sel{fill:#a8895c}.rlabel{fill:#f4efe7;font-size:13px;font-family:Manrope;pointer-events:none}
+.planinfo h4{font-family:"Cormorant Garamond",serif;font-size:42px;font-weight:500}.planinfo p{color:#b7ad9f;line-height:1.75;margin:14px 0}.planinfo li{line-height:2;color:#e8e0d2}
+.amen{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px}@media(max-width:900px){.amen{grid-template-columns:1fr 1fr}}
+.amen div{border:1px solid var(--line);border-radius:18px;padding:26px;background:rgba(255,255,255,.45)}.amen b{font-size:30px;display:block;margin-bottom:12px}.amen h5{font-size:17px;margin-bottom:8px}.amen p{color:var(--mut);line-height:1.6;font-size:14px}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:48px}@media(max-width:800px){.gal{grid-template-columns:1fr 1fr}}
+.gal img{width:100%;height:250px;object-fit:cover;border-radius:16px;cursor:zoom-in;transition:.4s}.gal img:hover{transform:scale(1.02)}
+.gal img:first-child{grid-column:span 2}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}@media(max-width:900px){.calc{grid-template-columns:1fr}}
+label{font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;display:block;margin:24px 0 10px}
+input[type=range]{width:100%;accent-color:var(--gold)}output{font-weight:800;color:var(--gold)}
+.result{background:var(--ink);color:#fff;border-radius:24px;padding:42px}.result small{letter-spacing:.3em;text-transform:uppercase;color:var(--sand)}
+.result b{font-family:"Cormorant Garamond",serif;font-size:clamp(48px,7vw,78px);font-weight:500;display:block;margin:12px 0}.result p{color:#cbc2b4;line-height:1.7}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px;max-width:860px}@media(max-width:700px){form{grid-template-columns:1fr}}
+form input,form select,form textarea{width:100%;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:#fff;font:inherit}
+form textarea{grid-column:1/-1}form button{grid-column:1/-1;padding:17px;border:0;border-radius:99px;background:var(--ink);color:#fff;letter-spacing:.14em;text-transform:uppercase;font-weight:800}
+form button:hover{background:var(--gold)}#formmsg{margin-top:18px;font-weight:700;color:#2e6b34}
+details{border-top:1px solid var(--line);padding:22px 0}summary{font-weight:800;cursor:pointer;font-size:18px}details p{color:var(--mut);line-height:1.7;margin-top:12px;max-width:760px}
+footer{background:var(--dark);color:#cfc6b8;padding:60px clamp(20px,6vw,84px);display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.demo{position:fixed;left:16px;bottom:16px;z-index:60;background:rgba(16,14,12,.85);color:#f4efe7;padding:9px 14px;border-radius:99px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;backdrop-filter:blur(8px)}
+.book{position:fixed;right:16px;bottom:16px;z-index:60;background:var(--gold);color:#fff;padding:15px 22px;border-radius:99px;font-weight:800;box-shadow:0 16px 40px rgba(0,0,0,.3)}
+#lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:90;display:none;place-items:center;padding:24px}#lightbox.open{display:grid}
+#lightbox img{max-width:94vw;max-height:88vh;border-radius:14px}#lightbox button{position:absolute;top:20px;right:24px;background:none;border:0;color:#fff;font-size:38px}
+.reveal{opacity:0;transform:translateY(36px);transition:.9s cubic-bezier(.16,1,.3,1)}.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<div id="loader"><div class="load"><p>Private Residence · Concept Demo</p><h1>AURELIA</h1><div class="bar"><i id="loadbar"></i></div><p id="loadpct">Preparing your walkthrough</p></div></div>
+<header><a class="logo" href="#top">AURELIA<small>HOUSE · EST. 2026</small></a>
+<nav><a href="#residences">Residences</a><a href="#plan">Floor Plan</a><a href="#amenities">Amenities</a><a href="#gallery">Gallery</a><a href="#faq">FAQ</a></nav>
+<a class="cta" href="#enquiry">Book a Viewing</a></header>
+
+<main id="top">
+<div id="journey"><div class="sticky">
+<canvas id="scene" aria-label="Interactive 3D walkthrough of a luxury residence"></canvas><div class="vignette"></div>
+<div class="roomtag"><b id="roomnum">01</b> / 05 &nbsp; <span id="roomname">Arrival Hall</span></div>
+<button class="mode" id="modeBtn" aria-label="Toggle day and dusk lighting">☾ Dusk Mode</button>
+
+<article class="beat on"><p class="eyebrow">Scroll to walk inside</p><h2>Don't just view it.<br><em>Walk through it.</em></h2><p>A private residence presented as a film you control. Keep scrolling — the camera moves room to room, exactly like the reference experience.</p><div class="facts"><span>5 Bedrooms</span><span>6 Baths</span><span>8,400 sq ft</span><span>From $2.4M</span></div></article>
+<article class="beat"><p class="eyebrow">01 · The Living Gallery</p><h2>Light, volume,<br><em>and silence.</em></h2><p>Double-height ceilings, book-matched stone and a sculptural lounge made for slow evenings and serious entertaining.</p><div class="facts"><span>6.2m ceiling</span><span>Italian marble</span><span>Smart lighting</span></div></article>
+<article class="beat"><p class="eyebrow">02 · Kitchen &amp; Private Bar</p><h2>Where evenings<br><em>begin.</em></h2><p>Walnut slats, a stone island for eight, and a back-lit cellar wall. Chef's kitchen, hidden pantry, coffee station.</p><div class="facts"><span>Gaggenau suite</span><span>Wine cellar</span><span>Breakfast terrace</span></div></article>
+<article class="beat"><p class="eyebrow">03 · The Primary Suite</p><h2>A hotel suite,<br><em>that is yours.</em></h2><p>Wake to garden light. Dressing gallery, spa bath, private lounge and blackout automation — rest, engineered.</p><div class="facts"><span>1,150 sq ft suite</span><span>Spa bath</span><span>Dressing room</span></div></article>
+<article class="beat"><p class="eyebrow">04 · Pool Terrace</p><h2>End the tour<br><em>in the water.</em></h2><p>18-metre lap pool, sun deck and outdoor kitchen. Book a private viewing and feel the scale in person.</p><div class="facts"><span>18m pool</span><span>Outdoor kitchen</span><span>Sunset deck</span></div></article>
+
+<div class="hud" id="hud"><small>Rooms</small></div>
+<div class="scrollhint" id="hint">Scroll ↓</div><div class="progress" id="progress"></div>
+</div></div>
+
+<section class="reveal"><p class="kicker">The Residence</p><h3 class="title">One home. <em>Every detail considered.</em></h3>
+<p class="lead">Concept demo for a premium property launch: cinematic scroll walkthrough up front, then the facts buyers actually ask for — price, plans, amenities, gallery, payment estimate and a short viewing form. No brochure maze.</p>
+<div class="stats"><div class="stat"><b data-count="8400">0</b><span>Sq ft interior</span></div><div class="stat"><b data-count="5">0</b><span>Bedrooms</span></div><div class="stat"><b data-count="18">0</b><span>Metre pool</span></div><div class="stat"><b data-count="2027">0</b><span>Completion</span></div></div></section>
+
+<section id="residences" style="padding-top:20px"><p class="kicker">Residences</p><h3 class="title">Choose your <em>way in.</em></h3>
+<div class="cards" id="cards"></div></section>
+
+<section class="dark" id="plan"><p class="kicker">Interactive Floor Plan</p><h3 class="title">Tap a room. <em>See how it lives.</em></h3>
+<p class="lead">Most luxury sites hide plans behind a PDF form. Here the plan is on the page — tap any room for size and finish details.</p>
+<div class="tabs" id="plantabs"></div>
+<div class="plan"><svg viewBox="0 0 640 420" role="img" aria-label="Floor plan">
+<rect class="room" data-r="Living Gallery|42 × 28 ft|Double-height lounge, marble fireplace, garden glass wall." x="30" y="30" width="270" height="190"/><text class="rlabel" x="55" y="130">Living Gallery</text>
+<rect class="room" data-r="Kitchen & Bar|30 × 22 ft|Stone island for eight, wine wall, hidden pantry." x="315" y="30" width="295" height="150"/><text class="rlabel" x="340" y="110">Kitchen &amp; Bar</text>
+<rect class="room" data-r="Primary Suite|38 × 30 ft|Spa bath, dressing gallery, private lounge." x="30" y="235" width="270" height="155"/><text class="rlabel" x="55" y="320">Primary Suite</text>
+<rect class="room" data-r="Guest Suites|4 suites|Each with ensuite, garden or terrace view." x="315" y="195" width="140" height="195"/><text class="rlabel" x="335" y="300">Guest Suites</text>
+<rect class="room" data-r="Pool Terrace|18m pool|Lap pool, sun deck, outdoor kitchen." x="470" y="195" width="140" height="195"/><text class="rlabel" x="490" y="300">Pool Terrace</text>
+</svg>
+<div class="planinfo"><h4 id="planTitle">Living Gallery</h4><p id="planSize">42 × 28 ft</p><p id="planDesc">Double-height lounge, marble fireplace, garden glass wall.</p>
+<ul><li>✓ Smart-home lighting &amp; climate</li><li>✓ Underfloor heating</li><li>✓ 10-year structural warranty</li></ul></div></div></section>
+
+<section id="amenities"><p class="kicker">Amenities</p><h3 class="title">Hotel service. <em>Home privacy.</em></h3>
+<div class="amen">
+<div><b>🏊</b><h5>18m Lap Pool</h5><p>Heated, saltwater, with cabana deck and outdoor shower.</p></div>
+<div><b>🧖</b><h5>Spa &amp; Sauna</h5><p>Steam room, sauna and treatment space on the garden level.</p></div>
+<div><b>🎬</b><h5>Private Cinema</h5><p>10-seat theatre with acoustic walnut panelling.</p></div>
+<div><b>🏋️</b><h5>Gym &amp; Yoga Deck</h5><p>Technogym equipment and sunrise yoga terrace.</p></div>
+<div><b>🍷</b><h5>Wine Cellar</h5><p>Temperature-controlled cellar for 600 bottles.</p></div>
+<div><b>🛎️</b><h5>Concierge</h5><p>24/7 residence concierge, housekeeping on request.</p></div>
+<div><b>🔐</b><h5>Private Security</h5><p>Gated entry, smart access and CCTV throughout.</p></div>
+<div><b>🚗</b><h5>6-Car Gallery</h5><p>Show garage with EV charging and driver lounge.</p></div>
+</div></section>
+
+<section id="gallery" style="padding-top:20px"><p class="kicker">Gallery</p><h3 class="title">Frames from <em>the film.</em></h3>
+<div class="gal" id="gal"></div></section>
+
+<section class="dark"><div class="calc"><div><p class="kicker">Payment Estimator</p><h3 class="title">Know the number <em>before the call.</em></h3>
+<p class="lead">Transparent estimate only — final terms confirmed by the sales team. Move the sliders.</p>
+<label>Property price <output id="oPrice"></output></label><input type="range" id="rPrice" min="1200000" max="4800000" step="50000" value="2400000">
+<label>Deposit <output id="oDep"></output></label><input type="range" id="rDep" min="10" max="60" value="25">
+<label>Term <output id="oTerm"></output></label><input type="range" id="rTerm" min="5" max="30" value="20">
+<label>Rate <output id="oRate"></output></label><input type="range" id="rRate" min="2" max="12" step="0.1" value="5.5"></div>
+<div class="result"><small>Estimated monthly</small><b id="monthly">$0</b><p id="loanline"></p><p style="margin-top:14px">Includes principal &amp; interest only. Taxes, insurance and fees excluded.</p></div></div></section>
+
+<section id="enquiry"><p class="kicker">Private Viewing</p><h3 class="title">See it in <em>person.</em></h3>
+<p class="lead">Short form, fast reply. Name, contact and preferred residence — everything else on the call.</p>
+<form id="form" novalidate>
+<input name="name" placeholder="Full name *" required><input name="phone" placeholder="Phone / WhatsApp *" required>
+<input name="email" type="email" placeholder="Email"><select name="res"><option>Aurelia House — $2.4M</option><option>Garden Residence — $1.65M</option><option>Penthouse Collection — $3.9M</option></select>
+<textarea name="note" rows="3" placeholder="Preferred day / any question (optional)"></textarea>
+<button type="submit">Request Private Viewing →</button></form><p id="formmsg" role="status"></p></section>
+
+<section id="faq" style="padding-top:20px"><p class="kicker">Questions</p><h3 class="title">Before you <em>ask.</em></h3>
+<details><summary>Is this a real listing?</summary><p>No — this is a clearly labelled concept demo showing the experience we can build for a real launch, with your photography, plans, pricing and CRM connected.</p></details>
+<details><summary>Can buyers walk through on mobile?</summary><p>Yes. The scroll walkthrough is touch-first, performance-capped for phones, and falls back gracefully on slower devices.</p></details>
+<details><summary>Can we use our own 3D model / video?</summary><p>Yes. We can drive the camera from your architectural model, a rendered flythrough frame sequence, or a Matterport-style tour.</p></details>
+<details><summary>Where do enquiries go?</summary><p>Straight to your sales team — email, WhatsApp, or CRM (HubSpot, Salesforce, Zoho) with the residence name attached.</p></details></section>
+</main>
+<footer><div><div class="logo">AURELIA</div><p style="margin-top:12px">Concept demo · Not a real listing<br>Built to show premium scroll storytelling.</p></div>
+<div><p>Residences · Floor Plan · Amenities<br>Gallery · Viewing · FAQ</p></div><div><p>Private viewings by appointment<br>Response within one business day</p></div></footer>
+<div class="demo">Concept Demo</div><a class="book" href="#enquiry">Book Viewing</a>
+<div id="lightbox"><button aria-label="Close">×</button><img alt="Gallery image enlarged"></div>
+
+<script>setTimeout(()=>document.getElementById('loader')?.classList.add('done'),5000)</script>
+<script type="module">
+import * as THREE from './three.module.js';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+/* ---------- data-driven cards & gallery ---------- */
+const IMG={a:'https://images.unsplash.com/photo-1613490493576-7fde63acd811?q=80&w=1200&auto=format&fit=crop',b:'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1200&auto=format&fit=crop',c:'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?q=80&w=1200&auto=format&fit=crop',d:'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1200&auto=format&fit=crop',e:'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200&auto=format&fit=crop',f:'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1200&auto=format&fit=crop'};
+const homes=[['Aurelia House','$2,400,000','5 bed · 6 bath · 8,400 sq ft',IMG.a,['18m pool & spa level','Private cinema','6-car gallery']],
+['Garden Residence','$1,650,000','4 bed · 4 bath · 5,600 sq ft',IMG.e,['Private garden terrace','Chef kitchen','Guest annex']],
+['Penthouse Collection','$3,900,000','4 bed · 5 bath · 6,900 sq ft',IMG.f,['Skyline roof terrace','Private lift lobby','Wine & cigar lounge']]];
+$('#cards').innerHTML=homes.map(h=>`<article class="card reveal"><img src="${h[3]}" alt="${h[0]}" loading="lazy"><div><h4>${h[0]}</h4><p class="price">${h[1]}</p><p>${h[2]}</p><ul>${h[4].map(x=>`<li>✓ ${x}</li>`).join('')}</ul><button onclick="document.querySelector('#enquiry').scrollIntoView({behavior:'smooth'})">Book a Viewing</button></div></article>`).join('');
+$('#gal').innerHTML=[IMG.b,IMG.c,IMG.d,IMG.a,IMG.f].map((s,i)=>`<img src="${s}" alt="Residence gallery ${i+1}" loading="lazy">`).join('');
+$$('#gal img').forEach(im=>im.onclick=()=>{$('#lightbox img').src=im.src;$('#lightbox').classList.add('open')});
+$('#lightbox').onclick=()=>$('#lightbox').classList.remove('open');
+/* floor plan */
+const floors=['Ground Floor','Garden Level','Roof Terrace'];
+$('#plantabs').innerHTML=floors.map((f,i)=>`<button class="${i?'':'on'}">${f}</button>`).join('');
+$$('#plantabs button').forEach(b=>b.onclick=()=>{$$('#plantabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on')});
+$$('.room').forEach(r=>r.onclick=()=>{$$('.room').forEach(x=>x.classList.remove('sel'));r.classList.add('sel');const[t,s,d]=r.dataset.r.split('|');$('#planTitle').textContent=t;$('#planSize').textContent=s;$('#planDesc').textContent=d});
+/* calculator */
+const fmt=n=>'$'+Math.round(n).toLocaleString();
+function calc(){const P=+rPrice.value,dep=+rDep.value,T=+rTerm.value,R=+rRate.value/100/12,n=T*12,loan=P*(1-dep/100);
+oPrice.textContent=fmt(P);oDep.textContent=dep+'% ('+fmt(P*dep/100)+')';oTerm.textContent=T+' years';oRate.textContent=rRate.value+'%';
+monthly.textContent=fmt(loan*R/(1-Math.pow(1+R,-n)));loanline.textContent=`Loan ${fmt(loan)} over ${T} years at ${rRate.value}% fixed.`}
+['rPrice','rDep','rTerm','rRate'].forEach(id=>document.getElementById(id).addEventListener('input',calc));calc();
+/* form */
+$('#form').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
+if(!f.get('name').trim()||!f.get('phone').trim()){$('#formmsg').style.color='#b3261e';$('#formmsg').textContent='Please add your name and phone so we can confirm your viewing.';return}
+$('#formmsg').style.color='#2e6b34';$('#formmsg').textContent=`Thank you, ${f.get('name').trim().split(' ')[0]}. Your private viewing request for ${f.get('res')} is received — we reply within one business day. (Demo: no data sent.)`;e.target.reset()};
+/* reveals + counters */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');
+e.target.querySelectorAll?.('[data-count]').forEach(el=>{const t=+el.dataset.count;let v=0;const step=()=>{v+=t/50;el.textContent=Math.min(t,Math.round(v)).toLocaleString();if(v<t)requestAnimationFrame(step)};step()})}}),{threshold:.15});
+$$('.reveal').forEach(el=>io.observe(el));
+
+/* ---------- THREE walkthrough ---------- */
+const canvas=$('#scene'), renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x191410);scene.fog=new THREE.Fog(0x191410,18,55);
+const camera=new THREE.PerspectiveCamera(58,1,.1,120);
+const M={wall:new THREE.MeshStandardMaterial({color:0xe9e0d2,roughness:.95}),dark:new THREE.MeshStandardMaterial({color:0x2a241d,roughness:.8}),
+wood:new THREE.MeshStandardMaterial({color:0x7a5636,roughness:.65}),walnut:new THREE.MeshStandardMaterial({color:0x4a3421,roughness:.6}),
+stone:new THREE.MeshStandardMaterial({color:0xd8d2c6,roughness:.35,metalness:.05}),gold:new THREE.MeshStandardMaterial({color:0xc9a876,roughness:.3,metalness:.85}),
+fabric:new THREE.MeshStandardMaterial({color:0xf1eadf,roughness:1}),sage:new THREE.MeshStandardMaterial({color:0x8a927f,roughness:1}),
+black:new THREE.MeshStandardMaterial({color:0x17140f,roughness:.5}),glass:new THREE.MeshPhysicalMaterial({color:0xbcd4d8,transparent:true,opacity:.28,roughness:.1}),
+leaf:new THREE.MeshStandardMaterial({color:0x2f4630,roughness:1}),water:new THREE.MeshPhysicalMaterial({color:0x2e7f8f,transparent:true,opacity:.85,roughness:.08,metalness:.1}),
+glow:new THREE.MeshBasicMaterial({color:0xffd9a0})};
+function marbleTex(){const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');x.fillStyle='#ddd6c9';x.fillRect(0,0,512,512);
+for(let i=0;i<70;i++){x.strokeStyle=`rgba(120,110,95,${Math.random()*.35})`;x.lineWidth=Math.random()*2+.4;x.beginPath();let px=Math.random()*512,py=0;x.moveTo(px,py);
+while(py<512){py+=40;px+=(Math.random()-.5)*70;x.lineTo(px,py)}x.stroke()}x.strokeStyle='rgba(90,80,65,.5)';x.strokeRect(0,0,512,512);
+const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(4,14);return t}
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(16,95),new THREE.MeshStandardMaterial({map:marbleTex(),roughness:.22,metalness:.08}));
+floor.rotation.x=-Math.PI/2;floor.position.z=-38;floor.receiveShadow=true;scene.add(floor);
+function box(w,h,d,mat,x,y,z,ry=0){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.rotation.y=ry;m.castShadow=m.receiveShadow=true;scene.add(m);return m}
+function cyl(r1,r2,h,mat,x,y,z){const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,24),mat);m.position.set(x,y,z);m.castShadow=true;scene.add(m);return m}
+function room(z,len,h=5.2,mat=M.wall){box(.3,h,len,mat,-8,h/2,z);box(.3,h,len,mat,8,h/2,z);box(16,.3,len,M.wall,0,h,z);
+for(let i=-1;i<=1;i++)box(.12,.06,len*.92,M.glow,i*4.4,h-.18,z); // ceiling light strips
+box(16,.18,.18,M.gold,0,.09,z-len/2)} // threshold inlay
+function slats(x,z,n=14,mat=M.wood){for(let i=0;i<n;i++)box(.14,4.6,.14,mat,x,2.3,z+i*.34)}
+function plant(x,z,s=1){cyl(.42*s,.32*s,.8*s,M.gold,x,.4*s,z);cyl(.05,.07,1.4*s,M.walnut,x,1.4*s,z);
+for(let i=0;i<7;i++){const l=new THREE.Mesh(new THREE.ConeGeometry(.16*s,1.9*s,6),M.leaf);const a=i/7*Math.PI*2;
+l.position.set(x+Math.cos(a)*.45*s,2.5*s,z+Math.sin(a)*.45*s);l.rotation.set(Math.sin(a)*.6,0,Math.cos(a)*.6);l.castShadow=true;scene.add(l)}}
+function sofa(x,z,ry=0,mat=M.fabric){const g=new THREE.Group();const add=(w,h,d,m,px,py,pz)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(px,py,pz);o.castShadow=o.receiveShadow=true;g.add(o)};
+add(4.6,.75,1.7,mat,0,.55,0);add(4.6,1.05,.4,mat,0,1.15,-.72);add(.45,.95,1.7,mat,-2.25,.95,0);add(.45,.95,1.7,mat,2.25,.95,0);
+add(1.05,.55,.28,M.sage,-1.2,1.15,-.42);add(1.05,.55,.28,M.gold,1.2,1.15,-.42);g.position.set(x,0,z);g.rotation.y=ry;scene.add(g)}
+function art(x,y,z,w,h,ry,c){const m=box(w,h,.08,new THREE.MeshStandardMaterial({color:c,roughness:.85}),x,y,z,ry);box(w+.16,h+.16,.04,M.gold,x,y,z+(ry?0:-.03),ry);return m}
+function pendants(x,z,n=3){for(let i=0;i<n;i++){cyl(.015,.015,1.5,M.black,x,4.4,z+(i-(n-1)/2)*1.3);
+const s=new THREE.Mesh(new THREE.SphereGeometry(.17,20,20),M.glow);s.position.set(x,3.6,z+(i-(n-1)/2)*1.3);scene.add(s)}}
+/* Room 1 arrival */
+room(2,16);slats(-7.6,-3);slats(7.6,-3);art(0,2.7,-5.8,4.6,2.6,0,0x9a8468);box(3.4,.14,1.1,M.stone,0,.95,-1);box(.18,.95,.9,M.black,-1.4,.48,-1);box(.18,.95,.9,M.black,1.4,.48,-1);
+plant(-6.3,-1,1.05);plant(6.3,-1,1.05);pendants(0,1,3);box(6,.05,9,new THREE.MeshStandardMaterial({color:0xb9a98f,roughness:1}),0,.03,0);
+/* Room 2 living */
+room(-14,16,6.2);sofa(0,-17,0);sofa(-4.6,-13.5,Math.PI/2,M.sage);box(2.6,.16,1.3,M.stone,0,.48,-14.6);box(5.4,.05,4.4,new THREE.MeshStandardMaterial({color:0xb7a88f,roughness:1}),0,.03,-15);
+art(0,3.1,-21.8,6.4,2.9,0,0x77664e);box(7,.5,.5,M.walnut,0,.75,-21.4);plant(6.2,-11,1.35);plant(-6.2,-19,1.1);pendants(0,-15,4);
+for(const sx of[-7.7,7.7])for(let i=0;i<4;i++)box(.1,3.4,1.5,M.glass,sx,2.4,-9-i*3.4);
+/* Room 3 kitchen/bar */
+room(-30,16,5.2,M.dark);box(1.5,1.08,7.5,M.stone,-2.6,.54,-30);box(1.8,.12,7.9,M.stone,-2.6,1.14,-30);
+for(let i=0;i<4;i++){cyl(.34,.34,.1,M.walnut,-.9,1.02,-32.6+i*1.75);cyl(.05,.05,1,M.black,-.9,.5,-32.6+i*1.75)}
+slats(7.55,-34,22,M.walnut);box(.5,3.8,7,M.dark,7.2,1.9,-30);
+for(let r=0;r<4;r++)for(let i=0;i<7;i++)cyl(.09,.09,.62,new THREE.MeshStandardMaterial({color:[0x5a2d20,0x2e4a2e,0x8a6a2f][i%3],roughness:.2}),6.85,.75+r*.85,-33+i*.95);
+box(3.6,2.6,.7,M.black,-6.2,1.7,-36.5);pendants(-2.6,-30,4);plant(5.8,-24.5,1);
+/* Room 4 suite */
+room(-46,16,5);box(3.6,.75,4.6,M.fabric,0,.55,-49);box(3.8,1.5,.35,M.sage,0,1.15,-51.4);box(3.5,.28,2.4,new THREE.MeshStandardMaterial({color:0x6d5a44,roughness:1}),0,.98,-48.2);
+box(1.5,.22,.85,M.fabric,-.9,1.05,-50.7);box(1.5,.22,.85,M.fabric,.9,1.05,-50.7);
+for(const sx of[-2.7,2.7]){box(1,1,1,M.walnut,sx,.5,-50.8);cyl(.06,.2,.55,M.gold,sx,1.3,-50.8);const s=new THREE.Mesh(new THREE.SphereGeometry(.19,18,18),M.glow);s.position.set(sx,1.72,-50.8);scene.add(s)}
+art(0,3.3,-53.8,2.4,3,0,0x4a4238);box(6.4,.05,5,new THREE.MeshStandardMaterial({color:0xcabfa9,roughness:1}),0,.03,-48.6);sofa(5,-43,-Math.PI/2,M.sage);plant(-6,-42,1.2);
+/* Room 5 pool terrace */
+box(16,.25,18,M.stone,0,-.12,-63);const pool=box(7,.12,13,M.water,0,.08,-64);
+box(7.5,.3,.4,M.stone,0,.15,-57.4);box(7.5,.3,.4,M.stone,0,.15,-70.6);
+for(let i=0;i<4;i++){box(1.1,.18,2.6,M.fabric,-5.8,.45,-59-i*3.2);cyl(.05,.05,2.4,M.wood,-5.8,1.2,-59-i*3.2);
+const um=new THREE.Mesh(new THREE.ConeGeometry(1.7,.55,10),M.fabric);um.position.set(-5.8,2.55,-59-i*3.2);um.castShadow=true;scene.add(um)}
+for(let i=0;i<9;i++)plant(i%2?7.2:-7.2,-56-i*1.9,1.25);
+box(3.4,1.1,1.1,M.dark,5.4,.55,-58);pendants(5.4,-58,3);
+const sky=new THREE.Mesh(new THREE.PlaneGeometry(70,26),new THREE.MeshBasicMaterial({color:0x8fb4c4}));sky.position.set(0,8,-76);scene.add(sky);
+const sunBall=new THREE.Mesh(new THREE.SphereGeometry(1.6,24,24),M.glow);sunBall.position.set(9,7,-74);scene.add(sunBall);
+/* partitions with portal doorways, like the reference film */
+[-6,-22,-38,-54].forEach(z=>{box(6,5.6,.3,M.wall,-5,2.8,z);box(6,5.6,.3,M.wall,5,2.8,z);box(4,1.6,.3,M.wall,0,4.8,z);
+box(.12,4,.36,M.gold,-2,2,z);box(.12,4,.36,M.gold,2,2,z);box(4.1,.12,.36,M.gold,0,4.02,z)});
+/* lights */
+const amb=new THREE.AmbientLight(0xfff2df,.75);scene.add(amb);
+const sun=new THREE.DirectionalLight(0xffe3b8,2.4);sun.position.set(10,16,6);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-22;sun.shadow.camera.right=22;sun.shadow.camera.top=22;sun.shadow.camera.bottom=-22;scene.add(sun);
+const warm=[];[2,-14,-30,-46,-60].forEach(z=>{const p=new THREE.PointLight(0xffc98a,55,26,1.8);p.position.set(0,4.2,z);scene.add(p);warm.push(p)});
+/* camera path: arrival -> living -> kitchen -> suite -> pool */
+const path=[{p:[0,2.1,9],l:[0,1.9,-6]},{p:[1.3,2.2,-7],l:[-1,1.7,-19]},{p:[1.3,2.1,-23],l:[-3,1.5,-34]},
+{p:[-1.3,2.1,-39],l:[.6,1.5,-51]},{p:[0,2.6,-54],l:[0,1,-68]}];
+const roomNames=['Arrival Hall','Living Gallery','Kitchen & Private Bar','Primary Suite','Pool Terrace'];
+const beats=$$('.beat'),hud=$('#hud');
+roomNames.forEach((n,i)=>{const b=document.createElement('button');b.title=n;b.setAttribute('aria-label','Go to '+n);
+b.onclick=()=>{const j=$('#journey');scrollTo({top:j.offsetTop+(j.offsetHeight-innerHeight)*(i/(roomNames.length-1)),behavior:'smooth'})};hud.appendChild(b)});
+const dots=$$('#hud button');let target=0,prog=0,mx=0,my=0;
+addEventListener('pointermove',e=>{mx=(e.clientX/innerWidth-.5);my=(e.clientY/innerHeight-.5)});
+function onScroll(){const j=$('#journey'),r=j.getBoundingClientRect();target=Math.min(1,Math.max(0,-r.top/(j.offsetHeight-innerHeight)))}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const ease=t=>t*t*(3-2*t),lerp=(a,b,t)=>a+(b-a)*t;
+function resize(){const w=canvas.clientWidth||innerWidth,h=canvas.clientHeight||innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+addEventListener('resize',resize);resize();
+let dusk=false;$('#modeBtn').onclick=()=>{dusk=!dusk;$('#modeBtn').textContent=dusk?'☀ Day Mode':'☾ Dusk Mode';
+scene.background.set(dusk?0x141820:0x191410);scene.fog.color.set(dusk?0x141820:0x191410);
+amb.intensity=dusk?.32:.75;sun.intensity=dusk?.55:2.4;warm.forEach(p=>p.intensity=dusk?95:55);renderer.toneMappingExposure=dusk?.95:1.12};
+const clock=new THREE.Clock();let frames=0;
+function tick(){requestAnimationFrame(tick);const dt=Math.min(clock.getDelta(),.1),t=clock.elapsedTime;prog+=(target-prog)*(1-Math.exp(-dt*4.2));
+const seg=Math.min(3.999,prog*4),i=Math.floor(seg),f=ease(seg-i),A=path[i],B=path[i+1];
+camera.position.set(lerp(A.p[0],B.p[0],f)+mx*.7,lerp(A.p[1],B.p[1],f)-my*.45+Math.sin(t*1.4)*.035,lerp(A.p[2],B.p[2],f));
+camera.lookAt(lerp(A.l[0],B.l[0],f)+mx*2.2,lerp(A.l[1],B.l[1],f)-my*1.2,lerp(A.l[2],B.l[2],f));
+pool.position.y=.08+Math.sin(t*1.6)*.015;pool.material.opacity=.8+Math.sin(t*2.2)*.07;
+const idx=Math.round(prog*4);beats.forEach((b,k)=>b.classList.toggle('on',k===idx));dots.forEach((d,k)=>d.classList.toggle('on',k===idx));
+$('#roomnum').textContent='0'+(idx+1);$('#roomname').textContent=roomNames[idx];
+$('#progress').style.width=(prog*100)+'%';$('#hint').style.opacity=prog>.03?0:1;
+renderer.render(scene,camera);if(++frames===12){$('#loadbar').style.width='100%';$('#loadpct').textContent='Welcome home';
+setTimeout(()=>$('#loader').classList.add('done'),450)}}
+let lp=0;const li=setInterval(()=>{lp=Math.min(92,lp+14);$('#loadbar').style.width=lp+'%';if(lp>=92)clearInterval(li)},160);
+tick();const qr=new URLSearchParams(location.search).get('room');if(qr!==null){const j=document.querySelector('#journey');setTimeout(()=>{document.documentElement.style.scrollBehavior='auto';scrollTo(0,j.offsetTop+(j.offsetHeight-innerHeight)*(+qr/4));onScroll();prog=target},300)}
+window.__demo={get progress(){return prog},rooms:roomNames,renderer:!!renderer};
+</script></body></html>
