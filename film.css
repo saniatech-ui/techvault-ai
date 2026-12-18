@@ -69,3 +69,19 @@ html,body{overflow-x:clip !important}
 .film-title em{-webkit-text-fill-color:var(--gold2)}
 
 .film-card h3{color:#fff}
+/* v6 tech store: moving technology screens + one-by-one spotlight product */
+.film-tech{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;mix-blend-mode:screen;opacity:.55}
+.film-sweep{position:absolute;inset:-20% -60%;z-index:3;pointer-events:none;background:linear-gradient(105deg,transparent 42%,rgba(56,189,248,.14) 50%,rgba(243,210,122,.10) 54%,transparent 62%);animation:filmsweep 7s ease-in-out infinite}
+@keyframes filmsweep{0%{transform:translateX(-38%)}55%{transform:translateX(38%)}100%{transform:translateX(-38%)}}
+.film-spot{position:absolute;left:50%;top:52%;z-index:9;transform:translate(-50%,-50%) scale(.8);opacity:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:6px;width:min(300px,72vw);padding:22px 20px 18px;border-radius:26px;border:1px solid rgba(56,189,248,.55);background:rgba(6,12,20,.62);backdrop-filter:blur(16px);color:#fff;cursor:pointer;box-shadow:0 30px 90px rgba(0,0,0,.65),0 0 60px rgba(56,189,248,.28),inset 0 0 40px rgba(56,189,248,.08);transition:opacity .45s,transform .45s;text-align:center}
+.film-spot.live{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+.film-spot img{width:128px;height:128px;object-fit:cover;border-radius:50%;border:2px solid rgba(243,210,122,.8);box-shadow:0 0 34px rgba(56,189,248,.55);animation:spotfloat 3.2s ease-in-out infinite;background:#101820}
+.film-spot .ai{width:128px;height:128px;border-radius:50%;display:grid;place-items:center;font-size:52px;font-weight:800;background:linear-gradient(135deg,#0b2a44,#38bdf8 55%,#f3d27a);color:#06121f;animation:spotfloat 3.2s ease-in-out infinite}
+@keyframes spotfloat{0%,100%{transform:translateY(-5px) rotate(-2deg)}50%{transform:translateY(6px) rotate(2deg)}}
+.film-spot .tag{letter-spacing:.34em;font-size:10px;color:#7dd3fc;text-transform:uppercase}
+.film-spot .nm{font-family:Georgia,serif;font-size:23px;line-height:1.15}
+.film-spot .p{color:var(--gold2);font-size:21px;font-weight:800}
+.film-spot .tap{font-size:12px;color:rgba(255,255,255,.75)}
+.film-chip.spot-on{border-color:#38bdf8;box-shadow:0 0 26px rgba(56,189,248,.8)}
+@media(max-width:640px){.film-spot{width:min(240px,66vw);padding:16px}.film-spot img,.film-spot .ai{width:92px;height:92px}.film-spot .nm{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.film-sweep,.film-spot img,.film-spot .ai{animation:none}}
