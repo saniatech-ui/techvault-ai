@@ -1,0 +1,85 @@
+/* TechVault AI — Welcome to the Vault: luxury mall + product orbit. Additive layer. */
+:root{--gold:#d4af5f;--gold2:#f3d98b;--obs:#07090f}
+#vaultProgress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#8a6a2f,var(--gold2),#8a6a2f);z-index:9999}
+.vault{position:relative;height:720vh;background:var(--obs)}
+.vault-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#1a1409 0%,#0b0e17 55%,#05070c 100%)}
+#vaultCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vault-vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(90% 70% at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%),linear-gradient(180deg,rgba(0,0,0,.35),transparent 22%,transparent 72%,rgba(0,0,0,.6))}
+.vault-beats{position:absolute;inset:0;pointer-events:none}
+.vault-beat{position:absolute;left:0;right:0;top:11%;text-align:center;padding:0 20px;opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.vault-beat.on{opacity:1;transform:none}
+.vault-beat.low{top:auto;bottom:15%}
+.vault-kicker{letter-spacing:.55em;text-transform:uppercase;font-size:clamp(11px,1.6vw,15px);color:var(--gold2);margin:0 0 10px;font-weight:600;text-indent:.55em}
+.vault-title{font-family:Cinzel,serif;font-weight:700;font-size:clamp(38px,8.5vw,104px);line-height:1.02;color:#fff;margin:0;text-shadow:0 6px 40px rgba(0,0,0,.7)}
+.vault-title em{font-style:normal;background:linear-gradient(180deg,#fff3cf,#e9c46a 55%,#9a742f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vault-sub{color:#e8e2d2;font-size:clamp(14px,2vw,19px);margin:14px auto 0;max-width:620px;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.vault-line{width:120px;height:1px;margin:20px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.vault-floor{position:absolute;left:22px;bottom:92px;letter-spacing:.4em;font-size:11px;color:rgba(243,217,139,.85);text-transform:uppercase}
+.vault-dots{position:absolute;right:20px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px}
+.vault-dot{width:10px;height:10px;border-radius:50%;border:1px solid var(--gold);background:transparent;cursor:pointer;padding:0}
+.vault-dot.on{background:var(--gold2);box-shadow:0 0 12px var(--gold)}
+.vault-hud{position:absolute;left:0;right:0;bottom:26px;display:flex;justify-content:space-between;align-items:center;padding:0 22px;gap:12px;flex-wrap:wrap}
+.vault-hint{color:#cfc7ae;font-size:13px;letter-spacing:.14em;text-transform:uppercase;animation:vaultBob 2.2s ease-in-out infinite}
+@keyframes vaultBob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.vault-actions{display:flex;gap:10px}
+.vault-btn{display:inline-block;padding:11px 20px;border-radius:999px;border:1px solid var(--gold);background:linear-gradient(180deg,#f3d98b,#c9a24d);color:#1c1405;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none}
+.vault-btn.ghost{background:rgba(10,12,20,.55);color:var(--gold2);backdrop-filter:blur(6px)}
+/* orbiting product chips (HTML, clickable) */
+.vault-orbit{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .8s ease}
+.vault-orbit.on{opacity:1}
+.vault-chip{position:absolute;left:50%;top:52%;width:118px;margin:-59px 0 0 -59px;pointer-events:auto;cursor:pointer;background:rgba(13,15,24,.72);border:1px solid rgba(212,175,95,.65);border-radius:16px;padding:8px;color:#fff;text-align:center;backdrop-filter:blur(8px);box-shadow:0 18px 40px rgba(0,0,0,.55);transition:border-color .25s,box-shadow .25s;font-family:inherit}
+.vault-chip:hover,.vault-chip:focus-visible{border-color:var(--gold2);box-shadow:0 0 0 2px rgba(243,217,139,.5),0 22px 48px rgba(0,0,0,.6);outline:none}
+.vault-chip img{width:100%;height:64px;object-fit:cover;border-radius:10px;display:block;background:#222}
+.vault-chip b{display:block;font-size:11.5px;line-height:1.25;margin-top:7px;font-weight:700}
+.vault-chip span{display:block;font-size:12px;color:var(--gold2);font-weight:800;margin-top:2px}
+.vault-chip small{display:block;font-size:10px;color:#bdb49a;letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+/* product detail card */
+.vault-card{z-index:30;position:absolute;left:50%;bottom:96px;transform:translate(-50%,24px);width:min(560px,92vw);background:rgba(11,13,21,.88);border:1px solid var(--gold);border-radius:20px;padding:18px;color:#fff;opacity:0;pointer-events:none;transition:opacity .45s ease,transform .45s ease;backdrop-filter:blur(12px);box-shadow:0 30px 70px rgba(0,0,0,.65);z-index:5}
+.vault-card.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.vault-card .vc-row{display:flex;gap:16px;align-items:flex-start}
+.vault-card img{width:118px;height:96px;object-fit:cover;border-radius:14px;flex:none;background:#222}
+.vault-card h3{margin:0;font-family:Cinzel,serif;font-size:21px;line-height:1.2}
+.vault-card .vc-price{color:var(--gold2);font-weight:800;font-size:19px;margin:5px 0}
+.vault-card .vc-price small{color:#bdb49a;font-weight:500;font-size:11px}
+.vault-card p{margin:0;color:#ddd6c2;font-size:13.5px;line-height:1.5}
+.vault-card .vc-btns{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.vault-card .vc-close{position:absolute;top:10px;right:12px;background:none;border:none;color:var(--gold2);font-size:20px;cursor:pointer;line-height:1}
+@media(max-width:640px){.vault-chip{width:92px;margin:-46px 0 0 -46px}.vault-chip img{height:48px}.vault-card img{width:84px;height:72px}.vault-floor{display:none}.vault-beat{top:8%}}
+/* rest of site: obsidian + gold luxury (from mall layer) */
+body{background:#0a0c13}
+.section,.hero,.trust-bar{background:transparent!important}
+.hero-title,.section-head h2,.product-card h3,.ai-tool-card h3,.category-card h3,.guide-card h3,.bundle-card h3{font-family:Cinzel,serif}
+.lux-marquee{overflow:hidden;background:linear-gradient(90deg,#141005,#2a1f08,#141005);border-block:1px solid rgba(212,175,95,.4);color:var(--gold2);letter-spacing:.3em;font-size:12px;padding:12px 0;white-space:nowrap}
+.lux-marquee>div{display:inline-block;animation:vaultMarquee 36s linear infinite}
+@keyframes vaultMarquee{to{transform:translateX(-50%)}}
+.lux-reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.lux-reveal.lux-in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.lux-reveal{opacity:1;transform:none}.vault-hint,.lux-marquee>div{animation:none}}
+
+/* ===== Rest of site: obsidian + gold, crore-level polish ===== */
+.site-header{background:rgba(6,7,12,.82)!important;backdrop-filter:blur(14px);border-bottom:1px solid rgba(212,175,55,.25)!important}
+.brand-text,.nav-link{color:#f3ead2!important}.brand-accent{color:var(--gold)!important}
+.hero{background:radial-gradient(100% 120% at 50% 0%,#191c30,#07080f 70%)!important;color:#f3ead2}
+.hero-title{font-family:Cinzel,serif;color:#fff8e6!important}
+.hero-subtitle,.hero-note{color:#cfc6ad!important}
+.section{background:linear-gradient(180deg,#08090f,#0b0c15)!important;color:#e9e4d8}
+.section-title,.section h2,.section h3{color:#fff3d6!important}
+.section-subtitle,.section p{color:#c9c0a8}
+.product-card,.ali-card,.ai-tool-card,.category-card,.guide-card,.bundle-card,.trust-item{background:linear-gradient(165deg,#151726,#0c0d17)!important;border:1px solid rgba(212,175,55,.28)!important;border-radius:18px!important;box-shadow:0 18px 44px rgba(0,0,0,.5);transition:transform .35s,border-color .35s,box-shadow .35s;will-change:transform}
+.product-card:hover,.ali-card:hover,.ai-tool-card:hover,.category-card:hover,.guide-card:hover,.bundle-card:hover{border-color:rgba(243,217,139,.85)!important;box-shadow:0 26px 60px rgba(0,0,0,.65),0 0 0 1px rgba(212,175,55,.25),0 0 34px rgba(212,175,55,.14)}
+.product-card img,.ali-card img{border-radius:12px}
+.btn-primary{background:linear-gradient(180deg,#f6dd96,#cfa636)!important;color:#171106!important;border:none!important;font-weight:800}
+.trust-bar{background:#0a0b13!important;border-block:1px solid rgba(212,175,55,.2)}
+footer{background:#05060a!important;color:#bdb49b!important;border-top:1px solid rgba(212,175,55,.25)}
+input,select,textarea{background:#10121f!important;color:#f3ead2!important;border-color:rgba(212,175,55,.35)!important}
+
+.filters-panel,.filter-panel,.toolbar,.search-bar-wrap{background:#10121f!important;color:#e9e4d8!important;border:1px solid rgba(212,175,55,.3)!important;border-radius:16px}
+.filters-panel label,.filter-panel label{color:#f3d98b!important}
+.vault-chip{width:104px;margin:-52px 0 0 -52px;padding:7px}
+.vault-chip img{height:52px}
+.vault-chip b{font-size:10.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vault-chip.ring1{border-color:rgba(255,150,80,.65)}
+.vault-chip.ring2{border-color:rgba(140,170,255,.65)}
+.vc-letter{display:flex;align-items:center;justify-content:center;height:52px;border-radius:10px;background:linear-gradient(150deg,#2a3560,#141a33);color:#f3d98b;font-family:Cinzel,serif;font-size:26px;font-weight:700}
+.vc-letter.big{width:118px;height:96px;font-size:44px;flex:none}
+@media(max-width:640px){.vault-chip{width:78px;margin:-39px 0 0 -39px}.vault-chip img,.vc-letter{height:38px}.vault-chip b{font-size:9px}}
