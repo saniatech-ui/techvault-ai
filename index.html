@@ -41,7 +41,7 @@
 
   <!-- Stylesheet (Stage 2) -->
   <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="luxury.css" />
+  <link rel="stylesheet" href="mall.css" />
   <meta name="p:domain_verify" content="29d52d82708191fea84b989ee3df9a30"/>
   <meta name="impact-site-verification" value="3dce1f3b-6c62-4fb4-93ce-aa6af09402fc"/>
 </head>
@@ -137,10 +137,27 @@
   </header>
 
   <main id="main">
+<section class="mall" id="home" aria-label="TechVault AI luxury mall opening">
+<div class="mall-sticky">
+<canvas id="mallCanvas" aria-hidden="true"></canvas>
+<div class="mall-vignette"></div>
+<div class="mall-beats">
+<div class="mall-beat"><p class="mall-kicker">Welcome to</p><h1 class="mall-title">TECHVAULT <em>AI</em></h1><p class="mall-sub">A luxury mall for technology. Scroll, and walk inside.</p><div class="mall-line"></div></div>
+<div class="mall-beat"><p class="mall-kicker">The Grand Doors</p><h2 class="mall-title">Step <em>Inside</em></h2><p class="mall-sub">Amazon finds, budget picks and AI tools, curated like boutiques.</p><div class="mall-line"></div></div>
+<div class="mall-beat"><p class="mall-kicker">The Atrium</p><h2 class="mall-title">Shop in <em>Style</em></h2><p class="mall-sub">Compare specifications and offers before you buy. No paid rankings.</p><div class="mall-line"></div></div>
+<div class="mall-beat"><p class="mall-kicker">The Boutiques</p><h2 class="mall-title">Every Floor, <em>Curated</em></h2><p class="mall-sub">Laptops, audio, desk setups, AI tools and buying guides.</p><div class="mall-line"></div></div>
+<div class="mall-beat"><p class="mall-kicker">The Collection</p><h2 class="mall-title">Begin <em>Exploring</em></h2><p class="mall-sub">Your products are waiting inside, just below.</p><div class="mall-line"></div></div>
+</div>
+<div class="mall-floor">THE ARRIVAL</div>
+<div class="mall-dots"><button class="mall-dot on" aria-label="Arrival"></button><button class="mall-dot" aria-label="Grand doors"></button><button class="mall-dot" aria-label="Atrium"></button><button class="mall-dot" aria-label="Boutiques"></button><button class="mall-dot" aria-label="Collection"></button></div>
+<div class="mall-hud"><div class="mall-scrollhint">Scroll to enter ↓</div>
+<div class="mall-actions"><button type="button" class="mall-btn" id="mallTour">▶ Slow Tour</button><a class="mall-btn ghost" href="#products">Skip to Products</a></div></div>
+</div></section>
+
     <!-- ============================================================
          2. HERO SECTION
     ============================================================= -->
-    <section class="hero" id="home">
+    <section class="hero" id="concierge">
       <div class="container hero-inner">
         <div class="hero-content">
           <p class="eyebrow">
@@ -148,10 +165,10 @@
             Independent tech &amp; AI curation
           </p>
 
-          <h1 class="hero-title">
+          <h2 class="hero-title">
             Find the Right Technology.<br />
             Make Smarter Decisions.
-          </h1>
+          </h2>
 
           <p class="hero-subtitle">
             Discover, explore, and compare technology products and AI tools in one place.
@@ -1498,6 +1515,6 @@
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
   <!-- Application script (Stage 3) -->
   <script src="script.js" defer></script>
-  <script type="module" src="luxury.js"></script>
+  <script type="module" src="mall.js"></script>
 </body>
 </html>
