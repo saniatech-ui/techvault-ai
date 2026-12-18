@@ -1,0 +1,54 @@
+/* TechVault AI — Luxury Mall v3. Additive layer over style.css; functionality untouched. */
+:root{--gold:#d4af37;--gold2:#f3d98b;--obsidian:#06070c;--cream:#f7ecd2}
+body{background:var(--obsidian)!important;color:#e9e4d8}
+#mallProgress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#8a6a1c,var(--gold2),#fff2c4);z-index:9999;box-shadow:0 0 12px rgba(212,175,55,.8)}
+/* ===== THE MALL ===== */
+.mall{position:relative;height:640vh;background:#04050a}
+.mall-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#1a1d33 0%,#07080f 55%,#030408 100%)}
+#mallCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mall-vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(90% 75% at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%),linear-gradient(180deg,rgba(0,0,0,.45),transparent 22%,transparent 72%,rgba(0,0,0,.6))}
+.mall-beats{position:absolute;inset:0;pointer-events:none;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 20px}
+.mall-beat{position:absolute;max-width:920px;opacity:0;transform:translateY(26px) scale(.985);transition:opacity .45s ease,transform .45s ease}
+.mall-beat.on{opacity:1;transform:none}
+.mall-kicker{letter-spacing:.55em;text-indent:.55em;font-size:clamp(10px,1.4vw,13px);font-weight:700;color:var(--gold2);text-transform:uppercase;text-shadow:0 2px 18px #000}
+.mall-title{font-family:Cinzel,serif;font-weight:700;font-size:clamp(42px,9vw,118px);line-height:1.02;margin:.14em 0;color:#fff8e6;text-shadow:0 6px 44px rgba(0,0,0,.85),0 0 60px rgba(212,175,55,.25)}
+.mall-title em{font-style:normal;background:linear-gradient(180deg,#fff6d8,#e9c766 55%,#a97f22);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mall-sub{font-size:clamp(15px,2.2vw,21px);color:#efe6cf;text-shadow:0 2px 16px #000;max-width:640px;margin:0 auto}
+.mall-line{width:120px;height:1px;margin:22px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.mall-hud{position:absolute;left:0;right:0;bottom:88px;display:flex;flex-direction:column;align-items:center;gap:14px;z-index:5}
+.mall-scrollhint{color:#f3d98b;font-size:11px;letter-spacing:.4em;text-indent:.4em;text-transform:uppercase;animation:mallBob 2.2s ease-in-out infinite;text-shadow:0 2px 10px #000}
+@keyframes mallBob{0%,100%{transform:translateY(0);opacity:.75}50%{transform:translateY(7px);opacity:1}}
+.mall-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;padding:0 16px}
+.mall-btn{pointer-events:auto;cursor:pointer;border:1px solid rgba(212,175,55,.75);color:#141005;background:linear-gradient(180deg,#f6dd96,#d4af37);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:12px;padding:14px 26px;border-radius:999px;text-decoration:none;box-shadow:0 10px 34px rgba(212,175,55,.35);transition:transform .25s,box-shadow .25s}
+.mall-btn:hover{transform:translateY(-2px);box-shadow:0 16px 42px rgba(212,175,55,.5)}
+.mall-btn.ghost{background:rgba(8,9,16,.55);color:var(--gold2);backdrop-filter:blur(8px)}
+.mall-dots{position:absolute;right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;z-index:5}
+.mall-dot{width:9px;height:9px;border-radius:50%;border:1px solid rgba(243,217,139,.8);background:transparent;cursor:pointer;padding:0}
+.mall-dot.on{background:var(--gold2);box-shadow:0 0 14px var(--gold)}
+.mall-floor{position:absolute;left:22px;bottom:26px;z-index:5;color:rgba(247,236,210,.85);font-size:11px;letter-spacing:.35em;text-transform:uppercase;text-shadow:0 2px 10px #000}
+@media(max-width:640px){.mall-title{font-size:11.5vw}.mall{height:560vh}.mall-dots{display:none}.mall-floor{display:none}}
+@media(prefers-reduced-motion:reduce){.mall{height:100vh}.mall-scrollhint{animation:none}}
+/* ===== Rest of site: obsidian + gold, crore-level polish ===== */
+.site-header{background:rgba(6,7,12,.82)!important;backdrop-filter:blur(14px);border-bottom:1px solid rgba(212,175,55,.25)!important}
+.brand-text,.nav-link{color:#f3ead2!important}.brand-accent{color:var(--gold)!important}
+.hero{background:radial-gradient(100% 120% at 50% 0%,#191c30,#07080f 70%)!important;color:#f3ead2}
+.hero-title{font-family:Cinzel,serif;color:#fff8e6!important}
+.hero-subtitle,.hero-note{color:#cfc6ad!important}
+.section{background:linear-gradient(180deg,#08090f,#0b0c15)!important;color:#e9e4d8}
+.section-title,.section h2,.section h3{color:#fff3d6!important}
+.section-subtitle,.section p{color:#c9c0a8}
+.product-card,.ali-card,.ai-tool-card,.category-card,.guide-card,.bundle-card,.trust-item{background:linear-gradient(165deg,#151726,#0c0d17)!important;border:1px solid rgba(212,175,55,.28)!important;border-radius:18px!important;box-shadow:0 18px 44px rgba(0,0,0,.5);transition:transform .35s,border-color .35s,box-shadow .35s;will-change:transform}
+.product-card:hover,.ali-card:hover,.ai-tool-card:hover,.category-card:hover,.guide-card:hover,.bundle-card:hover{border-color:rgba(243,217,139,.85)!important;box-shadow:0 26px 60px rgba(0,0,0,.65),0 0 0 1px rgba(212,175,55,.25),0 0 34px rgba(212,175,55,.14)}
+.product-card img,.ali-card img{border-radius:12px}
+.btn-primary{background:linear-gradient(180deg,#f6dd96,#cfa636)!important;color:#171106!important;border:none!important;font-weight:800}
+.trust-bar{background:#0a0b13!important;border-block:1px solid rgba(212,175,55,.2)}
+.lux-marquee{overflow:hidden;background:linear-gradient(90deg,#0c0d17,#171a2c,#0c0d17);border-block:1px solid rgba(212,175,55,.35);color:var(--gold2);letter-spacing:.3em;font-size:12px;font-weight:700;padding:14px 0;white-space:nowrap}
+.lux-marquee div{display:inline-block;animation:mallMarq 30s linear infinite}
+@keyframes mallMarq{to{transform:translateX(-50%)}}
+.lux-reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.lux-reveal.lux-in{opacity:1;transform:none}
+footer{background:#05060a!important;color:#bdb49b!important;border-top:1px solid rgba(212,175,55,.25)}
+input,select,textarea{background:#10121f!important;color:#f3ead2!important;border-color:rgba(212,175,55,.35)!important}
+
+.filters-panel,.filter-panel,.toolbar,.search-bar-wrap{background:#10121f!important;color:#e9e4d8!important;border:1px solid rgba(212,175,55,.3)!important;border-radius:16px}
+.filters-panel label,.filter-panel label{color:#f3d98b!important}
