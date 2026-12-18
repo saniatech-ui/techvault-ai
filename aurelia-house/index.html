@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AURELIA HOUSE — Concept Demo | Scroll Through Luxury</title>
 <meta name="description" content="Premium concept demo: scroll-driven 3D luxury residence walkthrough with floor plans, amenities, gallery and private viewing enquiry.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="modulepreload" href="./three.min.js"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#141210;--paper:#f4efe7;--sand:#c9a876;--gold:#a8895c;--mut:#7a7267;--line:rgba(20,18,16,.14);--dark:#100e0c}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:Manrope,system-ui,sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden}
@@ -15,12 +15,15 @@ header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-conte
 nav{display:flex;gap:30px;font-size:12px;letter-spacing:.18em;text-transform:uppercase}nav a{opacity:.85}nav a:hover{opacity:1;color:var(--sand)}
 .cta{border:1px solid #fff;padding:11px 18px;border-radius:99px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;background:transparent;color:#fff}.cta:hover{background:#fff;color:#000}
 @media(max-width:760px){nav{display:none}}
-#journey{height:650vh;position:relative;background:var(--dark)}
+#journey{height:980vh;position:relative;background:var(--dark)}
 .sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 #scene{position:absolute;inset:0;width:100%;height:100%;display:block}
-.vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.55) 100%),linear-gradient(to top,rgba(0,0,0,.55),transparent 35%)}
-.beat{position:absolute;left:clamp(20px,6vw,84px);right:clamp(20px,6vw,84px);bottom:11vh;max-width:640px;color:#fff;opacity:0;transform:translateY(34px);transition:opacity .7s,transform .7s;pointer-events:none;text-shadow:0 2px 30px rgba(0,0,0,.5)}
-.beat.on{opacity:1;transform:none}.eyebrow{color:var(--sand);letter-spacing:.38em;text-transform:uppercase;font-size:11px;font-weight:800;margin-bottom:14px}
+.vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 42%,rgba(10,6,3,.62) 100%),linear-gradient(to top,rgba(10,6,3,.6),transparent 38%),linear-gradient(to bottom,rgba(10,6,3,.35),transparent 22%)}
+.grain{position:absolute;inset:-40px;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(4) infinite}@keyframes grain{25%{transform:translate(-14px,9px)}50%{transform:translate(11px,-13px)}75%{transform:translate(-7px,-6px)}}
+#tourBtn{position:absolute;top:88px;right:clamp(150px,16vw,230px);z-index:6;background:rgba(168,137,92,.92);color:#fff;border:1px solid rgba(255,255,255,.45);padding:10px 18px;border-radius:99px;font-size:12px;letter-spacing:.12em;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.35)}#tourBtn.on{background:rgba(0,0,0,.45)}@media(max-width:640px){#tourBtn{right:auto;left:18px;top:128px}}
+.hotspot{position:absolute;z-index:4;transform:translate(-50%,-50%);pointer-events:none;opacity:0;transition:opacity .6s;color:#fff}.hotspot i{display:block;width:26px;height:26px;margin:auto;border-radius:50%;border:1.5px solid rgba(255,255,255,.9);background:rgba(255,255,255,.14);backdrop-filter:blur(3px);animation:pulse 2.4s infinite}.hotspot i::after{content:"";display:block;width:6px;height:6px;margin:8.5px;border-radius:50%;background:#fff}@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(255,255,255,.14)}}.hotspot span{display:block;margin-top:7px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;text-align:center;text-shadow:0 1px 12px rgba(0,0,0,.8);white-space:nowrap}
+.beat{filter:blur(6px);position:absolute;left:clamp(20px,6vw,84px);right:clamp(20px,6vw,84px);bottom:11vh;max-width:640px;color:#fff;opacity:0;transform:translateY(34px);transition:opacity 1s,transform 1.1s cubic-bezier(.16,1,.3,1),filter 1s;pointer-events:none;text-shadow:0 2px 30px rgba(0,0,0,.5)}
+.beat.on{opacity:1;transform:none;filter:blur(0)}.eyebrow{color:var(--sand);letter-spacing:.38em;text-transform:uppercase;font-size:11px;font-weight:800;margin-bottom:14px}
 .beat h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(42px,7vw,88px);line-height:.92}.beat h2 em{color:var(--sand)}
 .beat p{margin-top:18px;font-size:clamp(15px,2vw,19px);line-height:1.65;color:rgba(255,255,255,.86);max-width:520px}
 .facts{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.facts span{border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(8px);padding:9px 14px;border-radius:99px;font-size:12px;letter-spacing:.08em}
@@ -80,18 +83,19 @@ footer{background:var(--dark);color:#cfc6b8;padding:60px clamp(20px,6vw,84px);di
 
 <main id="top">
 <div id="journey"><div class="sticky">
-<canvas id="scene" aria-label="Interactive 3D walkthrough of a luxury residence"></canvas><div class="vignette"></div>
+<canvas id="scene" aria-label="Interactive 3D walkthrough of a luxury residence"></canvas><div class="vignette"></div><div class="grain"></div><div id="spots"></div>
 <div class="roomtag"><b id="roomnum">01</b> / 05 &nbsp; <span id="roomname">Arrival Hall</span></div>
+<button id="tourBtn" aria-label="Start or pause the slow cinematic tour">▶ Slow Tour</button>
 <button class="mode" id="modeBtn" aria-label="Toggle day and dusk lighting">☾ Dusk Mode</button>
 
-<article class="beat on"><p class="eyebrow">Scroll to walk inside</p><h2>Don't just view it.<br><em>Walk through it.</em></h2><p>A private residence presented as a film you control. Keep scrolling — the camera moves room to room, exactly like the reference experience.</p><div class="facts"><span>5 Bedrooms</span><span>6 Baths</span><span>8,400 sq ft</span><span>From $2.4M</span></div></article>
+<article class="beat on"><p class="eyebrow">Scroll to walk inside</p><h2>Don't just view it.<br><em>Walk through it.</em></h2><p>A private residence presented as a film you control. Sit back — the slow cinematic tour is starting. Or scroll yourself, room to room.</p><div class="facts"><span>5 Bedrooms</span><span>6 Baths</span><span>8,400 sq ft</span><span>From $2.4M</span></div></article>
 <article class="beat"><p class="eyebrow">01 · The Living Gallery</p><h2>Light, volume,<br><em>and silence.</em></h2><p>Double-height ceilings, book-matched stone and a sculptural lounge made for slow evenings and serious entertaining.</p><div class="facts"><span>6.2m ceiling</span><span>Italian marble</span><span>Smart lighting</span></div></article>
 <article class="beat"><p class="eyebrow">02 · Kitchen &amp; Private Bar</p><h2>Where evenings<br><em>begin.</em></h2><p>Walnut slats, a stone island for eight, and a back-lit cellar wall. Chef's kitchen, hidden pantry, coffee station.</p><div class="facts"><span>Gaggenau suite</span><span>Wine cellar</span><span>Breakfast terrace</span></div></article>
 <article class="beat"><p class="eyebrow">03 · The Primary Suite</p><h2>A hotel suite,<br><em>that is yours.</em></h2><p>Wake to garden light. Dressing gallery, spa bath, private lounge and blackout automation — rest, engineered.</p><div class="facts"><span>1,150 sq ft suite</span><span>Spa bath</span><span>Dressing room</span></div></article>
 <article class="beat"><p class="eyebrow">04 · Pool Terrace</p><h2>End the tour<br><em>in the water.</em></h2><p>18-metre lap pool, sun deck and outdoor kitchen. Book a private viewing and feel the scale in person.</p><div class="facts"><span>18m pool</span><span>Outdoor kitchen</span><span>Sunset deck</span></div></article>
 
 <div class="hud" id="hud"><small>Rooms</small></div>
-<div class="scrollhint" id="hint">Scroll ↓</div><div class="progress" id="progress"></div>
+<div class="scrollhint" id="hint">Slow tour · or scroll ↓</div><div class="progress" id="progress"></div>
 </div></div>
 
 <section class="reveal"><p class="kicker">The Residence</p><h3 class="title">One home. <em>Every detail considered.</em></h3>
@@ -156,12 +160,12 @@ footer{background:var(--dark);color:#cfc6b8;padding:60px clamp(20px,6vw,84px);di
 <div class="demo">Concept Demo</div><a class="book" href="#enquiry">Book Viewing</a>
 <div id="lightbox"><button aria-label="Close">×</button><img alt="Gallery image enlarged"></div>
 
-<script>setTimeout(()=>document.getElementById('loader')?.classList.add('done'),5000)</script>
+<script>setTimeout(()=>document.getElementById('loader')?.classList.add('done'),4000)</script>
 <script type="module">
-import * as THREE from './three.module.js';
+import * as THREE from './three.min.js';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 /* ---------- data-driven cards & gallery ---------- */
-const IMG={a:'https://images.unsplash.com/photo-1613490493576-7fde63acd811?q=80&w=1200&auto=format&fit=crop',b:'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1200&auto=format&fit=crop',c:'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?q=80&w=1200&auto=format&fit=crop',d:'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1200&auto=format&fit=crop',e:'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200&auto=format&fit=crop',f:'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1200&auto=format&fit=crop'};
+const IMG={a:'https://images.unsplash.com/photo-1613490493576-7fde63acd811?q=70&w=1000&auto=format&fit=crop',b:'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=70&w=1000&auto=format&fit=crop',c:'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?q=70&w=1000&auto=format&fit=crop',d:'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=70&w=1000&auto=format&fit=crop',e:'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=70&w=1000&auto=format&fit=crop',f:'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=70&w=1000&auto=format&fit=crop'};
 const homes=[['Aurelia House','$2,400,000','5 bed · 6 bath · 8,400 sq ft',IMG.a,['18m pool & spa level','Private cinema','6-car gallery']],
 ['Garden Residence','$1,650,000','4 bed · 4 bath · 5,600 sq ft',IMG.e,['Private garden terrace','Chef kitchen','Guest annex']],
 ['Penthouse Collection','$3,900,000','4 bed · 5 bath · 6,900 sq ft',IMG.f,['Skyline roof terrace','Private lift lobby','Wine & cigar lounge']]];
@@ -189,104 +193,259 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 e.target.querySelectorAll?.('[data-count]').forEach(el=>{const t=+el.dataset.count;let v=0;const step=()=>{v+=t/50;el.textContent=Math.min(t,Math.round(v)).toLocaleString();if(v<t)requestAnimationFrame(step)};step()})}}),{threshold:.15});
 $$('.reveal').forEach(el=>io.observe(el));
 
-/* ---------- THREE walkthrough ---------- */
-const canvas=$('#scene'), renderer=new THREE.WebGLRenderer({canvas,antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x191410);scene.fog=new THREE.Fog(0x191410,18,55);
-const camera=new THREE.PerspectiveCamera(58,1,.1,120);
-const M={wall:new THREE.MeshStandardMaterial({color:0xe9e0d2,roughness:.95}),dark:new THREE.MeshStandardMaterial({color:0x2a241d,roughness:.8}),
-wood:new THREE.MeshStandardMaterial({color:0x7a5636,roughness:.65}),walnut:new THREE.MeshStandardMaterial({color:0x4a3421,roughness:.6}),
-stone:new THREE.MeshStandardMaterial({color:0xd8d2c6,roughness:.35,metalness:.05}),gold:new THREE.MeshStandardMaterial({color:0xc9a876,roughness:.3,metalness:.85}),
-fabric:new THREE.MeshStandardMaterial({color:0xf1eadf,roughness:1}),sage:new THREE.MeshStandardMaterial({color:0x8a927f,roughness:1}),
-black:new THREE.MeshStandardMaterial({color:0x17140f,roughness:.5}),glass:new THREE.MeshPhysicalMaterial({color:0xbcd4d8,transparent:true,opacity:.28,roughness:.1}),
-leaf:new THREE.MeshStandardMaterial({color:0x2f4630,roughness:1}),water:new THREE.MeshPhysicalMaterial({color:0x2e7f8f,transparent:true,opacity:.85,roughness:.08,metalness:.1}),
-glow:new THREE.MeshBasicMaterial({color:0xffd9a0})};
-function marbleTex(){const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');x.fillStyle='#ddd6c9';x.fillRect(0,0,512,512);
-for(let i=0;i<70;i++){x.strokeStyle=`rgba(120,110,95,${Math.random()*.35})`;x.lineWidth=Math.random()*2+.4;x.beginPath();let px=Math.random()*512,py=0;x.moveTo(px,py);
-while(py<512){py+=40;px+=(Math.random()-.5)*70;x.lineTo(px,py)}x.stroke()}x.strokeStyle='rgba(90,80,65,.5)';x.strokeRect(0,0,512,512);
-const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(4,14);return t}
-const floor=new THREE.Mesh(new THREE.PlaneGeometry(16,95),new THREE.MeshStandardMaterial({map:marbleTex(),roughness:.22,metalness:.08}));
+/* ---------- THREE walkthrough v2: slow cinematic, luxury ---------- */
+const canvas=$('#scene'), renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<760?1.25:1.5));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x1a140f);scene.fog=new THREE.Fog(0x1a140f,20,62);
+const camera=new THREE.PerspectiveCamera(60,1,.1,140);
+/* warm studio reflections so brass, glass and marble shine */
+{const pm=new THREE.PMREMGenerator(renderer),es=new THREE.Scene();es.background=new THREE.Color(0x2a2118);
+const panel=(c,i,x,y,z,w,h)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(i)}));m.position.set(x,y,z);m.lookAt(0,0,0);es.add(m)};
+panel(0xffe6c4,6,0,6,0,10,10);panel(0xffc98a,3,-7,2,0,8,4);panel(0xbfd4e0,2,7,2,0,8,4);panel(0xffffff,1.4,0,2,-8,10,4);
+scene.environment=pm.fromScene(es,.04).texture;pm.dispose()}
+/* procedural luxury textures */
+function ctex(w,h,fn,rx=1,ry=1){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);
+const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t}
+const marbleTex=ctex(512,512,(x,w,h)=>{const g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,'#e7dfd2');g.addColorStop(.5,'#d9d0bf');g.addColorStop(1,'#e2dacb');x.fillStyle=g;x.fillRect(0,0,w,h);
+for(let i=0;i<46;i++){x.strokeStyle=`rgba(${105+Math.random()*40},${92+Math.random()*30},70,${.12+Math.random()*.3})`;x.lineWidth=.5+Math.random()*2.2;x.beginPath();
+let px=Math.random()*w,py=-10;x.moveTo(px,py);while(py<h+10){py+=34;px+=(Math.random()-.5)*86;x.lineTo(px,py)}x.stroke()}
+for(let i=0;i<14;i++){x.strokeStyle='rgba(176,141,87,.4)';x.lineWidth=.8;x.beginPath();let px=Math.random()*w,py=0;x.moveTo(px,py);
+while(py<h){py+=60;px+=(Math.random()-.5)*60;x.lineTo(px,py)}x.stroke()}
+x.strokeStyle='rgba(96,84,66,.55)';x.lineWidth=2;x.strokeRect(1,1,w-2,h-2)},4,16);
+const woodTex=ctex(256,256,(x,w,h)=>{x.fillStyle='#5d4028';x.fillRect(0,0,w,h);
+for(let i=0;i<90;i++){x.strokeStyle=`rgba(${30+Math.random()*60},${18+Math.random()*38},10,${.25+Math.random()*.4})`;x.lineWidth=1+Math.random()*3;
+x.beginPath();const px=Math.random()*w;x.moveTo(px,0);x.bezierCurveTo(px+8,h*.33,px-8,h*.66,px+4,h);x.stroke()}},1,2);
+const rugTex=ctex(256,256,(x,w,h)=>{x.fillStyle='#a5937a';x.fillRect(0,0,w,h);
+for(let i=0;i<2600;i++){x.fillStyle=`rgba(${120+Math.random()*90},${100+Math.random()*70},70,.35)`;x.fillRect(Math.random()*w,Math.random()*h,2,2)}
+x.strokeStyle='rgba(84,66,44,.8)';x.lineWidth=6;x.strokeRect(14,14,w-28,h-28);x.strokeStyle='rgba(176,141,87,.9)';x.lineWidth=2;x.strokeRect(28,28,w-56,h-56)},1,1);
+const artTex=(a,b,c)=>ctex(256,320,(x,w,h)=>{const g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,a);g.addColorStop(.55,b);g.addColorStop(1,c);x.fillStyle=g;x.fillRect(0,0,w,h);
+for(let i=0;i<26;i++){x.fillStyle=`rgba(255,240,214,${Math.random()*.16})`;x.beginPath();x.arc(Math.random()*w,Math.random()*h,14+Math.random()*70,0,7);x.fill()}
+x.strokeStyle='rgba(201,168,118,.85)';x.lineWidth=3;x.beginPath();x.moveTo(0,h*.72);x.bezierCurveTo(w*.35,h*.4,w*.6,h*.95,w,h*.55);x.stroke()});
+const waterTex=ctex(256,256,(x,w,h)=>{x.fillStyle='#1d6d80';x.fillRect(0,0,w,h);
+for(let i=0;i<120;i++){x.strokeStyle=`rgba(190,240,245,${.1+Math.random()*.35})`;x.lineWidth=1+Math.random()*2;x.beginPath();
+const py=Math.random()*h;x.moveTo(0,py);for(let px=0;px<=w;px+=32)x.lineTo(px,py+Math.sin(px*.08+i)*5);x.stroke()}},3,6);
+const glowTex=ctex(128,128,(x,w,h)=>{const g=x.createRadialGradient(64,64,2,64,64,64);g.addColorStop(0,'rgba(255,220,170,1)');g.addColorStop(.35,'rgba(255,190,120,.45)');g.addColorStop(1,'rgba(255,180,110,0)');x.fillStyle=g;x.fillRect(0,0,w,h)});
+const M={wall:new THREE.MeshStandardMaterial({color:0xe9dfcf,roughness:.94}),
+bronze:new THREE.MeshStandardMaterial({color:0x8a6a52,roughness:.72,metalness:.18}),
+dark:new THREE.MeshStandardMaterial({color:0x241c15,roughness:.82}),
+wood:new THREE.MeshStandardMaterial({map:woodTex,roughness:.58}),
+walnut:new THREE.MeshStandardMaterial({map:woodTex,color:0x9a7a5c,roughness:.55}),
+stone:new THREE.MeshStandardMaterial({map:marbleTex,roughness:.24,metalness:.06,envMapIntensity:1.1}),
+gold:new THREE.MeshStandardMaterial({color:0xd3ab6d,roughness:.24,metalness:.95,envMapIntensity:1.5}),
+brassDark:new THREE.MeshStandardMaterial({color:0x8f6f42,roughness:.38,metalness:.9,envMapIntensity:1.2}),
+fabric:new THREE.MeshStandardMaterial({color:0xf0e7d8,roughness:1}),
+boucle:new THREE.MeshStandardMaterial({color:0xe6dccb,roughness:1}),
+sage:new THREE.MeshStandardMaterial({color:0x8a927f,roughness:1}),
+cognac:new THREE.MeshStandardMaterial({color:0x9a5f3c,roughness:.62}),
+black:new THREE.MeshStandardMaterial({color:0x171310,roughness:.45,metalness:.3}),
+glass:new THREE.MeshStandardMaterial({color:0xc4d8da,transparent:true,opacity:.24,roughness:.06,metalness:.1,envMapIntensity:1.6}),
+leaf:new THREE.MeshStandardMaterial({color:0x2e4a30,roughness:1}),
+rug:new THREE.MeshStandardMaterial({map:rugTex,roughness:1}),
+water:new THREE.MeshStandardMaterial({map:waterTex,color:0x9fd4dc,transparent:true,opacity:.92,roughness:.05,metalness:.15,envMapIntensity:1.8}),
+glow:new THREE.MeshBasicMaterial({color:0xffe0ae}),
+flame:new THREE.MeshBasicMaterial({color:0xff9a3c,transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false})};
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(16,98),new THREE.MeshStandardMaterial({map:marbleTex,roughness:.13,metalness:.12,envMapIntensity:1.35}));
 floor.rotation.x=-Math.PI/2;floor.position.z=-38;floor.receiveShadow=true;scene.add(floor);
 function box(w,h,d,mat,x,y,z,ry=0){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.rotation.y=ry;m.castShadow=m.receiveShadow=true;scene.add(m);return m}
-function cyl(r1,r2,h,mat,x,y,z){const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,24),mat);m.position.set(x,y,z);m.castShadow=true;scene.add(m);return m}
-function room(z,len,h=5.2,mat=M.wall){box(.3,h,len,mat,-8,h/2,z);box(.3,h,len,mat,8,h/2,z);box(16,.3,len,M.wall,0,h,z);
-for(let i=-1;i<=1;i++)box(.12,.06,len*.92,M.glow,i*4.4,h-.18,z); // ceiling light strips
-box(16,.18,.18,M.gold,0,.09,z-len/2)} // threshold inlay
-function slats(x,z,n=14,mat=M.wood){for(let i=0;i<n;i++)box(.14,4.6,.14,mat,x,2.3,z+i*.34)}
-function plant(x,z,s=1){cyl(.42*s,.32*s,.8*s,M.gold,x,.4*s,z);cyl(.05,.07,1.4*s,M.walnut,x,1.4*s,z);
-for(let i=0;i<7;i++){const l=new THREE.Mesh(new THREE.ConeGeometry(.16*s,1.9*s,6),M.leaf);const a=i/7*Math.PI*2;
-l.position.set(x+Math.cos(a)*.45*s,2.5*s,z+Math.sin(a)*.45*s);l.rotation.set(Math.sin(a)*.6,0,Math.cos(a)*.6);l.castShadow=true;scene.add(l)}}
-function sofa(x,z,ry=0,mat=M.fabric){const g=new THREE.Group();const add=(w,h,d,m,px,py,pz)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(px,py,pz);o.castShadow=o.receiveShadow=true;g.add(o)};
-add(4.6,.75,1.7,mat,0,.55,0);add(4.6,1.05,.4,mat,0,1.15,-.72);add(.45,.95,1.7,mat,-2.25,.95,0);add(.45,.95,1.7,mat,2.25,.95,0);
-add(1.05,.55,.28,M.sage,-1.2,1.15,-.42);add(1.05,.55,.28,M.gold,1.2,1.15,-.42);g.position.set(x,0,z);g.rotation.y=ry;scene.add(g)}
-function art(x,y,z,w,h,ry,c){const m=box(w,h,.08,new THREE.MeshStandardMaterial({color:c,roughness:.85}),x,y,z,ry);box(w+.16,h+.16,.04,M.gold,x,y,z+(ry?0:-.03),ry);return m}
-function pendants(x,z,n=3){for(let i=0;i<n;i++){cyl(.015,.015,1.5,M.black,x,4.4,z+(i-(n-1)/2)*1.3);
-const s=new THREE.Mesh(new THREE.SphereGeometry(.17,20,20),M.glow);s.position.set(x,3.6,z+(i-(n-1)/2)*1.3);scene.add(s)}}
-/* Room 1 arrival */
-room(2,16);slats(-7.6,-3);slats(7.6,-3);art(0,2.7,-5.8,4.6,2.6,0,0x9a8468);box(3.4,.14,1.1,M.stone,0,.95,-1);box(.18,.95,.9,M.black,-1.4,.48,-1);box(.18,.95,.9,M.black,1.4,.48,-1);
-plant(-6.3,-1,1.05);plant(6.3,-1,1.05);pendants(0,1,3);box(6,.05,9,new THREE.MeshStandardMaterial({color:0xb9a98f,roughness:1}),0,.03,0);
-/* Room 2 living */
-room(-14,16,6.2);sofa(0,-17,0);sofa(-4.6,-13.5,Math.PI/2,M.sage);box(2.6,.16,1.3,M.stone,0,.48,-14.6);box(5.4,.05,4.4,new THREE.MeshStandardMaterial({color:0xb7a88f,roughness:1}),0,.03,-15);
-art(0,3.1,-21.8,6.4,2.9,0,0x77664e);box(7,.5,.5,M.walnut,0,.75,-21.4);plant(6.2,-11,1.35);plant(-6.2,-19,1.1);pendants(0,-15,4);
-for(const sx of[-7.7,7.7])for(let i=0;i<4;i++)box(.1,3.4,1.5,M.glass,sx,2.4,-9-i*3.4);
-/* Room 3 kitchen/bar */
-room(-30,16,5.2,M.dark);box(1.5,1.08,7.5,M.stone,-2.6,.54,-30);box(1.8,.12,7.9,M.stone,-2.6,1.14,-30);
-for(let i=0;i<4;i++){cyl(.34,.34,.1,M.walnut,-.9,1.02,-32.6+i*1.75);cyl(.05,.05,1,M.black,-.9,.5,-32.6+i*1.75)}
-slats(7.55,-34,22,M.walnut);box(.5,3.8,7,M.dark,7.2,1.9,-30);
-for(let r=0;r<4;r++)for(let i=0;i<7;i++)cyl(.09,.09,.62,new THREE.MeshStandardMaterial({color:[0x5a2d20,0x2e4a2e,0x8a6a2f][i%3],roughness:.2}),6.85,.75+r*.85,-33+i*.95);
-box(3.6,2.6,.7,M.black,-6.2,1.7,-36.5);pendants(-2.6,-30,4);plant(5.8,-24.5,1);
-/* Room 4 suite */
-room(-46,16,5);box(3.6,.75,4.6,M.fabric,0,.55,-49);box(3.8,1.5,.35,M.sage,0,1.15,-51.4);box(3.5,.28,2.4,new THREE.MeshStandardMaterial({color:0x6d5a44,roughness:1}),0,.98,-48.2);
-box(1.5,.22,.85,M.fabric,-.9,1.05,-50.7);box(1.5,.22,.85,M.fabric,.9,1.05,-50.7);
-for(const sx of[-2.7,2.7]){box(1,1,1,M.walnut,sx,.5,-50.8);cyl(.06,.2,.55,M.gold,sx,1.3,-50.8);const s=new THREE.Mesh(new THREE.SphereGeometry(.19,18,18),M.glow);s.position.set(sx,1.72,-50.8);scene.add(s)}
-art(0,3.3,-53.8,2.4,3,0,0x4a4238);box(6.4,.05,5,new THREE.MeshStandardMaterial({color:0xcabfa9,roughness:1}),0,.03,-48.6);sofa(5,-43,-Math.PI/2,M.sage);plant(-6,-42,1.2);
-/* Room 5 pool terrace */
-box(16,.25,18,M.stone,0,-.12,-63);const pool=box(7,.12,13,M.water,0,.08,-64);
-box(7.5,.3,.4,M.stone,0,.15,-57.4);box(7.5,.3,.4,M.stone,0,.15,-70.6);
-for(let i=0;i<4;i++){box(1.1,.18,2.6,M.fabric,-5.8,.45,-59-i*3.2);cyl(.05,.05,2.4,M.wood,-5.8,1.2,-59-i*3.2);
-const um=new THREE.Mesh(new THREE.ConeGeometry(1.7,.55,10),M.fabric);um.position.set(-5.8,2.55,-59-i*3.2);um.castShadow=true;scene.add(um)}
-for(let i=0;i<9;i++)plant(i%2?7.2:-7.2,-56-i*1.9,1.25);
-box(3.4,1.1,1.1,M.dark,5.4,.55,-58);pendants(5.4,-58,3);
-const sky=new THREE.Mesh(new THREE.PlaneGeometry(70,26),new THREE.MeshBasicMaterial({color:0x8fb4c4}));sky.position.set(0,8,-76);scene.add(sky);
-const sunBall=new THREE.Mesh(new THREE.SphereGeometry(1.6,24,24),M.glow);sunBall.position.set(9,7,-74);scene.add(sunBall);
-/* partitions with portal doorways, like the reference film */
-[-6,-22,-38,-54].forEach(z=>{box(6,5.6,.3,M.wall,-5,2.8,z);box(6,5.6,.3,M.wall,5,2.8,z);box(4,1.6,.3,M.wall,0,4.8,z);
-box(.12,4,.36,M.gold,-2,2,z);box(.12,4,.36,M.gold,2,2,z);box(4.1,.12,.36,M.gold,0,4.02,z)});
+function cyl(r1,r2,h,mat,x,y,z,seg=20){const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,seg),mat);m.position.set(x,y,z);scene.add(m);return m}
+function sph(r,mat,x,y,z,sx=1,sy=1,sz=1){const m=new THREE.Mesh(new THREE.SphereGeometry(r,22,18),mat);m.position.set(x,y,z);m.scale.set(sx,sy,sz);scene.add(m);return m}
+function glowSprite(x,y,z,s=1.6,op=.75){const m=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,opacity:op,blending:THREE.AdditiveBlending,depthWrite:false}));
+m.position.set(x,y,z);m.scale.set(s,s,1);scene.add(m);return m}
+function room(z,len,h=5.2,mat=M.wall,ceil=M.wall){box(.3,h,len,mat,-8,h/2,z);box(.3,h,len,mat,8,h/2,z);box(16,.3,len,ceil,0,h,z);
+for(let i=-1;i<=1;i++)for(let k=0;k<5;k++)cyl(.1,.1,.04,M.glow,i*4.4,h-.16,z-len/2+(k+.5)*len/5);
+box(16,.16,.16,M.gold,0,.08,z-len/2);box(.14,.14,len,M.brassDark,-7.8,.07,z);box(.14,.14,len,M.brassDark,7.8,.07,z)}
+function slats(x,z,n=14,mat=M.wood,h=4.6){for(let i=0;i<n;i++)box(.13,h,.13,mat,x,h/2,z+i*.34)}
+function panels(x,z,n,mat){for(let i=0;i<n;i++){box(.08,3.9,1.7,mat,x,2.25,z+i*2.05);box(.05,3.9,.06,M.gold,x+(x<0?.06:-.06),2.25,z+i*2.05-.88)}}
+function plant(x,z,s=1){cyl(.44*s,.33*s,.85*s,M.brassDark,x,.43*s,z);cyl(.05,.08,1.5*s,M.walnut,x,1.5*s,z);
+for(let i=0;i<9;i++){const l=new THREE.Mesh(new THREE.ConeGeometry(.17*s,2.1*s,6),M.leaf);const a=i/9*Math.PI*2;
+l.position.set(x+Math.cos(a)*.5*s,2.7*s,z+Math.sin(a)*.5*s);l.rotation.set(Math.sin(a)*.62,0,Math.cos(a)*.62);l.castShadow=true;scene.add(l)}}
+function sofa(x,z,ry=0,mat=M.boucle){const g=new THREE.Group();
+const add=(geo,m,px,py,pz,rx=0)=>{const o=new THREE.Mesh(geo,m);o.position.set(px,py,pz);o.rotation.x=rx;o.castShadow=o.receiveShadow=true;g.add(o);return o};
+add(new THREE.BoxGeometry(4.7,.72,1.75),mat,0,.52,0);
+add(new THREE.SphereGeometry(1,24,18),mat,-1.55,.95,0).scale.set(1.35,.42,.82);
+add(new THREE.SphereGeometry(1,24,18),mat,0,.95,0).scale.set(1.35,.42,.82);
+add(new THREE.SphereGeometry(1,24,18),mat,1.55,.95,0).scale.set(1.35,.42,.82);
+add(new THREE.BoxGeometry(4.7,1.1,.42),mat,0,1.18,-.74);
+add(new THREE.SphereGeometry(1,20,16),M.sage,-1.25,1.22,-.42).scale.set(.62,.5,.2);
+add(new THREE.SphereGeometry(1,20,16),M.cognac,1.25,1.22,-.42).scale.set(.62,.5,.2);
+add(new THREE.BoxGeometry(.48,1,1.75),mat,-2.32,.92,0);add(new THREE.BoxGeometry(.48,1,1.75),mat,2.32,.92,0);
+g.position.set(x,0,z);g.rotation.y=ry;scene.add(g);return g}
+function armchair(x,z,ry,mat=M.cognac){const g=new THREE.Group();
+const add=(geo,m,px,py,pz)=>{const o=new THREE.Mesh(geo,m);o.position.set(px,py,pz);o.castShadow=true;g.add(o);return o};
+add(new THREE.CylinderGeometry(.78,.68,.62,24),mat,0,.48,0);
+add(new THREE.SphereGeometry(1,22,16),mat,0,.98,-.45).scale.set(.7,.58,.3);
+add(new THREE.SphereGeometry(1,20,14),M.fabric,0,.82,.12).scale.set(.6,.28,.55);
+g.position.set(x,0,z);g.rotation.y=ry;scene.add(g)}
+function art(x,y,z,w,h,ry,tex){box(w+.18,h+.18,.07,M.gold,x,y,z,ry);
+const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:tex,roughness:.85}));
+m.position.set(x+(ry?Math.sin(ry)*.06:0),y,z+(ry?Math.cos(ry)*.06:.06));m.rotation.y=ry;scene.add(m)}
+function chandelier(x,z,y=4.15,r=1.25){cyl(.02,.02,5.4-y+.6,M.black,x,(5.4+y)/2,z);
+[1,.68].forEach((s,k)=>{const ring=new THREE.Mesh(new THREE.TorusGeometry(r*s,.035,10,48),M.gold);
+ring.rotation.x=Math.PI/2;ring.position.set(x,y+k*.42,z);scene.add(ring);
+const n=k?8:12;for(let i=0;i<n;i++){const a=i/n*Math.PI*2;sph(.085,M.glow,x+Math.cos(a)*r*s,y+k*.42+.1,z+Math.sin(a)*r*s)}});
+glowSprite(x,y+.25,z,2.6,.34)}
+function sconce(x,y,z){box(.1,.62,.1,M.gold,x,y,z);sph(.11,M.glow,x+(x<0?.22:-.22),y+.18,z);glowSprite(x+(x<0?.3:-.3),y+.18,z,1.15,.65)}
+function curtains(x,z,ry=0){const geo=new THREE.PlaneGeometry(2.6,4.9,36,1),pos=geo.attributes.position;
+for(let i=0;i<pos.count;i++)pos.setZ(i,Math.sin(pos.getX(i)*7)*.14);
+geo.computeVertexNormals();const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0x3a2f26,roughness:1,side:THREE.DoubleSide}));
+m.position.set(x,2.45,z);m.rotation.y=ry;m.castShadow=true;scene.add(m)}
+function rug(x,z,w,d){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),M.rug);m.rotation.x=-Math.PI/2;m.position.set(x,.025,z);m.receiveShadow=true;scene.add(m)}
+const flames=[];
+function fireplace(x,z,ry=0){const g=new THREE.Group();const add=(geo,m,px,py,pz)=>{const o=new THREE.Mesh(geo,m);o.position.set(px,py,pz);o.castShadow=o.receiveShadow=true;g.add(o);return o};
+add(new THREE.BoxGeometry(3.6,2.5,.55),M.stone,0,1.25,0);add(new THREE.BoxGeometry(2.5,1.05,.3),M.black,0,.78,.2);
+for(let i=0;i<5;i++){const f=new THREE.Mesh(new THREE.ConeGeometry(.2,1.05,8),M.flame);
+f.position.set(-.8+i*.4,.85,.38);g.add(f);flames.push(f)}
+add(new THREE.BoxGeometry(3.9,.16,.8),M.walnut,0,2.58,0);g.position.set(x,0,z);g.rotation.y=ry;scene.add(g);glowSprite(x,1,z+.7,2.6,.55)}
+/* Room 1 · Arrival Hall (dark + brass, like reference opening) */
+room(2,16,5.4,M.dark,M.dark);slats(-7.6,-3.4,16,M.walnut,5);curtains(7.55,1,-Math.PI/2);curtains(7.55,-3.4,-Math.PI/2);
+art(0,2.85,-5.8,4.8,2.7,0,artTex('#2c2118','#8a6a4a','#d9c39a'));
+box(3.6,.16,1.15,M.stone,0,.98,-1);box(.2,.95,.95,M.brassDark,-1.5,.48,-1);box(.2,.95,.95,M.brassDark,1.5,.48,-1);
+sph(.34,M.gold,0,1.42,-1,1,1.25,1);plant(-6.2,-1,1.1);plant(6.2,4.5,1.1);chandelier(0,2.5,4.0,1.35);rug(0,.5,6.4,10);
+sconce(-7.8,2.6,4);sconce(7.8,2.6,-1);armchair(-4.6,4.6,.7);armchair(4.6,4.6,-.7,M.sage);
+/* Room 2 · Living Gallery (warm bronze wall, fireplace, billiard glimpse) */
+room(-14,16,6.2);panels(7.82,-20.5,4,M.bronze);panels(-7.82,-20.5,4,M.wall);
+sofa(0,-17.4,0);sofa(-4.9,-13.2,Math.PI/2,M.sage);armchair(4.7,-13.4,-Math.PI/2.4);
+box(2.7,.16,1.35,M.stone,0,.5,-14.9);box(2.2,.5,1,M.brassDark,0,.25,-14.9);
+box(.7,.09,.5,M.cognac,-.6,.63,-14.9);box(.6,.09,.44,M.sage,.55,.63,-14.8);sph(.2,M.gold,.1,.78,-15.1,1,1.3,1);
+rug(0,-15.4,7,5.6);fireplace(0,-21.55);art(0,3.85,-21.75,5.6,1.7,0,artTex('#4a3826','#a97e52','#e8d5ae'));
+chandelier(0,-14.5,4.7,1.5);plant(6.3,-9.5,1.4);plant(-6.3,-19.5,1.15);sconce(7.8,2.9,-12);sconce(-7.8,2.9,-16);
+for(const sx of[-7.75,7.75])for(let i=0;i<3;i++)box(.08,3.6,1.6,M.glass,sx,2.6,-8.6-i*2.1);
+/* billiard table, side of living room — camera pan reveals it */
+{box(3.9,.32,2.1,M.walnut,4.9,1.02,-19.6);box(3.5,.1,1.7,new THREE.MeshStandardMaterial({color:0x2e5a44,roughness:.9}),4.9,1.22,-19.6);
+[[-1.7,-.85],[1.7,-.85],[-1.7,.85],[1.7,.85]].forEach(o=>box(.24,.95,.24,M.dark,4.9+o[0],.48,-19.6+o[1]));
+[[0xffffff,-1,.2],[0xc0392b,-.6,-.25],[0x1c1c1c,.9,.3],[0xd3ab6d,1.25,-.15]].forEach(b=>sph(.11,new THREE.MeshStandardMaterial({color:b[0],roughness:.25}),4.9+b[1],1.38,-19.6+b[2]));
+for(let i=0;i<3;i++){cyl(.015,.015,1.6,M.black,3.9+i,4.6,-19.6);const sh=cyl(.16,.42,.4,M.brassDark,3.9+i,3.72,-19.6);glowSprite(3.9+i,3.5,-19.6,1.3,.6)}}
+/* Room 3 · Kitchen & Private Bar (back-lit cellar like reference) */
+room(-30,16,5.2,M.dark,M.dark);box(1.6,1.08,7.6,M.walnut,-2.6,.54,-30);box(1.9,.13,8,M.stone,-2.6,1.15,-30);
+for(let i=0;i<4;i++){cyl(.36,.36,.14,M.cognac,-.85,1.04,-32.7+i*1.8);cyl(.05,.05,1,M.brassDark,-.85,.5,-32.7+i*1.8);cyl(.3,.3,.05,M.gold,-.85,.06,-32.7+i*1.8)}
+slats(-7.6,-34.5,20,M.walnut,4.9);
+box(.45,4.1,7.4,M.dark,7.35,2.05,-30);
+for(let r=0;r<4;r++){box(.08,.06,7,M.gold,7.05,.62+r*.92,-30);
+const back=new THREE.Mesh(new THREE.PlaneGeometry(7,.8),new THREE.MeshBasicMaterial({color:0xffc98a,transparent:true,opacity:.34}));
+back.rotation.y=-Math.PI/2;back.position.set(7.42,1.05+r*.92,-30);scene.add(back);
+for(let i=0;i<8;i++)cyl(.085,.085,.6,new THREE.MeshStandardMaterial({color:[0x5a2d20,0x2e4a2e,0x9a742f,0x3a2a3a][i%4],roughness:.15,metalness:.2}),7.0,.95+r*.92,-33.1+i*.9)}
+box(3.8,2.7,.7,M.black,-6,1.75,-36.6);box(3.3,2.2,.08,new THREE.MeshBasicMaterial({color:0x2c3844}),-6,1.75,-36.22);
+for(let i=0;i<4;i++){cyl(.015,.015,1.7,M.black,-2.6,4.35,-32.8+i*1.85);sph(.16,M.glow,-2.6,3.45,-32.8+i*1.85);glowSprite(-2.6,3.45,-32.8+i*1.85,1.5,.65)}
+plant(5.9,-24.3,1.05);sconce(-7.8,2.7,-27);rug(-1,-30,5.5,9);
+/* Room 4 · Primary Suite + spa tub glimpse */
+room(-46,16,5.1);panels(-7.82,-52,4,M.bronze);curtains(7.55,-43,-Math.PI/2);curtains(7.55,-49.5,-Math.PI/2);
+box(3.7,.72,4.7,M.walnut,0,.5,-49.2);box(3.9,1.9,.4,M.sage,0,1.35,-51.6);
+for(let i=-1;i<=1;i++)box(1.14,1.7,.12,M.fabric,i*1.26,1.4,-51.34);
+box(3.55,.34,4.3,M.fabric,0,.98,-49.1);box(3.6,.2,2.2,M.cognac,0,1.08,-47.9);
+sph(1,M.fabric,-.92,1.28,-50.75).scale.set(.78,.24,.46);sph(1,M.fabric,.92,1.28,-50.75).scale.set(.78,.24,.46);
+box(2.6,.5,.65,M.boucle,0,.42,-46.3);
+for(const sx of[-2.85,2.85]){box(1.05,1,1.05,M.walnut,sx,.5,-50.9);cyl(.05,.2,.55,M.gold,sx,1.32,-50.9);sph(.2,M.glow,sx,1.78,-50.9);glowSprite(sx,1.78,-50.9,1.5,.7)}
+art(0,3.6,-53.8,2.6,1.9,0,artTex('#3a2f26','#8a6a52','#e2cda6'));rug(0,-48.6,7,6);sofa(5.1,-42.8,-Math.PI/2,M.sage);plant(-6.1,-41.5,1.25);chandelier(0,-46,4.0,1.15);
+/* freestanding marble tub, spa corner */
+{const tub=cyl(1.05,.82,1.05,M.stone,-5.2,.55,-50.5,28);tub.scale.z=1.55;
+const tw=cyl(.92,.92,.06,M.water,-5.2,1.02,-50.5,28);tw.scale.z=1.5;
+const faucet=new THREE.Mesh(new THREE.TorusGeometry(.42,.045,10,24,Math.PI),M.gold);
+faucet.position.set(-5.2,1.35,-52.15);scene.add(faucet);cyl(.045,.045,1.3,M.gold,-5.2,.65,-52.15);
+box(2.6,3.6,.18,M.stone,-5.2,1.9,-53.7);sconce(-7.8,2.7,-47)}
+/* Room 5 · Pool Terrace at golden hour */
+box(16,.25,19,M.stone,0,-.12,-63.5);
+const pool=box(7.2,.14,13.5,M.water,0,.1,-64.5);
+box(7.7,.34,.45,M.stone,0,.17,-57.55);box(7.7,.34,.45,M.stone,0,.17,-71.45);
+box(.45,.34,13.5,M.stone,-3.85,.17,-64.5);box(.45,.34,13.5,M.stone,3.85,.17,-64.5);
+for(let i=0;i<4;i++){box(1.15,.2,2.7,M.fabric,-5.9,.48,-59.2-i*3.3);box(1.15,.7,.18,M.fabric,-5.9,.85,-60.45-i*3.3);
+cyl(.05,.05,2.5,M.wood,-5.9,1.25,-59.2-i*3.3);
+const um=new THREE.Mesh(new THREE.ConeGeometry(1.8,.6,10),M.fabric);um.position.set(-5.9,2.65,-59.2-i*3.3);um.castShadow=true;scene.add(um)}
+for(let i=0;i<10;i++)plant(i%2?7.3:-7.3,-56.5-i*1.75,1.35);
+/* pergola + outdoor kitchen + string lights */
+for(const px of[4.6,7.4])for(const pz of[-56.5,-60.5])box(.22,3.4,.22,M.walnut,px,1.7,pz);
+for(let i=0;i<6;i++)box(3.4,.14,.3,M.walnut,6,3.45,-56.3-i*.85);
+box(2.6,1.1,1.05,M.dark,6,.55,-58.5);box(2.8,.12,1.2,M.stone,6,1.16,-58.5);
+for(let s=0;s<3;s++){const z0=-57-s*4.5;for(let i=0;i<=14;i++){const f=i/14,x=-7+f*14,y=4.1-Math.sin(f*Math.PI)*.85;
+sph(.07,M.glow,x,y,z0);if(i%3===0)glowSprite(x,y,z0,.85,.55)}}
+/* sunset sky + skyline silhouette */
+{const skyTex=ctex(64,256,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);
+g.addColorStop(0,'#7fa8c0');g.addColorStop(.45,'#d9b48c');g.addColorStop(.72,'#f2c184');g.addColorStop(1,'#e8906a');
+x.fillStyle=g;x.fillRect(0,0,w,h)});
+const sky=new THREE.Mesh(new THREE.PlaneGeometry(90,34),new THREE.MeshBasicMaterial({map:skyTex,fog:false}));
+sky.position.set(0,9,-82);scene.add(sky);
+sph(2.1,M.glow,10,6.4,-80);glowSprite(10,6.4,-79,14,.8);
+for(let i=0;i<16;i++){const bw=2.5+Math.random()*3.5,bh=3+Math.random()*7;
+const b=box(bw,bh,1.5,new THREE.MeshBasicMaterial({color:0x4a4038,fog:false}),-30+i*4.1,bh/2-1,-78);b.castShadow=false}}
+/* portal doorways between rooms */
+[-6,-22,-38,-54].forEach(z=>{box(6,5.8,.32,M.wall,-5,2.9,z);box(6,5.8,.32,M.wall,5,2.9,z);box(4,1.8,.32,M.wall,0,4.9,z);
+box(.14,4.1,.4,M.gold,-2,2.05,z);box(.14,4.1,.4,M.gold,2,2.05,z);box(4.15,.14,.4,M.gold,0,4.12,z);
+glowSprite(0,3.9,z,3.2,.28)});
+/* golden dust in the light */
+let dust;{const n=420,pos=new Float32Array(n*3);
+for(let i=0;i<n;i++){pos[i*3]=(Math.random()-.5)*13;pos[i*3+1]=.4+Math.random()*4.2;pos[i*3+2]=8-Math.random()*76}
+const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+dust=new THREE.Points(g,new THREE.PointsMaterial({map:glowTex,color:0xffd9a0,size:.09,transparent:true,opacity:.55,blending:THREE.AdditiveBlending,depthWrite:false}));
+scene.add(dust)}
 /* lights */
-const amb=new THREE.AmbientLight(0xfff2df,.75);scene.add(amb);
-const sun=new THREE.DirectionalLight(0xffe3b8,2.4);sun.position.set(10,16,6);sun.castShadow=true;
-sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-22;sun.shadow.camera.right=22;sun.shadow.camera.top=22;sun.shadow.camera.bottom=-22;scene.add(sun);
-const warm=[];[2,-14,-30,-46,-60].forEach(z=>{const p=new THREE.PointLight(0xffc98a,55,26,1.8);p.position.set(0,4.2,z);scene.add(p);warm.push(p)});
-/* camera path: arrival -> living -> kitchen -> suite -> pool */
-const path=[{p:[0,2.1,9],l:[0,1.9,-6]},{p:[1.3,2.2,-7],l:[-1,1.7,-19]},{p:[1.3,2.1,-23],l:[-3,1.5,-34]},
-{p:[-1.3,2.1,-39],l:[.6,1.5,-51]},{p:[0,2.6,-54],l:[0,1,-68]}];
+const amb=new THREE.AmbientLight(0xfff0da,.62);scene.add(amb);
+const sun=new THREE.DirectionalLight(0xffdfae,2.5);sun.position.set(12,17,4);sun.castShadow=true;
+sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-24;sun.shadow.camera.right=24;sun.shadow.camera.top=24;sun.shadow.camera.bottom=-24;sun.shadow.bias=-.0004;scene.add(sun);
+const warm=[];[2,-14,-30,-46,-61].forEach(z=>{const p=new THREE.PointLight(0xffc384,60,27,1.8);p.position.set(0,4.1,z);scene.add(p);warm.push(p)});
+/* ---------- slow rotating camera path (ghoom ghoom kar) ---------- */
+const posCurve=new THREE.CatmullRomCurve3([[0,2.05,10.6],[-2.9,2.25,3.2],[2.7,2.35,-3.6],[-2.5,2.45,-11.5],[2.9,2.25,-19.5],
+[-2.3,2.15,-26.5],[2.5,2.25,-34.5],[-2.7,2.25,-42.5],[1.9,2.45,-50.5],[0,3.0,-57.5],[0,3.5,-62.5]].map(p=>new THREE.Vector3(...p)),false,'centripetal');
+const lookCurve=new THREE.CatmullRomCurve3([[0,1.85,-4],[4.2,1.8,-3],[-4.5,1.8,-13],[5,1.6,-17.5],[-4.5,1.5,-29],
+[5,1.7,-31.5],[-3.5,1.4,-45.5],[4.5,1.5,-47.5],[0,1.1,-62],[0,.8,-70],[0,1,-72]].map(p=>new THREE.Vector3(...p)),false,'centripetal');
 const roomNames=['Arrival Hall','Living Gallery','Kitchen & Private Bar','Primary Suite','Pool Terrace'];
 const beats=$$('.beat'),hud=$('#hud');
 roomNames.forEach((n,i)=>{const b=document.createElement('button');b.title=n;b.setAttribute('aria-label','Go to '+n);
-b.onclick=()=>{const j=$('#journey');scrollTo({top:j.offsetTop+(j.offsetHeight-innerHeight)*(i/(roomNames.length-1)),behavior:'smooth'})};hud.appendChild(b)});
-const dots=$$('#hud button');let target=0,prog=0,mx=0,my=0;
-addEventListener('pointermove',e=>{mx=(e.clientX/innerWidth-.5);my=(e.clientY/innerHeight-.5)});
+b.onclick=()=>{stopTour();const j=$('#journey');scrollTo({top:j.offsetTop+(j.offsetHeight-innerHeight)*(i/(roomNames.length-1)),behavior:'smooth'})};hud.appendChild(b)});
+const dots=$$('#hud button');
+/* projected hotspots, like the reference film */
+const spots=[['Brass chandelier',0,4.1,2.5],['Marble fireplace',0,1.4,-21.2],['Back-lit wine cellar',6.9,2.4,-30],['Spa tub',-5.2,1.3,-50.5],['18m lap pool',0,.5,-64.5]]
+.map(s=>{const el=document.createElement('div');el.className='hotspot';el.innerHTML=`<i></i><span>${s[0]}</span>`;$('#spots').appendChild(el);
+return{el,v:new THREE.Vector3(s[1],s[2],s[3])}});
+let target=0,prog=0,mx=0,my=0,smx=0,smy=0;
+addEventListener('pointermove',e=>{mx=(e.clientX/innerWidth-.5);my=(e.clientY/innerHeight-.5)},{passive:true});
 function onScroll(){const j=$('#journey'),r=j.getBoundingClientRect();target=Math.min(1,Math.max(0,-r.top/(j.offsetHeight-innerHeight)))}
 addEventListener('scroll',onScroll,{passive:true});onScroll();
-const ease=t=>t*t*(3-2*t),lerp=(a,b,t)=>a+(b-a)*t;
 function resize(){const w=canvas.clientWidth||innerWidth,h=canvas.clientHeight||innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();
+/* slow cinematic auto-tour: scrolls itself, any touch/wheel stops it */
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let touring=false,tourFrom=0,tourStart=0;
+const tourBtn=$('#tourBtn');
+function journeyRange(){const j=$('#journey');return[j.offsetTop,j.offsetTop+j.offsetHeight-innerHeight]}
+function startTour(){if(reduced)return;const[a,b]=journeyRange();tourFrom=scrollY;tourStart=performance.now();touring=true;
+tourBtn.textContent='❚❚ Pause Tour';tourBtn.classList.add('on')}
+function stopTour(){if(!touring)return;touring=false;tourBtn.textContent='▶ Slow Tour';tourBtn.classList.remove('on')}
+tourBtn.onclick=()=>touring?stopTour():startTour();
+['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,()=>stopTour(),{passive:true}));
+addEventListener('pointerdown',e=>{if(e.target!==tourBtn)stopTour()},{passive:true});
 let dusk=false;$('#modeBtn').onclick=()=>{dusk=!dusk;$('#modeBtn').textContent=dusk?'☀ Day Mode':'☾ Dusk Mode';
-scene.background.set(dusk?0x141820:0x191410);scene.fog.color.set(dusk?0x141820:0x191410);
-amb.intensity=dusk?.32:.75;sun.intensity=dusk?.55:2.4;warm.forEach(p=>p.intensity=dusk?95:55);renderer.toneMappingExposure=dusk?.95:1.12};
-const clock=new THREE.Clock();let frames=0;
-function tick(){requestAnimationFrame(tick);const dt=Math.min(clock.getDelta(),.1),t=clock.elapsedTime;prog+=(target-prog)*(1-Math.exp(-dt*4.2));
-const seg=Math.min(3.999,prog*4),i=Math.floor(seg),f=ease(seg-i),A=path[i],B=path[i+1];
-camera.position.set(lerp(A.p[0],B.p[0],f)+mx*.7,lerp(A.p[1],B.p[1],f)-my*.45+Math.sin(t*1.4)*.035,lerp(A.p[2],B.p[2],f));
-camera.lookAt(lerp(A.l[0],B.l[0],f)+mx*2.2,lerp(A.l[1],B.l[1],f)-my*1.2,lerp(A.l[2],B.l[2],f));
-pool.position.y=.08+Math.sin(t*1.6)*.015;pool.material.opacity=.8+Math.sin(t*2.2)*.07;
+scene.background.set(dusk?0x12141e:0x1a140f);scene.fog.color.set(dusk?0x12141e:0x1a140f);
+amb.intensity=dusk?.3:.62;sun.intensity=dusk?.5:2.5;warm.forEach(p=>p.intensity=dusk?105:60);renderer.toneMappingExposure=dusk?.98:1.18};
+const clock=new THREE.Clock();let frames=0;const V=new THREE.Vector3(),L=new THREE.Vector3();
+function tick(now){requestAnimationFrame(tick);const dt=Math.min(clock.getDelta(),.1),t=clock.elapsedTime;
+if(touring){const[a,b]=journeyRange(),span=b-a,remain=Math.max(0,b-tourFrom),dur=Math.max(6000,remain/span*54000);
+const f=Math.min(1,(now-tourStart)/dur),e=f*f*(3-2*f)*.35+f*.65;
+scrollTo({top:tourFrom+remain*e,behavior:'instant'});if(f>=1)stopTour()}
+prog+=(target-prog)*(1-Math.exp(-dt*1.85)); /* slow, heavy, cinematic catch-up */
+smx+=(mx-smx)*(1-Math.exp(-dt*2.2));smy+=(my-smy)*(1-Math.exp(-dt*2.2));
+posCurve.getPoint(prog,V);lookCurve.getPoint(prog,L);
+const sway=reduced?0:1;
+camera.position.set(V.x+smx*.65+Math.sin(t*.21)*.17*sway,V.y-smy*.4+Math.sin(t*.17)*.09*sway,V.z);
+camera.lookAt(L.x+smx*2.1+Math.sin(t*.3)*.6*sway,L.y-smy*1.1+Math.sin(t*.24)*.2*sway,L.z);
+camera.fov=60+Math.sin(prog*Math.PI)*3;camera.updateProjectionMatrix();
+waterTex.offset.y=t*.018;waterTex.offset.x=Math.sin(t*.4)*.02;
+pool.position.y=.1+Math.sin(t*1.3)*.012;
+flames.forEach((f,i)=>{f.scale.set(1,1+Math.sin(t*9+i*1.7)*.28,1);f.rotation.y=t*2+i});
+dust.rotation.y=Math.sin(t*.05)*.02;dust.position.y=Math.sin(t*.16)*.14;
 const idx=Math.round(prog*4);beats.forEach((b,k)=>b.classList.toggle('on',k===idx));dots.forEach((d,k)=>d.classList.toggle('on',k===idx));
 $('#roomnum').textContent='0'+(idx+1);$('#roomname').textContent=roomNames[idx];
-$('#progress').style.width=(prog*100)+'%';$('#hint').style.opacity=prog>.03?0:1;
-renderer.render(scene,camera);if(++frames===12){$('#loadbar').style.width='100%';$('#loadpct').textContent='Welcome home';
-setTimeout(()=>$('#loader').classList.add('done'),450)}}
-let lp=0;const li=setInterval(()=>{lp=Math.min(92,lp+14);$('#loadbar').style.width=lp+'%';if(lp>=92)clearInterval(li)},160);
-tick();const qr=new URLSearchParams(location.search).get('room');if(qr!==null){const j=document.querySelector('#journey');setTimeout(()=>{document.documentElement.style.scrollBehavior='auto';scrollTo(0,j.offsetTop+(j.offsetHeight-innerHeight)*(+qr/4));onScroll();prog=target},300)}
-window.__demo={get progress(){return prog},rooms:roomNames,renderer:!!renderer};
+$('#progress').style.width=(prog*100)+'%';$('#hint').style.opacity=prog>.02?0:1;
+spots.forEach((s,i)=>{const p=s.v.clone().project(camera);
+const vis=p.z<1&&Math.abs(p.x)<.92&&Math.abs(p.y)<.88&&Math.abs(prog*4-i)<.62;
+s.el.style.opacity=vis?1:0;s.el.style.left=((p.x*.5+.5)*100)+'%';s.el.style.top=((-p.y*.5+.5)*100)+'%'});
+renderer.render(scene,camera);
+if(++frames===2){$('#loadbar').style.width='100%';$('#loadpct').textContent='Welcome home';
+setTimeout(()=>{$('#loader').classList.add('done');
+if(!reduced&&scrollY<60&&!location.search)setTimeout(()=>{if(scrollY<60)startTour()},1600)},350)}}
+let lp=0;const li=setInterval(()=>{lp=Math.min(90,lp+22);$('#loadbar').style.width=lp+'%';if(lp>=90)clearInterval(li)},110);
+requestAnimationFrame(tick);
+const qr=new URLSearchParams(location.search).get('room');
+if(qr!==null){const j=$('#journey');setTimeout(()=>{document.documentElement.style.scrollBehavior='auto';
+scrollTo({top:j.offsetTop+(j.offsetHeight-innerHeight)*(+qr/4),behavior:'instant'});onScroll();prog=target},250)}
+window.__demo={get progress(){return prog},get touring(){return touring},rooms:roomNames,renderer:!!renderer,version:2};
 </script></body></html>
