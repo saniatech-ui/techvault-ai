@@ -96,3 +96,5 @@ html,body{overflow-x:clip !important}
 .film-spot .tap{color:#555}.film-spot .p{color:#b91c1c}.film-spot .tag{color:#b45309}
 .film-kicker{color:#fcd34d}
 @media(max-width:640px){.film{height:640vh}}
+/* v8 real moving video film scenes */
+video.film-frame{background:#000}
