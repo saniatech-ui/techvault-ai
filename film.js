@@ -185,3 +185,7 @@ if(tourBtn)tourBtn.addEventListener("click",function(){
 });
 ["wheel","touchstart"].forEach(function(ev){addEventListener(ev,function(){if(touring)stopTour();},{passive:true});});
 })();
+
+/* v11 spotlight hover + reveal stagger (lightweight, rAF-throttled) */
+(function(){var tick=false;document.addEventListener('pointermove',function(e){if(tick)return;tick=true;requestAnimationFrame(function(){tick=false;var c=e.target.closest&&e.target.closest('.product-card,.ali-card,.ai-tool-card,.bundle-card,.category-card,.guide-card');if(!c)return;var r=c.getBoundingClientRect();c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');c.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');});},{passive:true});
+document.querySelectorAll('.product-grid,.category-grid,.bundles-grid,.ai-tools-grid').forEach(function(g){[...g.children].forEach(function(el,i){el.style.setProperty('--d',i%6);});});})();
