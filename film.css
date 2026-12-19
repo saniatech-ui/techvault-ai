@@ -148,3 +148,19 @@ main>section:not(.film){content-visibility:auto;contain-intrinsic-size:auto 900p
 /* v11 polish: smooth category jump clear of sticky header + paused social */
 section[id]{scroll-margin-top:96px}
 .footer-social-paused{opacity:.55;cursor:default}
+
+/* v11 palette: obsidian / gold / cyan */
+:root{--color-bg:#0B0D12;--color-bg-secondary:#0B0D12;--color-text:#9CA3AF;--color-text-secondary:#9CA3AF;--color-text-muted:#9CA3AF;--color-accent:#D4AF37;--color-accent-hover:#D4AF37;--color-accent-light:rgba(212,175,55,.12);--color-border:rgba(212,175,55,.22);--color-border-strong:rgba(212,175,55,.45);--color-footer-bg:#0B0D12;--color-footer-text:#9CA3AF;--color-footer-accent:#D4AF37;--color-footer-heading:#FFFFFF}
+body{background:#0B0D12;color:#9CA3AF}
+h1,h2,h3,h4,.section-title,.product-name,.bundle-title,.ai-tool-name,.category-name,.guide-title{color:#FFFFFF}
+p,.section-subtitle,.product-desc,.bundle-desc,.ai-tool-desc,.category-desc{color:#9CA3AF}
+.product-card,.ali-card,.ai-tool-card,.bundle-card,.category-card,.guide-card,.filters-panel{background:#151922;border:1px solid rgba(212,175,55,.22);color:#9CA3AF}
+.product-card:hover,.ali-card:hover,.ai-tool-card:hover,.bundle-card:hover,.category-card:hover{border-color:#D4AF37;box-shadow:0 12px 40px rgba(6,182,212,.18)}
+.btn-primary,.btn-amazon,.btn-aliexpress,.ali-buy{background:linear-gradient(135deg,#D4AF37,#b8912a);color:#000000;border-color:#D4AF37;font-weight:700}
+.btn-primary:hover,.btn-amazon:hover,.btn-aliexpress:hover,.ali-buy:hover{background:#D4AF37;color:#000000}
+.btn-outline,.btn-ghost{color:#06B6D4;border-color:rgba(6,182,212,.5);background:transparent}
+a,.price-main,.pick-badge{color:#D4AF37}
+.product-media,.ali-media,.product-card img,.ali-card img{background:#F4F4F5}
+.product-media img,.ali-media img{mix-blend-mode:multiply}
+.spec-chip,.ai-tool-tag,.bundle-tag,.product-cat-badge{background:rgba(6,182,212,.12);color:#06B6D4;border:1px solid rgba(6,182,212,.35)}
+input,select,textarea{background:#151922;color:#FFFFFF;border-color:rgba(212,175,55,.3)}
