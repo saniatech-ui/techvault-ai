@@ -122,21 +122,7 @@
     </div>
 
     <!-- Mobile navigation panel -->
-    <div class="mobile-nav" id="mobileNav" hidden>
-      <nav aria-label="Mobile navigation">
-        <ul class="mobile-nav-list">
-          <li><a class="mobile-nav-link" href="#home">Home</a></li>
-          <li><a class="mobile-nav-link" href="#products">Products</a></li>
-          <li><a class="mobile-nav-link" href="#categories">Categories</a></li>
-          <li><a class="mobile-nav-link" href="#compare">Compare</a></li>
-          <li><a class="mobile-nav-link" href="#ai-tools">AI Tools</a></li>
-          <li><a class="mobile-nav-link" href="#guides">Buying Guides</a></li>
-          <li><a class="mobile-nav-link" href="#wishlist">Wishlist</a></li>
-          <li><a class="mobile-nav-link" href="#finder">Setup Finder</a></li>
-          <li><a class="mobile-nav-link" href="#bundles">Setup Bundles</a></li>
-        </ul>
-      </nav>
-    </div>
+    <div class="mobile-nav" id="mobileNav" hidden><nav aria-label="Mobile navigation"><ul class="mobile-nav-list" id="mobileNavList"></ul></nav></div>
   </header>
 
   <main id="main">
@@ -613,23 +599,13 @@
           <div class="products-main">
             <div class="results-bar">
               <p class="results-count" id="resultsCount" role="status" aria-live="polite">
-                Loading products…
+                13 products found
               </p>
             </div>
 
             <div class="product-grid" id="productGrid"><noscript><ul><li>Apple MacBook Air M5</li><li>Sony WH-1000XM5</li><li>Keychron K8 Pro</li><li>Logitech MX Master 4</li><li>Dell 27 S2725QC 4K Monitor</li><li>ASUS ROG Zephyrus G14 AI Gaming</li><li>Apple AirTag (2nd Generation)</li><li>Apple EarPods (USB-C)</li><li>Amazon Fire TV Stick HD (Newest Model)</li><li>Apple AirPods Pro 3</li><li>Amazon Echo Dot (5th Gen)</li><li>Beats Solo 4</li><li>Apple iPad 11-inch (A16)</li></ul></noscript></div>
 
-            <div class="empty-state" id="productEmptyState" hidden>
-              <span class="empty-icon" aria-hidden="true"><i data-lucide="search-x"></i></span>
-              <h3 class="empty-title">No products match your filters</h3>
-              <p class="empty-text">
-                Try removing a filter, widening the price range, or searching with a
-                different keyword.
-              </p>
-              <button type="button" class="btn btn-primary" id="emptyResetBtn">
-                Reset all filters
-              </button>
-            </div>
+            <div class="empty-state" id="productEmptyState" hidden></div>
           </div>
         </div>
       </div>
@@ -878,12 +854,7 @@
 
         <div class="bundles-grid" id="bundlesGrid"></div>
 
-        <div class="empty-state" id="bundlesEmptyState" hidden>
-          <span class="empty-icon" aria-hidden="true"><i data-lucide="package-open"></i></span>
-          <h3 class="empty-title">Bundles are unavailable right now</h3>
-          <p class="empty-text">Please browse the full product catalogue in the meantime.</p>
-          <a href="#products" class="btn btn-primary">Browse products</a>
-        </div>
+        <div class="empty-state" id="bundlesEmptyState" hidden></div>
       </div>
     </section>
 
@@ -908,7 +879,7 @@
             <p class="ali-desc">Raises your laptop screen for a more comfortable viewing angle; folds flat for storage and travel.</p>
             <p class="ali-price">Rs. 1,534</p>
             <p class="ali-checked">Price checked 15 Dec 2026, may change.</p>
-            <a class="btn btn-primary ali-buy" href="https://s.click.aliexpress.com/e/_c3Uq9viZ" target="_blank" rel="sponsored noopener noreferrer" data-item-name="Folding Adjustable Aluminum Laptop Stand" data-retailer="AliExpress">Buy on AliExpress</a>
+            <a class="btn btn-primary ali-buy" href="https://s.click.aliexpress.com/e/_c3Uq9viZ" target="_blank" rel="sponsored noopener noreferrer" data-item-name="Folding Adjustable Aluminum Laptop Stand" data-retailer="AliExpress">Check Latest Price on AliExpress</a>
           </article>
           <article class="ali-card">
             <img class="ali-img" src="https://ae-pic-a1.aliexpress-media.com/kf/S08f2141d5b07423fabec5516ecc9e044e.jpg" alt="USB-C 7-in-1 hub with 4K HDMI, USB ports and SD and TF card slots" width="800" height="800" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
@@ -918,7 +889,7 @@
             <p class="ali-price">Rs. 2,566</p>
               <p class="ali-note">Regular price; new shoppers may see a lower price.</p>
             <p class="ali-checked">Price checked 15 Dec 2026, may change.</p>
-            <a class="btn btn-primary ali-buy" href="https://s.click.aliexpress.com/e/_c3YGJcTn" target="_blank" rel="sponsored noopener noreferrer" data-item-name="USB-C Hub 7-in-1 with 4K HDMI" data-retailer="AliExpress">Buy on AliExpress</a>
+            <a class="btn btn-primary ali-buy" href="https://s.click.aliexpress.com/e/_c3YGJcTn" target="_blank" rel="sponsored noopener noreferrer" data-item-name="USB-C Hub 7-in-1 with 4K HDMI" data-retailer="AliExpress">Check Latest Price on AliExpress</a>
           </article>
           <article class="ali-card">
             <img class="ali-img" src="https://ae-pic-a1.aliexpress-media.com/kf/S0ca3175be59a4007adead263bc6bc094n.jpg" alt="Gradient side-print PBT keycaps full set in pastel colours, laid out in rows" width="1000" height="1000" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
@@ -927,7 +898,7 @@
             <p class="ali-desc">A full PBT keycap set with gradient colouring and side-printed legends.</p>
             <p class="ali-price">Rs. 3,192</p>
             <p class="ali-checked">Price checked 15 Dec 2026, may change.</p>
-            <a class="btn btn-primary ali-buy" href="https://s.click.aliexpress.com/e/_c2yVji6H" target="_blank" rel="sponsored noopener noreferrer" data-item-name="Gradient Side-Print PBT Keycaps Full Set" data-retailer="AliExpress">Buy on AliExpress</a>
+            <a class="btn btn-primary ali-buy" href="https://s.click.aliexpress.com/e/_c2yVji6H" target="_blank" rel="sponsored noopener noreferrer" data-item-name="Gradient Side-Print PBT Keycaps Full Set" data-retailer="AliExpress">Check Latest Price on AliExpress</a>
           </article>
           <article class="ali-card">
             <img class="ali-img" src="https://ae-pic-a1.aliexpress-media.com/kf/S4e9b96bce06d4eddb0d0a6a24b67f036n.jpg" alt="50cm monitor light bar mounted above a computer monitor" width="1000" height="1000" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
@@ -936,7 +907,7 @@
             <p class="ali-desc">A 50cm light bar that sits above the monitor to light the desk area.</p>
             <p class="ali-price">Rs. 6,506</p>
             <p class="ali-checked">Price checked 15 Dec 2026, may change.</p>
-            <a class="btn btn-primary ali-buy" href="https://s.click.aliexpress.com/e/_c3xz3qPf" target="_blank" rel="sponsored noopener noreferrer" data-item-name="50cm Monitor Light Bar" data-retailer="AliExpress">Buy on AliExpress</a>
+            <a class="btn btn-primary ali-buy" href="https://s.click.aliexpress.com/e/_c3xz3qPf" target="_blank" rel="sponsored noopener noreferrer" data-item-name="50cm Monitor Light Bar" data-retailer="AliExpress">Check Latest Price on AliExpress</a>
           </article>
           <article class="ali-card">
             <img class="ali-img" src="https://ae04.alicdn.com/kf/Hd8d837a4de9e4804a094cd5285db46c38.jpg" alt="Clear USB cable storage organizer box with compartments holding coiled cables" width="800" height="800" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
@@ -945,7 +916,7 @@
             <p class="ali-desc">A storage box for keeping charging cables and small accessories tidy.</p>
             <p class="ali-price">Rs. 736</p>
             <p class="ali-checked">Price checked 15 Dec 2026, may change.</p>
-            <a class="btn btn-primary ali-buy" href="https://s.click.aliexpress.com/e/_c3DJitOt" target="_blank" rel="sponsored noopener noreferrer" data-item-name="USB Cable Storage Organizer Box" data-retailer="AliExpress">Buy on AliExpress</a>
+            <a class="btn btn-primary ali-buy" href="https://s.click.aliexpress.com/e/_c3DJitOt" target="_blank" rel="sponsored noopener noreferrer" data-item-name="USB Cable Storage Organizer Box" data-retailer="AliExpress">Check Latest Price on AliExpress</a>
           </article>
           <article class="ali-card">
             <img class="ali-img" src="https://ae01.alicdn.com/kf/Sef21d6601eed4f7d997122f272f11c79L.jpg" alt="Wireless Bluetooth mouse with battery level display and transparent shell" width="1500" height="1500" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
@@ -954,7 +925,7 @@
             <p class="ali-desc">A wireless Bluetooth mouse with a built-in display.</p>
             <p class="ali-price">Rs. 3,489</p>
             <p class="ali-checked">Price checked 15 Dec 2026, may change.</p>
-            <a class="btn btn-primary ali-buy" href="https://s.click.aliexpress.com/e/_c3JdUU7J" target="_blank" rel="sponsored noopener noreferrer" data-item-name="Wireless Bluetooth Mouse with Display" data-retailer="AliExpress">Buy on AliExpress</a>
+            <a class="btn btn-primary ali-buy" href="https://s.click.aliexpress.com/e/_c3JdUU7J" target="_blank" rel="sponsored noopener noreferrer" data-item-name="Wireless Bluetooth Mouse with Display" data-retailer="AliExpress">Check Latest Price on AliExpress</a>
           </article>
           <article class="ali-card">
             <img class="ali-img" src="https://ae-pic-a1.aliexpress-media.com/kf/S2d83bd65792d42f5a7eb5f4bf325093ez.jpg" alt="UGREEN 65W GaN Fast Charger" width="800" height="800" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
@@ -963,7 +934,7 @@
             <p class="ali-desc">A compact 65W GaN charger for fast charging laptops, phones and tablets over USB-C.</p>
             <p class="ali-price">Rs. 9,545</p>
             <p class="ali-checked">Price checked 15 Dec 2026, may change.</p>
-            <a class="btn btn-primary ali-buy" href="https://s.click.aliexpress.com/e/_c4dJEgV7" target="_blank" rel="sponsored noopener noreferrer" data-item-name="UGREEN 65W GaN Fast Charger" data-retailer="AliExpress">Buy on AliExpress</a>
+            <a class="btn btn-primary ali-buy" href="https://s.click.aliexpress.com/e/_c4dJEgV7" target="_blank" rel="sponsored noopener noreferrer" data-item-name="UGREEN 65W GaN Fast Charger" data-retailer="AliExpress">Check Latest Price on AliExpress</a>
           </article>
           <article class="ali-card">
             <img class="ali-img" src="https://ae01.alicdn.com/kf/Se92795ea8de24760bdbe8985f475aa5bA.jpg" alt="JASTER 2-in-1 USB Flash Drive 128GB" width="800" height="800" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
@@ -972,7 +943,7 @@
             <p class="ali-desc">A 128GB flash drive with USB and USB-C connectors for moving files between devices.</p>
             <p class="ali-price">Rs. 3,573</p>
             <p class="ali-checked">Price checked 15 Dec 2026, may change.</p>
-            <a class="btn btn-primary ali-buy" href="https://s.click.aliexpress.com/e/_c31QU2hL" target="_blank" rel="sponsored noopener noreferrer" data-item-name="JASTER 2-in-1 USB Flash Drive 128GB" data-retailer="AliExpress">Buy on AliExpress</a>
+            <a class="btn btn-primary ali-buy" href="https://s.click.aliexpress.com/e/_c31QU2hL" target="_blank" rel="sponsored noopener noreferrer" data-item-name="JASTER 2-in-1 USB Flash Drive 128GB" data-retailer="AliExpress">Check Latest Price on AliExpress</a>
           </article>
           <article class="ali-card">
             <img class="ali-img" src="https://ae01.alicdn.com/kf/S0ee58ed7bf764ca986d1ac8fd8a310f9Q.jpg" alt="Waterproof Bluetooth Speaker" width="800" height="800" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
@@ -981,7 +952,7 @@
             <p class="ali-desc">A portable waterproof Bluetooth speaker for desk, bathroom or outdoor listening.</p>
             <p class="ali-price">Rs. 1,410</p>
             <p class="ali-checked">Price checked 15 Dec 2026, may change.</p>
-            <a class="btn btn-primary ali-buy" href="https://s.click.aliexpress.com/e/_c32NSZAt" target="_blank" rel="sponsored noopener noreferrer" data-item-name="Waterproof Bluetooth Speaker" data-retailer="AliExpress">Buy on AliExpress</a>
+            <a class="btn btn-primary ali-buy" href="https://s.click.aliexpress.com/e/_c32NSZAt" target="_blank" rel="sponsored noopener noreferrer" data-item-name="Waterproof Bluetooth Speaker" data-retailer="AliExpress">Check Latest Price on AliExpress</a>
           </article>
           <article class="ali-card">
             <img class="ali-img" src="https://ae-pic-a1.aliexpress-media.com/kf/Saba936fbd8da4b2db41dc923b65beab0V.jpeg" alt="NexusClick Wireless Gaming Mouse" width="800" height="800" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
@@ -990,7 +961,7 @@
             <p class="ali-desc">A lightweight wireless gaming mouse with RGB lighting and adjustable DPI.</p>
             <p class="ali-price">Rs. 3,418</p>
             <p class="ali-checked">Price checked 15 Dec 2026, may change.</p>
-            <a class="btn btn-primary ali-buy" href="https://s.click.aliexpress.com/e/_c3JIoxe1" target="_blank" rel="sponsored noopener noreferrer" data-item-name="NexusClick Wireless Gaming Mouse" data-retailer="AliExpress">Buy on AliExpress</a>
+            <a class="btn btn-primary ali-buy" href="https://s.click.aliexpress.com/e/_c3JIoxe1" target="_blank" rel="sponsored noopener noreferrer" data-item-name="NexusClick Wireless Gaming Mouse" data-retailer="AliExpress">Check Latest Price on AliExpress</a>
           </article>
           <article class="ali-card">
             <img class="ali-img" src="https://ae-pic-a1.aliexpress-media.com/kf/S69314da165114ce2b8c11234aeb02395C.png" alt="Lenovo LP75 Wireless Earbuds" width="800" height="800" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
@@ -999,7 +970,7 @@
             <p class="ali-desc">Bluetooth 5.3 wireless earbuds with LED power display and built-in microphones.</p>
             <p class="ali-price">Rs. 4,322</p>
             <p class="ali-checked">Price checked 15 Dec 2026, may change.</p>
-            <a class="btn btn-primary ali-buy" href="https://s.click.aliexpress.com/e/_c3iJ9GwN" target="_blank" rel="sponsored noopener noreferrer" data-item-name="Lenovo LP75 Wireless Earbuds" data-retailer="AliExpress">Buy on AliExpress</a>
+            <a class="btn btn-primary ali-buy" href="https://s.click.aliexpress.com/e/_c3iJ9GwN" target="_blank" rel="sponsored noopener noreferrer" data-item-name="Lenovo LP75 Wireless Earbuds" data-retailer="AliExpress">Check Latest Price on AliExpress</a>
           </article>
           <article class="ali-card">
             <img class="ali-img" src="https://ae-pic-a1.aliexpress-media.com/kf/S3f2f7fdbbb044527a7a69ad9d1ee73abv.jpg" alt="Baseus 45W Mini Power Bank 10000mAh" width="800" height="800" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
@@ -1008,7 +979,7 @@
             <p class="ali-desc">A pocket-sized 10000mAh power bank with built-in USB-C cable and 45W fast charging.</p>
             <p class="ali-price">Rs. 11,052</p>
             <p class="ali-checked">Price checked 15 Dec 2026, may change.</p>
-            <a class="btn btn-primary ali-buy" href="https://s.click.aliexpress.com/e/_c3gz2RzR" target="_blank" rel="sponsored noopener noreferrer" data-item-name="Baseus 45W Mini Power Bank 10000mAh" data-retailer="AliExpress">Buy on AliExpress</a>
+            <a class="btn btn-primary ali-buy" href="https://s.click.aliexpress.com/e/_c3gz2RzR" target="_blank" rel="sponsored noopener noreferrer" data-item-name="Baseus 45W Mini Power Bank 10000mAh" data-retailer="AliExpress">Check Latest Price on AliExpress</a>
           </article>
         </div>
         <p class="ali-disclosure">Affiliate disclosure: links in this section are AliExpress affiliate links. If you buy through them, we may earn a small commission at no extra cost to you. Prices were checked on 15 Dec 2026 and may change.</p>
@@ -1069,14 +1040,7 @@
 
         <div class="ai-tools-grid" id="aiToolsGrid"><noscript><ul><li>ChatGPT</li><li>Claude</li><li>Gemini</li><li>Copilot</li><li>Cursor</li><li>Midjourney</li><li>Runway</li><li>Grammarly</li><li>Perplexity</li><li>Zapier</li><li>ElevenLabs</li></ul></noscript></div>
 
-        <div class="empty-state" id="aiToolsEmptyState" hidden>
-          <span class="empty-icon" aria-hidden="true"><i data-lucide="search-x"></i></span>
-          <h3 class="empty-title">No AI tools match your filters</h3>
-          <p class="empty-text">Reset the filters to browse the full directory.</p>
-          <button type="button" class="btn btn-primary" id="aiToolsEmptyResetBtn">
-            Reset filters
-          </button>
-        </div>
+        <div class="empty-state" id="aiToolsEmptyState" hidden></div>
       </div>
     </section>
 
@@ -1316,7 +1280,7 @@
       </div>
 
       <div class="footer-bottom">
-        <p class="footer-copyright">© <span id="footerYear">2025</span> TechVault AI. All rights reserved.</p>
+        <p class="footer-copyright">© <span id="footerYear">2026</span> TechVault AI. All rights reserved.</p>
         <ul class="footer-bottom-links">
           <li><button type="button" class="footer-link footer-link-btn" data-policy="privacy">Privacy Policy</button></li>
           <li><button type="button" class="footer-link footer-link-btn" data-policy="terms">Terms &amp; Conditions</button></li>
