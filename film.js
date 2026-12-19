@@ -114,10 +114,15 @@ function render(now){
    var s=SC[i],op=ease(seg(p,s[0],s[1]))*(1-ease(seg(p,s[2],s[3])));
    if(i===0)op=1-ease(seg(p,s[2],s[3]));
    var local=seg(p,s[0],s[3]);
-   var scale=1.16-local*.14;
+   var scale=1.07-local*.05;
    var panX=(i%2? -1:1)*(local-.5)*3.2 + mx*-1.4;
    var panY=(local-.5)*-2.0 + my*-1.0;
    f.style.opacity=op.toFixed(3);
+   if(f.tagName==="VIDEO"&&!reduced){
+     if(op>.02){ if(!f.src&&f.dataset.src){f.src=f.dataset.src;}
+       if(f.paused&&f.readyState>=2){var pr=f.play();if(pr&&pr.catch)pr.catch(function(){});} }
+     else if(!f.paused){f.pause();}
+   }
    f.style.transform="scale("+scale.toFixed(4)+") translate("+panX.toFixed(2)+"%, "+panY.toFixed(2)+"%)";
    f.style.zIndex=i;
  });
@@ -159,7 +164,7 @@ function render(now){
 }
 requestAnimationFrame(render);
 /* preload remaining frames after first paint */
-addEventListener("load",function(){frames.forEach(function(f){if(f.dataset.srcset)f.srcset=f.dataset.srcset;if(f.dataset.src)f.src=f.dataset.src;});});
+addEventListener("load",function(){setTimeout(function(){frames.forEach(function(f,i){if(i>0&&i<3&&f.dataset.src&&!f.src){f.preload="auto";f.src=f.dataset.src;}});},1500);});
 /* dots jump + slow tour */
 dots.forEach(function(d,i){d.addEventListener("click",function(){
  var total=film.offsetHeight-innerHeight,top=film.offsetTop+[.02,.30,.54,.78,.97][i]*total;
