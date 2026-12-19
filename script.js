@@ -2178,15 +2178,22 @@ function bindNavigation() {
       setTimeout(() => { const input = $('#filterSearchInput'); if (input) input.focus(); }, 400);
     });
   }
+  const goToCategory = (cat) => {
+    if (cat === 'AI Software & Tools') {
+      const ai = $('#ai-tools');
+      if (ai) ai.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    const select = $('#filterCategory');
+    if (select && cat) { select.value = cat; state.filters.category = cat; renderProducts(); }
+    const products = $('#products');
+    if (products) products.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
   $$('[data-category-link]').forEach((link) => {
-    link.addEventListener('click', (e) => {
-      e.preventDefault();
-      const cat = link.getAttribute('data-category-link');
-      const select = $('#filterCategory');
-      if (select) { select.value = cat; state.filters.category = cat; renderProducts(); }
-      const products = $('#products');
-      if (products) products.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
+    link.addEventListener('click', (e) => { e.preventDefault(); goToCategory(link.getAttribute('data-category-link')); });
+  });
+  $$('.category-card[data-category]').forEach((card) => {
+    card.addEventListener('click', (e) => { e.preventDefault(); goToCategory(card.getAttribute('data-category')); });
   });
 }
 
