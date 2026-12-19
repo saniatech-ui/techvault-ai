@@ -85,3 +85,14 @@ html,body{overflow-x:clip !important}
 .film-chip.spot-on{border-color:#38bdf8;box-shadow:0 0 26px rgba(56,189,248,.8)}
 @media(max-width:640px){.film-spot{width:min(240px,66vw);padding:16px}.film-spot img,.film-spot .ai{width:92px;height:92px}.film-spot .nm{font-size:19px}}
 @media(prefers-reduced-motion:reduce){.film-sweep,.film-spot img,.film-spot .ai{animation:none}}
+/* v7 Pinterest-inspired real-look pins */
+.film{height:700vh}
+.film-frame{filter:saturate(1.08) contrast(1.05)}
+.film-chip{background:rgba(255,255,255,.94);color:#111;border:none;border-radius:999px;padding:4px 14px 4px 4px;font-weight:600;box-shadow:0 12px 34px rgba(0,0,0,.55)}
+.film-chip:hover{background:#fff;transform:translate(-50%,-50%) scale(1.07)}
+.film-chip .p{color:#b91c1c}
+.film-chip img{border-radius:50%}
+.film-spot{background:rgba(255,255,255,.96);color:#111;border:none;border-radius:32px}
+.film-spot .tap{color:#555}.film-spot .p{color:#b91c1c}.film-spot .tag{color:#b45309}
+.film-kicker{color:#fcd34d}
+@media(max-width:640px){.film{height:640vh}}
