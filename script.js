@@ -758,12 +758,12 @@ function buildPurchaseButtonsHTML(product, includeComingSoon) {
 
   if (amazonUrl) {
     html += '<a href="' + escapeHtml(amazonUrl) + '" class="btn btn-amazon btn-block" target="_blank" rel="sponsored noopener noreferrer" data-retailer="Amazon" data-item-name="' + escapeHtml(product.name) + '" data-product-id="' + escapeHtml(product.id) + '" aria-label="Buy ' + escapeHtml(product.name) + ' on Amazon (opens in new tab)">' +
-      '<i data-lucide="shopping-cart" aria-hidden="true"></i> Buy on Amazon</a>';
+      '<i data-lucide="shopping-cart" aria-hidden="true"></i> Check Latest Price on Amazon</a>';
   }
 
   if (aliUrl) {
     html += '<a href="' + escapeHtml(aliUrl) + '" class="btn btn-aliexpress btn-block" target="_blank" rel="sponsored noopener noreferrer" data-retailer="AliExpress" data-item-name="' + escapeHtml(product.name) + '" data-product-id="' + escapeHtml(product.id) + '" aria-label="Buy ' + escapeHtml(product.name) + ' on AliExpress (opens in new tab)">' +
-      '<i data-lucide="shopping-cart" aria-hidden="true"></i> Buy on AliExpress</a>';
+      '<i data-lucide="shopping-cart" aria-hidden="true"></i> Check Latest Price on AliExpress</a>';
   }
 
   if (!html && includeComingSoon) {
@@ -893,6 +893,9 @@ function sortProducts(list) {
 /* --------------------------------------------------------------------------
    10. Product card rendering
    -------------------------------------------------------------------------- */
+
+const PICK_BADGES={'macbook-air-m5':"Editor's Choice",'sony-wh1000xm5':'Top Seller','apple-ipad-a16':'Best for Students','apple-airpods-pro-3':'Top Seller','keychron-k8-pro':'Best for Students','logitech-mx-master-4':"Editor's Choice",'apple-earpods-usbc':'Best for Students','fire-tv-stick-hd-2026':'Top Seller'};
+function pickBadgeHTML(p){const b=PICK_BADGES[p.id];return b?'<span class="pick-badge">\u2605 '+b+'</span>':'';}
 function productCardHTML(product) {
   const best = getBestOffer(product);
   const inWishlist = state.wishlist.includes(product.id);
@@ -928,7 +931,7 @@ function productCardHTML(product) {
     '<article class="product-card" data-product-id="' + escapeHtml(product.id) + '">' +
       '<div class="product-media">' +
         imageHtml +
-        '<span class="product-cat-badge">' + escapeHtml(product.category) + '</span>' +
+        '<span class="product-cat-badge">' + escapeHtml(product.category) + '</span>' + pickBadgeHTML(product) +
         '<div class="product-actions-corner">' +
           '<button type="button" class="corner-btn ' + (inWishlist ? 'is-active' : '') + '" data-action="wishlist" data-product-id="' + escapeHtml(product.id) + '" aria-label="' + (inWishlist ? 'Remove from wishlist' : 'Add to wishlist') + '" title="' + (inWishlist ? 'Remove from wishlist' : 'Add to wishlist') + '">' +
             '<i data-lucide="heart" aria-hidden="true"></i>' +
@@ -1226,7 +1229,7 @@ function aliWishlistCardHTML(item) {
           '<span class="price-main">' + escapeHtml(item.priceText) + '</span>' +
           '<span class="price-retailer">Price checked 15 Dec 2026, may change</span>' +
         '</div></div>' +
-        '<div class="product-cta"><a class="btn btn-primary btn-block ali-buy" href="' + escapeHtml(item.url) + '" target="_blank" rel="sponsored noopener noreferrer" data-item-name="' + escapeHtml(item.name) + '" data-retailer="AliExpress">Buy on AliExpress</a></div>' +
+        '<div class="product-cta"><a class="btn btn-primary btn-block ali-buy" href="' + escapeHtml(item.url) + '" target="_blank" rel="sponsored noopener noreferrer" data-item-name="' + escapeHtml(item.name) + '" data-retailer="AliExpress">Check Latest Price on AliExpress</a></div>' +
       '</div>' +
     '</article>'
   );
@@ -1849,7 +1852,7 @@ function renderFinderResults(result, values) {
       ? 'Rs. ' + item.pricePKR.toLocaleString('en-US') + ' <span class="finder-price-approx">(≈ ' + escapeHtml(formatPrice(item.priceUSD)) + ')</span>'
       : escapeHtml(formatPrice(item.priceUSD));
     const action = item.retailer === 'AliExpress'
-      ? '<a href="' + escapeHtml(item.url) + '" class="btn btn-ghost btn-sm" target="_blank" rel="sponsored noopener noreferrer" data-item-name="' + escapeHtml(item.name) + '" data-retailer="AliExpress">Buy on AliExpress</a>'
+      ? '<a href="' + escapeHtml(item.url) + '" class="btn btn-ghost btn-sm" target="_blank" rel="sponsored noopener noreferrer" data-item-name="' + escapeHtml(item.name) + '" data-retailer="AliExpress">Check Latest Price on AliExpress</a>'
       : '<button type="button" class="btn btn-ghost btn-sm" data-view-product="' + escapeHtml(item.id) + '">View</button>';
     return '<div class="finder-item">' +
       '<img class="finder-item-img" src="' + escapeHtml(item.image) + '" alt="' + escapeHtml(item.name) + '" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'" />' +
@@ -1973,7 +1976,7 @@ function renderBundles() {
       const productRows = products.map((p) => {
         const best = getBestOffer(p);
         const buyUrl = buildAmazonUrl(p);
-        const buyLink = buyUrl ? ' <a class="bundle-buy-link" href="' + escapeHtml(buyUrl) + '" target="_blank" rel="sponsored noopener noreferrer" aria-label="Buy ' + escapeHtml(p.name) + ' on Amazon (opens in new tab)">Buy on Amazon</a>' : '';
+        const buyLink = buyUrl ? ' <a class="bundle-buy-link" href="' + escapeHtml(buyUrl) + '" target="_blank" rel="sponsored noopener noreferrer" aria-label="Buy ' + escapeHtml(p.name) + ' on Amazon (opens in new tab)">Check Latest Price on Amazon</a>' : '';
         return '<div class="bundle-product"><span class="bundle-product-name">' + escapeHtml(p.name) + buyLink + '</span><span class="bundle-product-price">' + (best ? escapeHtml(formatPrice(best.priceUSD)) : '—') + '</span></div>';
       }).join('');
       const allHavePrices = products.every((p) => getBestOffer(p));
@@ -1985,7 +1988,8 @@ function renderBundles() {
     }).filter(Boolean).join('');
     grid.innerHTML = html;
     if (emptyState) emptyState.hidden = true;
-  } catch (err) { grid.innerHTML = ''; if (emptyState) emptyState.hidden = false; }
+    const sec=document.getElementById('bundles'); if(sec) sec.hidden = !html;
+  } catch (err) { grid.innerHTML = ''; const sec=document.getElementById('bundles'); if(sec) sec.hidden = true; }
 }
 
 /* --------------------------------------------------------------------------
@@ -2587,7 +2591,17 @@ function bindAIDiscovery() {
 /* --------------------------------------------------------------------------
    31. Init (Must be the last block)
    -------------------------------------------------------------------------- */
+
+function fillEmptyStates(){
+  const set=(id,icon,title,text,btn)=>{const el=document.getElementById(id);if(el&&!el.children.length){el.innerHTML='<span class="empty-icon" aria-hidden="true"><i data-lucide="'+icon+'"></i></span><h3 class="empty-title">'+title+'</h3><p class="empty-text">'+text+'</p>'+btn;}};
+  set('productEmptyState','search-x','No products match your filters','Try removing a filter, widening the price range, or searching with a different keyword.','<button type="button" class="btn btn-primary" id="emptyResetBtn">Reset all filters</button>');
+  set('bundlesEmptyState','package-open','Bundles are unavailable right now','Please browse the full product catalogue in the meantime.','<a href="#products" class="btn btn-primary">Browse products</a>');
+  set('aiToolsEmptyState','search-x','No AI tools match your filters','Reset the filters to browse the full directory.','<button type="button" class="btn btn-primary" id="aiToolsEmptyResetBtn">Reset filters</button>');
+  const ml=document.getElementById('mobileNavList');
+  if(ml&&!ml.children.length){const links=[['#home','Home'],['#products','Products'],['#categories','Categories'],['#compare','Compare'],['#ai-tools','AI Tools'],['#guides','Buying Guides'],['#wishlist','Wishlist'],['#finder','Setup Finder'],['#bundles','Setup Bundles']];ml.innerHTML=links.map(l=>'<li><a class="mobile-nav-link" href="'+l[0]+'">'+l[1]+'</a></li>').join('');}
+}
 function init() {
+  fillEmptyStates();
   loadState();
   populateFilterDropdowns();
   updateWishlistCount();
@@ -2646,7 +2660,7 @@ document.addEventListener('click', function (e) {
   if (!item) {
     var card = a.closest('.ai-tool-card, .product-card, .bundle-product, article, li, div');
     var nameEl = card ? card.querySelector('.ai-tool-name, .product-name, .bundle-product-name, h3') : null;
-    item = nameEl ? nameEl.textContent.replace(/Buy on Amazon/g, '').trim() : (a.getAttribute('aria-label') || a.textContent.trim());
+    item = nameEl ? nameEl.textContent.replace(/Check Latest Price on Amazon|Buy on Amazon/g, '').trim() : (a.getAttribute('aria-label') || a.textContent.trim());
   }
   if (!retailer) retailer = host;
   window.gtag('event', 'affiliate_click', {
