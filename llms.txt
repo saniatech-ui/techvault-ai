@@ -1,0 +1,19 @@
+# TechVault AI
+
+> TechVault AI helps students and remote workers build a practical desk setup on a budget. It reviews trending tech and AI tools people actually pay for, plus budget desk picks, with honest pros, cons, and drawbacks. Prices change often, so the final price is always confirmed on the retailer's website.
+
+## Main pages
+- [Homepage](https://saniatech-ui.github.io/techvault-ai/): trending tech picks, budget desk picks, AI tools, bundles, and a setup finder.
+- [Best Budget Desk Setup for Students](https://saniatech-ui.github.io/techvault-ai/guides/best-budget-desk-setup-students.html)
+- [Best Laptop Specs for CS Students](https://saniatech-ui.github.io/techvault-ai/guides/best-laptop-specs-cs-students.html)
+- [How to Choose a Laptop for Programming](https://saniatech-ui.github.io/techvault-ai/guides/how-to-choose-laptop-for-programming.html)
+- [How Much RAM Do You Need](https://saniatech-ui.github.io/techvault-ai/guides/how-much-ram-do-you-need.html)
+- [SSD vs HDD](https://saniatech-ui.github.io/techvault-ai/guides/ssd-vs-hdd.html)
+- [How to Choose a Monitor for Productivity](https://saniatech-ui.github.io/techvault-ai/guides/how-to-choose-monitor-productivity.html)
+- [Beginner's Guide to PC Components](https://saniatech-ui.github.io/techvault-ai/guides/beginners-guide-pc-components.html)
+- [Choosing the Right AI Tools](https://saniatech-ui.github.io/techvault-ai/guides/choosing-right-ai-tools.html)
+
+## Notes
+- Affiliate disclosure: some links are affiliate links. If a visitor buys through them, TechVault AI may earn a small commission at no extra cost to the buyer.
+- Product images are representative images unless stated otherwise.
+- Social: Instagram @tech.vaultai, Pinterest @techvault_ai.
