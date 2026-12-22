@@ -678,9 +678,9 @@ function priceBadge(product) {
   const best = getBestOffer(product);
   if (!best) return { label: '', cls: '' };
   if (best.dataStatus === 'verified') {
-    return { label: best.lastChecked ? 'Price checked ' + best.lastChecked : 'Price checked', cls: 'data-badge--verified' };
+    return { label: 'Price changes often', cls: 'data-badge--verified' };
   }
-  return { label: 'Indicative price', cls: 'data-badge--sample' };
+  return { label: 'Price changes often', cls: 'data-badge--sample' };
 }
 
 function getProductById(id) { return PRODUCTS.find((p) => p.id === id) || null; }
@@ -909,8 +909,8 @@ function productCardHTML(product) {
   const priceHtml = best ? (
     '<div class="product-offer">' +
       '<div class="product-price">' +
-        '<span class="price-main">' + escapeHtml(formatPrice(best.priceUSD)) + '</span>' +
-        '<span class="price-retailer">Best offer · ' + escapeHtml(best.retailer) + '</span>' +
+        '<span class="price-main">Check latest price</span>' +
+        '<span class="price-retailer">Final price on ' + escapeHtml(best.retailer) + '</span>' +
       '</div>' +
       '<span class="data-badge ' + badge.cls + '">' + escapeHtml(badge.label) + '</span>' +
     '</div>'
@@ -1227,7 +1227,7 @@ function aliWishlistCardHTML(item) {
         '<p class="product-desc">' + escapeHtml(item.description) + '</p>' +
         '<div class="product-offer"><div class="product-price">' +
           '<span class="price-main">' + escapeHtml(item.priceText) + '</span>' +
-          '<span class="price-retailer">Price checked 15 Dec 2026, may change</span>' +
+          '<span class="price-retailer">Price checked 22 Dec 2026, may change</span>' +
         '</div></div>' +
         '<div class="product-cta"><a class="btn btn-primary btn-block ali-buy" href="' + escapeHtml(item.url) + '" target="_blank" rel="sponsored noopener noreferrer" data-item-name="' + escapeHtml(item.name) + '" data-retailer="AliExpress">Check Latest Price on AliExpress</a></div>' +
       '</div>' +
@@ -1383,7 +1383,7 @@ function renderCompare() {
 
   const priceRow = '<tr><th scope="row">Reference price</th>' + products.map((p) => {
     const best = getBestOffer(p);
-    return '<td>' + (best ? escapeHtml(formatPrice(best.priceUSD)) : '—') + '</td>';
+    return '<td>' + (best ? 'Check latest price' : '—') + '</td>';
   }).join('') + '</tr>';
 
   const specRows = Array.from(specKeys).map((key) => {
@@ -1450,7 +1450,7 @@ function openProductModal(productId) {
   $('#modalDescription').textContent = product.description;
 
   const best = getBestOffer(product);
-  $('#modalPrice').textContent = best ? formatPrice(best.priceUSD) : 'No offers available';
+  $('#modalPrice').textContent = best ? 'Check latest price on ' + best.retailer : 'No offers available';
 
   const flag = $('#modalPriceFlag');
   const badge = priceBadge(product);
@@ -1497,7 +1497,7 @@ function openProductModal(productId) {
       const statusClass = offer.dataStatus === 'verified' ? 'data-badge--verified' : 'data-badge--sample';
       const statusLabel = offer.dataStatus === 'verified' ? 'Verified' : 'Indicative — check retailer for live price';
       const lastChecked = offer.dataStatus === 'verified' && offer.lastChecked ? escapeHtml(offer.lastChecked) : 'Not available';
-      return `<tr><td>${escapeHtml(offer.retailer)}</td><td class="offer-price">${escapeHtml(formatPrice(offer.priceUSD))}</td><td>${escapeHtml(offer.availability)}</td><td>${escapeHtml(offer.region)}</td><td>${lastChecked}</td><td><span class="data-badge ${statusClass}">${statusLabel}</span></td></tr>`;
+      return `<tr><td>${escapeHtml(offer.retailer)}</td><td class="offer-price">Check latest price</td><td>${escapeHtml(offer.availability)}</td><td>${escapeHtml(offer.region)}</td><td>${lastChecked}</td><td><span class="data-badge ${statusClass}">${statusLabel}</span></td></tr>`;
     }).join('');
   }
 
@@ -1511,7 +1511,7 @@ function openProductModal(productId) {
       return '<button type="button" class="related-card" data-view-product="' + escapeHtml(r.id) + '">' +
         '<img src="' + escapeHtml(r.image) + '" alt="' + escapeHtml(r.name) + '" loading="lazy" onerror="this.style.display=\'none\'" />' +
         '<span class="related-name">' + escapeHtml(r.name) + '</span>' +
-        '<span class="related-price">' + (rBest ? escapeHtml(formatPrice(rBest.priceUSD)) : '—') + '</span>' +
+        '<span class="related-price">' + (rBest ? 'Check latest price' : '—') + '</span>' +
       '</button>';
     }).join('');
   }
@@ -1588,7 +1588,7 @@ function bindModalCloseHandlers() {
    19. Setup finder — recommendation engine
    Picks genuinely vary by purpose, budget, setup type and experience level.
    Pool: Amazon catalogue (PRODUCTS) + AliExpress budget picks (below, prices
-   checked 15 Dec 2026, may change) + AI tools for software setups.
+   checked 22 Dec 2026, may change) + AI tools for software setups.
    -------------------------------------------------------------------------- */
 const FINDER_LABELS = {
   purpose: { study: 'University / Study', programming: 'Programming', ai: 'AI / Machine Learning', gaming: 'Gaming', video: 'Video Editing', content: 'Content Creation', office: 'Office / Business', general: 'General Use' },
@@ -1616,20 +1616,20 @@ const FINDER_META = {
 };
 
 /* AliExpress budget picks — same items/links as the Budget Desk Picks section.
-   Prices in PKR as checked 15 Dec 2026; USD is approximate (PKR / 278). */
+   Prices in PKR as checked 22 Dec 2026 (JASTER flash drive 15 Dec 2026); USD is approximate (PKR / 278). */
 const FINDER_ALI = [
-  { id: 'ali-laptop-stand', name: 'Folding Adjustable Aluminum Laptop Stand', pricePKR: 1534, url: 'https://s.click.aliexpress.com/e/_c3Uq9viZ', image: 'https://ae01.alicdn.com/kf/H8d8d960f5dab4a5aa71bbff83300831bp/Aluminum-Alloy-Laptop-Holder-Stand-Adjustable-Foldable-Portable-for-Notebook-Computer-Bracket-Lifting-Cooling-Holder-Non.jpg', role: 'stand', tier: 1, fit: { study: 8, programming: 9, ai: 7, gaming: 5, video: 7, content: 7, office: 8, general: 6 } },
-  { id: 'ali-usbc-hub', name: 'USB-C Hub 7-in-1 with 4K HDMI', pricePKR: 2566, url: 'https://s.click.aliexpress.com/e/_c3YGJcTn', image: 'https://ae-pic-a1.aliexpress-media.com/kf/S08f2141d5b07423fabec5516ecc9e044e.jpg', role: 'hub', tier: 1, fit: { study: 7, programming: 9, ai: 7, gaming: 5, video: 8, content: 8, office: 8, general: 6 } },
-  { id: 'ali-keycaps', name: 'Gradient Side-Print PBT Keycaps Full Set', pricePKR: 3192, url: 'https://s.click.aliexpress.com/e/_c2yVji6H', image: 'https://ae-pic-a1.aliexpress-media.com/kf/S0ca3175be59a4007adead263bc6bc094n.jpg', role: 'keycaps', tier: 1, fit: { study: 5, programming: 7, ai: 5, gaming: 8, video: 4, content: 6, office: 5, general: 5 } },
-  { id: 'ali-monitor-light', name: '50cm Monitor Light Bar', pricePKR: 6506, url: 'https://s.click.aliexpress.com/e/_c3xz3qPf', image: 'https://ae-pic-a1.aliexpress-media.com/kf/S4e9b96bce06d4eddb0d0a6a24b67f036n.jpg', role: 'light', tier: 1, fit: { study: 9, programming: 8, ai: 7, gaming: 6, video: 6, content: 7, office: 8, general: 6 } },
-  { id: 'ali-cable-organizer', name: 'USB Cable Storage Organizer Box', pricePKR: 736, url: 'https://s.click.aliexpress.com/e/_c3DJitOt', image: 'https://ae04.alicdn.com/kf/Hd8d837a4de9e4804a094cd5285db46c38.jpg', role: 'organizer', tier: 1, fit: { study: 6, programming: 6, ai: 5, gaming: 5, video: 5, content: 6, office: 7, general: 6 } },
-  { id: 'ali-wireless-mouse', name: 'Wireless Bluetooth Mouse with Display', pricePKR: 3489, url: 'https://s.click.aliexpress.com/e/_c3JdUU7J', image: 'https://ae01.alicdn.com/kf/Sef21d6601eed4f7d997122f272f11c79L.jpg', role: 'mouse', tier: 1, fit: { study: 8, programming: 7, ai: 6, gaming: 4, video: 6, content: 6, office: 8, general: 8 } },
-  { id: 'ali-charger', name: 'UGREEN 65W GaN Fast Charger', pricePKR: 9545, url: 'https://s.click.aliexpress.com/e/_c4dJEgV7', image: 'https://ae-pic-a1.aliexpress-media.com/kf/S2d83bd65792d42f5a7eb5f4bf325093ez.jpg', role: 'charger', tier: 1, fit: { study: 8, programming: 8, ai: 7, gaming: 6, video: 7, content: 8, office: 8, general: 8 } },
+  { id: 'ali-laptop-stand', name: 'Folding Adjustable Aluminum Laptop Stand', pricePKR: 4385, url: 'https://s.click.aliexpress.com/e/_c3Uq9viZ', image: 'https://ae01.alicdn.com/kf/H8d8d960f5dab4a5aa71bbff83300831bp/Aluminum-Alloy-Laptop-Holder-Stand-Adjustable-Foldable-Portable-for-Notebook-Computer-Bracket-Lifting-Cooling-Holder-Non.jpg', role: 'stand', tier: 1, fit: { study: 8, programming: 9, ai: 7, gaming: 5, video: 7, content: 7, office: 8, general: 6 } },
+  { id: 'ali-usbc-hub', name: 'USB-C Hub 7-in-1 with 4K HDMI', pricePKR: 1213, url: 'https://s.click.aliexpress.com/e/_c3YGJcTn', image: 'https://ae-pic-a1.aliexpress-media.com/kf/S08f2141d5b07423fabec5516ecc9e044e.jpg', role: 'hub', tier: 1, fit: { study: 7, programming: 9, ai: 7, gaming: 5, video: 8, content: 8, office: 8, general: 6 } },
+  { id: 'ali-keycaps', name: 'Gradient Side-Print PBT Keycaps Full Set', pricePKR: 4219, url: 'https://s.click.aliexpress.com/e/_c2yVji6H', image: 'https://ae-pic-a1.aliexpress-media.com/kf/S0ca3175be59a4007adead263bc6bc094n.jpg', role: 'keycaps', tier: 1, fit: { study: 5, programming: 7, ai: 5, gaming: 8, video: 4, content: 6, office: 5, general: 5 } },
+  { id: 'ali-monitor-light', name: '50cm Monitor Light Bar', pricePKR: 6478, url: 'https://s.click.aliexpress.com/e/_c3xz3qPf', image: 'https://ae-pic-a1.aliexpress-media.com/kf/S4e9b96bce06d4eddb0d0a6a24b67f036n.jpg', role: 'light', tier: 1, fit: { study: 9, programming: 8, ai: 7, gaming: 6, video: 6, content: 7, office: 8, general: 6 } },
+  { id: 'ali-cable-organizer', name: 'USB Cable Storage Organizer Box', pricePKR: 1962, url: 'https://s.click.aliexpress.com/e/_c3DJitOt', image: 'https://ae04.alicdn.com/kf/Hd8d837a4de9e4804a094cd5285db46c38.jpg', role: 'organizer', tier: 1, fit: { study: 6, programming: 6, ai: 5, gaming: 5, video: 5, content: 6, office: 7, general: 6 } },
+  { id: 'ali-wireless-mouse', name: 'Wireless Bluetooth Mouse with Display', pricePKR: 4571, url: 'https://s.click.aliexpress.com/e/_c3JdUU7J', image: 'https://ae01.alicdn.com/kf/Sef21d6601eed4f7d997122f272f11c79L.jpg', role: 'mouse', tier: 1, fit: { study: 8, programming: 7, ai: 6, gaming: 4, video: 6, content: 6, office: 8, general: 8 } },
+  { id: 'ali-charger', name: 'UGREEN 65W GaN Fast Charger', pricePKR: 9819, url: 'https://s.click.aliexpress.com/e/_c4dJEgV7', image: 'https://ae-pic-a1.aliexpress-media.com/kf/S2d83bd65792d42f5a7eb5f4bf325093ez.jpg', role: 'charger', tier: 1, fit: { study: 8, programming: 8, ai: 7, gaming: 6, video: 7, content: 8, office: 8, general: 8 } },
   { id: 'ali-flash-drive', name: 'JASTER 2-in-1 USB Flash Drive 128GB', pricePKR: 3573, url: 'https://s.click.aliexpress.com/e/_c31QU2hL', image: 'https://ae01.alicdn.com/kf/Se92795ea8de24760bdbe8985f475aa5bA.jpg', role: 'storage', tier: 1, fit: { study: 9, programming: 7, ai: 6, gaming: 5, video: 8, content: 8, office: 7, general: 7 } },
-  { id: 'ali-speaker', name: 'Waterproof Bluetooth Speaker', pricePKR: 1410, url: 'https://s.click.aliexpress.com/e/_c32NSZAt', image: 'https://ae01.alicdn.com/kf/S0ee58ed7bf764ca986d1ac8fd8a310f9Q.jpg', role: 'speaker', tier: 1, fit: { study: 5, programming: 3, ai: 3, gaming: 6, video: 5, content: 6, office: 4, general: 8 } },
-  { id: 'ali-gaming-mouse', name: 'NexusClick Wireless Gaming Mouse', pricePKR: 3418, url: 'https://s.click.aliexpress.com/e/_c3JIoxe1', image: 'https://ae-pic-a1.aliexpress-media.com/kf/Saba936fbd8da4b2db41dc923b65beab0V.jpeg', role: 'mouse', tier: 1, fit: { study: 4, programming: 5, ai: 4, gaming: 10, video: 4, content: 5, office: 4, general: 5 } },
-  { id: 'ali-earbuds', name: 'Lenovo LP75 Wireless Earbuds', pricePKR: 4322, url: 'https://s.click.aliexpress.com/e/_c3iJ9GwN', image: 'https://ae-pic-a1.aliexpress-media.com/kf/S69314da165114ce2b8c11234aeb02395C.png', role: 'earbuds', tier: 1, fit: { study: 8, programming: 5, ai: 4, gaming: 6, video: 5, content: 6, office: 7, general: 8 } },
-  { id: 'ali-power-bank', name: 'Baseus 45W Mini Power Bank 10000mAh', pricePKR: 11052, url: 'https://s.click.aliexpress.com/e/_c3gz2RzR', image: 'https://ae-pic-a1.aliexpress-media.com/kf/S3f2f7fdbbb044527a7a69ad9d1ee73abv.jpg', role: 'powerbank', tier: 1, fit: { study: 8, programming: 6, ai: 5, gaming: 6, video: 7, content: 8, office: 7, general: 8 } }
+  { id: 'ali-speaker', name: 'Waterproof Bluetooth Speaker', pricePKR: 1659, url: 'https://s.click.aliexpress.com/e/_c32NSZAt', image: 'https://ae01.alicdn.com/kf/S0ee58ed7bf764ca986d1ac8fd8a310f9Q.jpg', role: 'speaker', tier: 1, fit: { study: 5, programming: 3, ai: 3, gaming: 6, video: 5, content: 6, office: 4, general: 8 } },
+  { id: 'ali-gaming-mouse', name: 'NexusClick Wireless Gaming Mouse', pricePKR: 5690, url: 'https://s.click.aliexpress.com/e/_c3JIoxe1', image: 'https://ae-pic-a1.aliexpress-media.com/kf/Saba936fbd8da4b2db41dc923b65beab0V.jpeg', role: 'mouse', tier: 1, fit: { study: 4, programming: 5, ai: 4, gaming: 10, video: 4, content: 5, office: 4, general: 5 } },
+  { id: 'ali-earbuds', name: 'Lenovo LP75 Wireless Earbuds', pricePKR: 5294, url: 'https://s.click.aliexpress.com/e/_c3iJ9GwN', image: 'https://ae-pic-a1.aliexpress-media.com/kf/S69314da165114ce2b8c11234aeb02395C.png', role: 'earbuds', tier: 1, fit: { study: 8, programming: 5, ai: 4, gaming: 6, video: 5, content: 6, office: 7, general: 8 } },
+  { id: 'ali-power-bank', name: 'Baseus 45W Mini Power Bank 10000mAh', pricePKR: 13193, url: 'https://s.click.aliexpress.com/e/_c3gz2RzR', image: 'https://ae-pic-a1.aliexpress-media.com/kf/S3f2f7fdbbb044527a7a69ad9d1ee73abv.jpg', role: 'powerbank', tier: 1, fit: { study: 8, programming: 6, ai: 5, gaming: 6, video: 7, content: 8, office: 7, general: 8 } }
 ];
 
 /* AI tools by purpose, best first (ids from AI_TOOLS) */
@@ -1850,7 +1850,7 @@ function renderFinderResults(result, values) {
     }
     const price = item.pricePKR
       ? 'Rs. ' + item.pricePKR.toLocaleString('en-US') + ' <span class="finder-price-approx">(≈ ' + escapeHtml(formatPrice(item.priceUSD)) + ')</span>'
-      : escapeHtml(formatPrice(item.priceUSD));
+      : 'Check latest price on Amazon';
     const action = item.retailer === 'AliExpress'
       ? '<a href="' + escapeHtml(item.url) + '" class="btn btn-ghost btn-sm" target="_blank" rel="sponsored noopener noreferrer" data-item-name="' + escapeHtml(item.name) + '" data-retailer="AliExpress">Check Latest Price on AliExpress</a>'
       : '<button type="button" class="btn btn-ghost btn-sm" data-view-product="' + escapeHtml(item.id) + '">View</button>';
@@ -1868,7 +1868,7 @@ function renderFinderResults(result, values) {
       ? '<span class="finder-pill finder-pill--over">Closest match — ' + escapeHtml(formatPrice(result.overBy)) + ' over your budget</span>'
       : '<span class="finder-pill finder-pill--ok">Within your ' + escapeHtml(FINDER_LABELS.budget[values.budget]) + ' budget</span>';
     totalHtml = '<div class="finder-total"><span>Estimated total ' + pill + '</span><strong>' + escapeHtml(formatPrice(result.total)) + '</strong></div>' +
-      '<p class="finder-total-note">Approximate total. Amazon prices are reference prices and AliExpress prices were checked 15 Dec 2026 (shipping may be extra) — the final price is confirmed on the retailer\'s website.</p>';
+      '<p class="finder-total-note">Approximate total. Amazon prices are reference prices and AliExpress prices were checked 22 Dec 2026 (shipping may be extra) — the final price is confirmed on the retailer\'s website.</p>';
   }
   const noteHtml = result.note ? '<p class="finder-note">' + escapeHtml(result.note) + '</p>' : '';
   container.innerHTML = '<div class="finder-results-head"><h3 class="finder-results-title">Your recommended setup</h3>' +
@@ -1977,12 +1977,12 @@ function renderBundles() {
         const best = getBestOffer(p);
         const buyUrl = buildAmazonUrl(p);
         const buyLink = buyUrl ? ' <a class="bundle-buy-link" href="' + escapeHtml(buyUrl) + '" target="_blank" rel="sponsored noopener noreferrer" aria-label="Buy ' + escapeHtml(p.name) + ' on Amazon (opens in new tab)">Check Latest Price on Amazon</a>' : '';
-        return '<div class="bundle-product"><span class="bundle-product-name">' + escapeHtml(p.name) + buyLink + '</span><span class="bundle-product-price">' + (best ? escapeHtml(formatPrice(best.priceUSD)) : '—') + '</span></div>';
+        return '<div class="bundle-product"><span class="bundle-product-name">' + escapeHtml(p.name) + buyLink + '</span><span class="bundle-product-price">' + (best ? 'Check latest price' : '—') + '</span></div>';
       }).join('');
       const allHavePrices = products.every((p) => getBestOffer(p));
       const totalUSD = allHavePrices ? products.reduce((sum, p) => sum + getBestOffer(p).priceUSD, 0) : null;
       const totalHtml = totalUSD !== null
-        ? '<div class="bundle-total"><span>Estimated total</span><strong>' + escapeHtml(formatPrice(totalUSD)) + '</strong></div><p class="bundle-note">Prices checked against retailer listings; confirm the final price on the retailer\'s site.</p>'
+        ? '<div class="bundle-total"><span>Estimated total</span><strong>' + escapeHtml(formatPrice(totalUSD)) + '</strong></div><p class="bundle-note">Estimated total from reference prices checked 4 Dec 2026; confirm the final price on the retailer\'s site.</p>'
         : '<div class="bundle-total"><span>Total unavailable</span><strong>—</strong></div><p class="bundle-note">A reliable price for every product is required.</p>';
       return '<article class="bundle-card"><span class="bundle-tag">' + escapeHtml(bundle.tag) + '</span><h3 class="bundle-title">' + escapeHtml(bundle.title) + '</h3><p class="bundle-desc">' + escapeHtml(bundle.description) + '</p><div class="bundle-products">' + productRows + '</div>' + totalHtml + '</article>';
     }).filter(Boolean).join('');
