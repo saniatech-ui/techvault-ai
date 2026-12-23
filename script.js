@@ -979,7 +979,9 @@ function renderProducts() {
   const aliShown = filterAliExpressPicks();
   const total = filtered.length + aliShown;
   if (filtered.length === 0) {
-    grid.innerHTML = '';
+    grid.innerHTML = aliShown > 0
+      ? '<p class="search-ali-note">Your match is a Budget Desk Pick — see it in the <a href="#aliexpress-picks">AliExpress section below</a>.</p>'
+      : '';
     if (emptyState) emptyState.hidden = aliShown > 0;
   } else {
     grid.innerHTML = filtered.map(productCardHTML).join('');
