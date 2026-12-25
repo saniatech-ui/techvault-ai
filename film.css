@@ -178,3 +178,9 @@ input,select,textarea{background:#151922;color:#FFFFFF;border-color:rgba(212,175
 .lux-reveal{transition-delay:calc(var(--d,0)*70ms)}
 .lux-marquee{position:relative;z-index:5;background:#0B0D12;color:#D4AF37}
 @media(prefers-reduced-motion:reduce){.btn-primary::after,.btn-amazon::after{animation:none}}
+
+/* 25 Dec 2026 visitor-check fix: AliExpress card title/price contrast on dark cards */
+.ali-card .ali-title{color:#F8FAFC}
+.ali-card .ali-price{color:#F3D27A}
+.ali-card .ali-desc{color:#CBD5E1}
+.ali-card .ali-checked,.ali-card .ali-note{color:#94A3B8}
