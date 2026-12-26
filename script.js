@@ -524,8 +524,38 @@ const PRODUCTS = [
     bestFor: 'Students and renters who want a desk lamp, fan or holiday lights on a schedule or voice control without buying smart bulbs.',
     notFor: 'Anyone who needs energy monitoring, Matter/HomeKit support, or only has a 5 GHz Wi-Fi network.',
     keywords: ['kasa', 'smart plug', 'ep10', 'wifi', 'alexa', 'google home', 'lamp', 'timer', 'smart home', 'budget'],
+  },
+  {
+    id: 'life360-tile-mate-2024',
+    name: 'Life360 Tile Mate (2024)',
+    brand: 'Life360',
+    model: 'Tile Mate (2024)',
+    category: 'Smart Devices',
+    type: 'Bluetooth Tracker',
+    description:
+      'A small square Bluetooth tracker for keys, bags and luggage that works with both iPhone and Android through the Life360 app, rings loudly, and can ring your phone back. The Android-friendly alternative to an AirTag for students who lose keys.',
+    priceUSD: 15,
+    addedOrder: 15,
+    image: 'images/life360-tile-mate-2024.webp',
+    imageNote: 'Representative image — not the official product photo.',
+    amazonAsin: 'B0D63657GY',
+    amazonUrl: null,
+    aliExpressUrl: null,
+    specs: {
+      Range: 'Up to 350 ft Bluetooth',
+      Ring: '100 dB',
+      Battery: 'Up to 3 years, sealed',
+      Compatibility: 'iOS and Android (Life360 app)',
+      Waterproof: 'IP68'
+    },
+    highlights: ['Works with iPhone and Android', 'Rings your phone even on silent', 'Keyring hole built in, no holder needed', 'No charging for up to 3 years'],
+    pros: ['Cheap first tracker for keys and bags', 'Not locked to one phone brand', 'Loud ring is easy to hear in a room'],
+    cons: ['Sealed battery — the whole unit is replaced after about 3 years', 'Bluetooth range only, no GPS or Precision Finding like AirTag', 'Some features need a Life360 plan'],
+    bestFor: 'Students and Android users who lose keys, bags or remotes and want a cheap tracker that is not tied to Apple.',
+    notFor: 'iPhone users who want Precision Finding directions, or anyone needing live GPS tracking.',
+    keywords: ['tile', 'tile mate', 'life360', 'tracker', 'key finder', 'bluetooth tracker', 'android', 'airtag alternative', 'keys', 'bag', 'budget'],
     offers: [
-      { retailer: 'Amazon', priceUSD: 10, availability: 'in-stock', region: 'US', lastChecked: '2026-12-23', dataStatus: 'reference' }
+      { retailer: 'Amazon', priceUSD: 15, availability: 'in-stock', region: 'US', lastChecked: '2026-12-24', dataStatus: 'reference' }
     ]
   }
 ];
@@ -1262,7 +1292,7 @@ function aliWishlistCardHTML(item) {
         '<p class="product-desc">' + escapeHtml(item.description) + '</p>' +
         '<div class="product-offer"><div class="product-price">' +
           '<span class="price-main">' + escapeHtml(item.priceText) + '</span>' +
-          '<span class="price-retailer">Price checked 25 Dec 2026, may change</span>' +
+          '<span class="price-retailer">Price checked 26 Dec 2026, may change</span>' +
         '</div></div>' +
         '<div class="product-cta"><a class="btn btn-primary btn-block ali-buy" href="' + escapeHtml(item.url) + '" target="_blank" rel="sponsored noopener noreferrer" data-item-name="' + escapeHtml(item.name) + '" data-retailer="AliExpress">Check Latest Price on AliExpress</a></div>' +
       '</div>' +
@@ -1623,7 +1653,7 @@ function bindModalCloseHandlers() {
    19. Setup finder — recommendation engine
    Picks genuinely vary by purpose, budget, setup type and experience level.
    Pool: Amazon catalogue (PRODUCTS) + AliExpress budget picks (below, prices
-   checked 25 Dec 2026, may change) + AI tools for software setups.
+   checked 26 Dec 2026, may change) + AI tools for software setups.
    -------------------------------------------------------------------------- */
 const FINDER_LABELS = {
   purpose: { study: 'University / Study', programming: 'Programming', ai: 'AI / Machine Learning', gaming: 'Gaming', video: 'Video Editing', content: 'Content Creation', office: 'Office / Business', general: 'General Use' },
@@ -1651,20 +1681,20 @@ const FINDER_META = {
 };
 
 /* AliExpress budget picks — same items/links as the Budget Desk Picks section.
-   Prices in PKR as checked 25 Dec 2026; USD is approximate (PKR / 278). */
+   Prices in PKR as checked 26 Dec 2026; USD is approximate (PKR / 278). */
 const FINDER_ALI = [
-  { id: 'ali-laptop-stand', name: 'Folding Adjustable Aluminum Laptop Stand', pricePKR: 4410, url: 'https://s.click.aliexpress.com/e/_c3Uq9viZ', image: 'https://ae01.alicdn.com/kf/H8d8d960f5dab4a5aa71bbff83300831bp/Aluminum-Alloy-Laptop-Holder-Stand-Adjustable-Foldable-Portable-for-Notebook-Computer-Bracket-Lifting-Cooling-Holder-Non.jpg', role: 'stand', tier: 1, fit: { study: 8, programming: 9, ai: 7, gaming: 5, video: 7, content: 7, office: 8, general: 6 } },
-  { id: 'ali-usbc-hub', name: 'USB-C Hub 7-in-1 with 4K HDMI', pricePKR: 1220, url: 'https://s.click.aliexpress.com/e/_c3YGJcTn', image: 'https://ae-pic-a1.aliexpress-media.com/kf/S08f2141d5b07423fabec5516ecc9e044e.jpg', role: 'hub', tier: 1, fit: { study: 7, programming: 9, ai: 7, gaming: 5, video: 8, content: 8, office: 8, general: 6 } },
-  { id: 'ali-keycaps', name: 'Gradient Side-Print PBT Keycaps Full Set', pricePKR: 4242, url: 'https://s.click.aliexpress.com/e/_c2yVji6H', image: 'https://ae-pic-a1.aliexpress-media.com/kf/S0ca3175be59a4007adead263bc6bc094n.jpg', role: 'keycaps', tier: 1, fit: { study: 5, programming: 7, ai: 5, gaming: 8, video: 4, content: 6, office: 5, general: 5 } },
-  { id: 'ali-monitor-light', name: '50cm Monitor Light Bar', pricePKR: 7663, url: 'https://s.click.aliexpress.com/e/_c3xz3qPf', image: 'https://ae-pic-a1.aliexpress-media.com/kf/S4e9b96bce06d4eddb0d0a6a24b67f036n.jpg', role: 'light', tier: 1, fit: { study: 9, programming: 8, ai: 7, gaming: 6, video: 6, content: 7, office: 8, general: 6 } },
-  { id: 'ali-cable-organizer', name: 'USB Cable Storage Organizer Box', pricePKR: 1973, url: 'https://s.click.aliexpress.com/e/_c3DJitOt', image: 'https://ae04.alicdn.com/kf/Hd8d837a4de9e4804a094cd5285db46c38.jpg', role: 'organizer', tier: 1, fit: { study: 6, programming: 6, ai: 5, gaming: 5, video: 5, content: 6, office: 7, general: 6 } },
-  { id: 'ali-wireless-mouse', name: 'Wireless Bluetooth Mouse with Display', pricePKR: 4443, url: 'https://s.click.aliexpress.com/e/_c3JdUU7J', image: 'https://ae01.alicdn.com/kf/Sef21d6601eed4f7d997122f272f11c79L.jpg', role: 'mouse', tier: 1, fit: { study: 8, programming: 7, ai: 6, gaming: 4, video: 6, content: 6, office: 8, general: 8 } },
-  { id: 'ali-charger', name: 'UGREEN 65W GaN Fast Charger', pricePKR: 10242, url: 'https://s.click.aliexpress.com/e/_c4dJEgV7', image: 'https://ae-pic-a1.aliexpress-media.com/kf/S2d83bd65792d42f5a7eb5f4bf325093ez.jpg', role: 'charger', tier: 1, fit: { study: 8, programming: 8, ai: 7, gaming: 6, video: 7, content: 8, office: 8, general: 8 } },
-  { id: 'ali-flash-drive', name: 'JASTER 2-in-1 USB Flash Drive 128GB', pricePKR: 4353, url: 'https://s.click.aliexpress.com/e/_c31QU2hL', image: 'https://ae01.alicdn.com/kf/Se92795ea8de24760bdbe8985f475aa5bA.jpg', role: 'storage', tier: 1, fit: { study: 9, programming: 7, ai: 6, gaming: 5, video: 8, content: 8, office: 7, general: 7 } },
-  { id: 'ali-speaker', name: 'Waterproof Bluetooth Speaker', pricePKR: 1668, url: 'https://s.click.aliexpress.com/e/_c32NSZAt', image: 'https://ae01.alicdn.com/kf/S0ee58ed7bf764ca986d1ac8fd8a310f9Q.jpg', role: 'speaker', tier: 1, fit: { study: 5, programming: 3, ai: 3, gaming: 6, video: 5, content: 6, office: 4, general: 8 } },
-  { id: 'ali-gaming-mouse', name: 'NexusClick Wireless Gaming Mouse', pricePKR: 5722, url: 'https://s.click.aliexpress.com/e/_c3JIoxe1', image: 'https://ae-pic-a1.aliexpress-media.com/kf/Saba936fbd8da4b2db41dc923b65beab0V.jpeg', role: 'mouse', tier: 1, fit: { study: 4, programming: 5, ai: 4, gaming: 10, video: 4, content: 5, office: 4, general: 5 } },
-  { id: 'ali-earbuds', name: 'Lenovo LP75 Wireless Earbuds', pricePKR: 5323, url: 'https://s.click.aliexpress.com/e/_c3iJ9GwN', image: 'https://ae-pic-a1.aliexpress-media.com/kf/S69314da165114ce2b8c11234aeb02395C.png', role: 'earbuds', tier: 1, fit: { study: 8, programming: 5, ai: 4, gaming: 6, video: 5, content: 6, office: 7, general: 8 } },
-  { id: 'ali-power-bank', name: 'Baseus 45W Mini Power Bank 10000mAh', pricePKR: 19585, url: 'https://s.click.aliexpress.com/e/_c3gz2RzR', image: 'https://ae-pic-a1.aliexpress-media.com/kf/S3f2f7fdbbb044527a7a69ad9d1ee73abv.jpg', role: 'powerbank', tier: 1, fit: { study: 8, programming: 6, ai: 5, gaming: 6, video: 7, content: 8, office: 7, general: 8 } }
+  { id: 'ali-laptop-stand', name: 'Folding Adjustable Aluminum Laptop Stand', pricePKR: 4420, url: 'https://s.click.aliexpress.com/e/_c3Uq9viZ', image: 'https://ae01.alicdn.com/kf/H8d8d960f5dab4a5aa71bbff83300831bp/Aluminum-Alloy-Laptop-Holder-Stand-Adjustable-Foldable-Portable-for-Notebook-Computer-Bracket-Lifting-Cooling-Holder-Non.jpg', role: 'stand', tier: 1, fit: { study: 8, programming: 9, ai: 7, gaming: 5, video: 7, content: 7, office: 8, general: 6 } },
+  { id: 'ali-usbc-hub', name: 'USB-C Hub 7-in-1 with 4K HDMI', pricePKR: 1223, url: 'https://s.click.aliexpress.com/e/_c3YGJcTn', image: 'https://ae-pic-a1.aliexpress-media.com/kf/S08f2141d5b07423fabec5516ecc9e044e.jpg', role: 'hub', tier: 1, fit: { study: 7, programming: 9, ai: 7, gaming: 5, video: 8, content: 8, office: 8, general: 6 } },
+  { id: 'ali-keycaps', name: 'Gradient Side-Print PBT Keycaps Full Set', pricePKR: 4253, url: 'https://s.click.aliexpress.com/e/_c2yVji6H', image: 'https://ae-pic-a1.aliexpress-media.com/kf/S0ca3175be59a4007adead263bc6bc094n.jpg', role: 'keycaps', tier: 1, fit: { study: 5, programming: 7, ai: 5, gaming: 8, video: 4, content: 6, office: 5, general: 5 } },
+  { id: 'ali-monitor-light', name: '50cm Monitor Light Bar', pricePKR: 7682, url: 'https://s.click.aliexpress.com/e/_c3xz3qPf', image: 'https://ae-pic-a1.aliexpress-media.com/kf/S4e9b96bce06d4eddb0d0a6a24b67f036n.jpg', role: 'light', tier: 1, fit: { study: 9, programming: 8, ai: 7, gaming: 6, video: 6, content: 7, office: 8, general: 6 } },
+  { id: 'ali-cable-organizer', name: 'USB Cable Storage Organizer Box', pricePKR: 1978, url: 'https://s.click.aliexpress.com/e/_c3DJitOt', image: 'https://ae04.alicdn.com/kf/Hd8d837a4de9e4804a094cd5285db46c38.jpg', role: 'organizer', tier: 1, fit: { study: 6, programming: 6, ai: 5, gaming: 5, video: 5, content: 6, office: 7, general: 6 } },
+  { id: 'ali-wireless-mouse', name: 'Wireless Bluetooth Mouse with Display', pricePKR: 4454, url: 'https://s.click.aliexpress.com/e/_c3JdUU7J', image: 'https://ae01.alicdn.com/kf/Sef21d6601eed4f7d997122f272f11c79L.jpg', role: 'mouse', tier: 1, fit: { study: 8, programming: 7, ai: 6, gaming: 4, video: 6, content: 6, office: 8, general: 8 } },
+  { id: 'ali-charger', name: 'UGREEN 65W GaN Fast Charger', pricePKR: 10266, url: 'https://s.click.aliexpress.com/e/_c4dJEgV7', image: 'https://ae-pic-a1.aliexpress-media.com/kf/S2d83bd65792d42f5a7eb5f4bf325093ez.jpg', role: 'charger', tier: 1, fit: { study: 8, programming: 8, ai: 7, gaming: 6, video: 7, content: 8, office: 8, general: 8 } },
+  { id: 'ali-flash-drive', name: 'JASTER 2-in-1 USB Flash Drive 128GB', pricePKR: 4236, url: 'https://s.click.aliexpress.com/e/_c31QU2hL', image: 'https://ae01.alicdn.com/kf/Se92795ea8de24760bdbe8985f475aa5bA.jpg', role: 'storage', tier: 1, fit: { study: 9, programming: 7, ai: 6, gaming: 5, video: 8, content: 8, office: 7, general: 7 } },
+  { id: 'ali-speaker', name: 'Waterproof Bluetooth Speaker', pricePKR: 1672, url: 'https://s.click.aliexpress.com/e/_c32NSZAt', image: 'https://ae01.alicdn.com/kf/S0ee58ed7bf764ca986d1ac8fd8a310f9Q.jpg', role: 'speaker', tier: 1, fit: { study: 5, programming: 3, ai: 3, gaming: 6, video: 5, content: 6, office: 4, general: 8 } },
+  { id: 'ali-gaming-mouse', name: 'NexusClick Wireless Gaming Mouse', pricePKR: 5736, url: 'https://s.click.aliexpress.com/e/_c3JIoxe1', image: 'https://ae-pic-a1.aliexpress-media.com/kf/Saba936fbd8da4b2db41dc923b65beab0V.jpeg', role: 'mouse', tier: 1, fit: { study: 4, programming: 5, ai: 4, gaming: 10, video: 4, content: 5, office: 4, general: 5 } },
+  { id: 'ali-earbuds', name: 'Lenovo LP75 Wireless Earbuds', pricePKR: 5336, url: 'https://s.click.aliexpress.com/e/_c3iJ9GwN', image: 'https://ae-pic-a1.aliexpress-media.com/kf/S69314da165114ce2b8c11234aeb02395C.png', role: 'earbuds', tier: 1, fit: { study: 8, programming: 5, ai: 4, gaming: 6, video: 5, content: 6, office: 7, general: 8 } },
+  { id: 'ali-power-bank', name: 'Baseus 45W Mini Power Bank 10000mAh', pricePKR: 14189, url: 'https://s.click.aliexpress.com/e/_c3gz2RzR', image: 'https://ae-pic-a1.aliexpress-media.com/kf/S3f2f7fdbbb044527a7a69ad9d1ee73abv.jpg', role: 'powerbank', tier: 1, fit: { study: 8, programming: 6, ai: 5, gaming: 6, video: 7, content: 8, office: 7, general: 8 } }
 ];
 
 /* AI tools by purpose, best first (ids from AI_TOOLS) */
@@ -1903,7 +1933,7 @@ function renderFinderResults(result, values) {
       ? '<span class="finder-pill finder-pill--over">Closest match — ' + escapeHtml(formatPrice(result.overBy)) + ' over your budget</span>'
       : '<span class="finder-pill finder-pill--ok">Within your ' + escapeHtml(FINDER_LABELS.budget[values.budget]) + ' budget</span>';
     totalHtml = '<div class="finder-total"><span>Estimated total ' + pill + '</span><strong>' + escapeHtml(formatPrice(result.total)) + '</strong></div>' +
-      '<p class="finder-total-note">Approximate total. Amazon prices are reference prices and AliExpress prices were checked 25 Dec 2026 (shipping may be extra) — the final price is confirmed on the retailer\'s website.</p>';
+      '<p class="finder-total-note">Approximate total. Amazon prices are reference prices and AliExpress prices were checked 26 Dec 2026 (shipping may be extra) — the final price is confirmed on the retailer\'s website.</p>';
   }
   const noteHtml = result.note ? '<p class="finder-note">' + escapeHtml(result.note) + '</p>' : '';
   container.innerHTML = '<div class="finder-results-head"><h3 class="finder-results-title">Your recommended setup</h3>' +
