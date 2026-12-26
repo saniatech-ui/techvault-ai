@@ -524,6 +524,9 @@ const PRODUCTS = [
     bestFor: 'Students and renters who want a desk lamp, fan or holiday lights on a schedule or voice control without buying smart bulbs.',
     notFor: 'Anyone who needs energy monitoring, Matter/HomeKit support, or only has a 5 GHz Wi-Fi network.',
     keywords: ['kasa', 'smart plug', 'ep10', 'wifi', 'alexa', 'google home', 'lamp', 'timer', 'smart home', 'budget'],
+    offers: [
+      { retailer: 'Amazon', priceUSD: 10, availability: 'in-stock', region: 'US', lastChecked: '2026-12-23', dataStatus: 'reference' }
+    ]
   },
   {
     id: 'life360-tile-mate-2024',
