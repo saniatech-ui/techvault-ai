@@ -560,6 +560,39 @@ const PRODUCTS = [
     offers: [
       { retailer: 'Amazon', priceUSD: 15, availability: 'in-stock', region: 'US', lastChecked: '2026-12-24', dataStatus: 'reference' }
     ]
+  },
+  {
+    id: 'anker-20w-usbc-charger',
+    name: 'Anker 20W USB-C Charger Block with Cable',
+    brand: 'Anker',
+    model: 'A2637',
+    category: 'Smart Devices',
+    type: 'USB-C Wall Charger',
+    description:
+      'A compact 20W USB-C wall charger with PowerIQ 3.0 fast charging for phones and tablets, sold as one charger with one cable in the listed bundle. A cheap spare for a student desk, hostel or bag so your main charger can stay plugged in.',
+    priceUSD: 17,
+    addedOrder: 16,
+    image: 'images/anker-20w-usbc-charger.webp',
+    imageNote: 'Representative image — not the official product photo.',
+    amazonAsin: 'B0CDL3QHS5',
+    amazonUrl: null,
+    aliExpressUrl: null,
+    specs: {
+      Output: '20W max (5V/3A, 9V/2.22A)',
+      Ports: '1 x USB-C',
+      Cable: '1 cable included in listed bundle',
+      Size: '29.5 x 29.5 x 30 mm',
+      Input: '100-240V'
+    },
+    highlights: ['Fast-charges phones over USB-C', 'Cable included in the listed bundle', 'Tiny cube for desk or bag', 'Works with iPhone, Galaxy, Pixel and iPad'],
+    pros: ['Cheap everyday spare charger', 'Trusted charging brand', 'No separate cable purchase needed in this bundle'],
+    cons: ['One port only — no spare port for earbuds', '20W will not fast-charge a laptop', 'Prongs do not fold flat'],
+    bestFor: 'Students who want a cheap, reliable spare USB-C fast charger for a desk, hostel or travel bag.',
+    notFor: 'Anyone needing to charge a laptop or two devices at once — look at a 65W GaN charger instead.',
+    keywords: ['anker', 'charger', 'usb c charger', '20w', 'fast charger', 'wall charger', 'charging block', 'phone charger', 'budget', 'student'],
+    offers: [
+      { retailer: 'Amazon', priceUSD: 17, availability: 'in-stock', region: 'US', lastChecked: '2026-12-28', dataStatus: 'reference' }
+    ]
   }
 ];
 
@@ -1680,23 +1713,24 @@ const FINDER_META = {
   'apple-earpods-usbc':    { role: 'earbuds',  tier: 1, fit: { study: 8, programming: 5, ai: 4, gaming: 4, video: 5, content: 5, office: 7, general: 8 } },
   'amazon-echo-dot-5':     { role: 'smart',    tier: 1, fit: { study: 6, programming: 4, ai: 5, gaming: 4, video: 4, content: 5, office: 6, general: 8 } },
   'fire-tv-stick-hd-2026': { role: 'tv',       tier: 1, fit: { study: 3, programming: 2, ai: 2, gaming: 5, video: 5, content: 6, office: 2, general: 9 } },
-  'apple-airtag-2':        { role: 'tracker',  tier: 1, fit: { study: 6, programming: 3, ai: 2, gaming: 2, video: 3, content: 4, office: 5, general: 7 } }
+  'apple-airtag-2':        { role: 'tracker',  tier: 1, fit: { study: 6, programming: 3, ai: 2, gaming: 2, video: 3, content: 4, office: 5, general: 7 } },
+  'anker-20w-usbc-charger': { role: 'charger', tier: 1, fit: { study: 8, programming: 6, ai: 5, gaming: 5, video: 6, content: 6, office: 8, general: 9 } }
 };
 
 /* AliExpress budget picks — same items/links as the Budget Desk Picks section.
-   Prices in PKR as checked 26–27 Dec 2026; USD is approximate (PKR / 278). */
+   Prices in PKR as checked 28 Dec 2026; USD is approximate (PKR / 278). */
 const FINDER_ALI = [
-  { id: 'ali-laptop-stand', name: 'Folding Adjustable Aluminum Laptop Stand', pricePKR: 2674, url: 'https://s.click.aliexpress.com/e/_c3Uq9viZ', image: 'https://ae01.alicdn.com/kf/H8d8d960f5dab4a5aa71bbff83300831bp/Aluminum-Alloy-Laptop-Holder-Stand-Adjustable-Foldable-Portable-for-Notebook-Computer-Bracket-Lifting-Cooling-Holder-Non.jpg', role: 'stand', tier: 1, fit: { study: 8, programming: 9, ai: 7, gaming: 5, video: 7, content: 7, office: 8, general: 6 } },
+  { id: 'ali-laptop-stand', name: 'Folding Adjustable Aluminum Laptop Stand', pricePKR: 3504, url: 'https://s.click.aliexpress.com/e/_c3Uq9viZ', image: 'https://ae01.alicdn.com/kf/H8d8d960f5dab4a5aa71bbff83300831bp/Aluminum-Alloy-Laptop-Holder-Stand-Adjustable-Foldable-Portable-for-Notebook-Computer-Bracket-Lifting-Cooling-Holder-Non.jpg', role: 'stand', tier: 1, fit: { study: 8, programming: 9, ai: 7, gaming: 5, video: 7, content: 7, office: 8, general: 6 } },
   { id: 'ali-usbc-hub', name: 'USB-C Hub 7-in-1 with 4K HDMI', pricePKR: 1187, url: 'https://s.click.aliexpress.com/e/_c3YGJcTn', image: 'https://ae-pic-a1.aliexpress-media.com/kf/S08f2141d5b07423fabec5516ecc9e044e.jpg', role: 'hub', tier: 1, fit: { study: 7, programming: 9, ai: 7, gaming: 5, video: 8, content: 8, office: 8, general: 6 } },
-  { id: 'ali-keycaps', name: 'Gradient Side-Print PBT Keycaps Full Set', pricePKR: 4253, url: 'https://s.click.aliexpress.com/e/_c2yVji6H', image: 'https://ae-pic-a1.aliexpress-media.com/kf/S0ca3175be59a4007adead263bc6bc094n.jpg', role: 'keycaps', tier: 1, fit: { study: 5, programming: 7, ai: 5, gaming: 8, video: 4, content: 6, office: 5, general: 5 } },
-  { id: 'ali-monitor-light', name: '50cm Monitor Light Bar', pricePKR: 7682, url: 'https://s.click.aliexpress.com/e/_c3xz3qPf', image: 'https://ae-pic-a1.aliexpress-media.com/kf/S4e9b96bce06d4eddb0d0a6a24b67f036n.jpg', role: 'light', tier: 1, fit: { study: 9, programming: 8, ai: 7, gaming: 6, video: 6, content: 7, office: 8, general: 6 } },
-  { id: 'ali-cable-organizer', name: 'USB Cable Storage Organizer Box', pricePKR: 1978, url: 'https://s.click.aliexpress.com/e/_c3DJitOt', image: 'https://ae04.alicdn.com/kf/Hd8d837a4de9e4804a094cd5285db46c38.jpg', role: 'organizer', tier: 1, fit: { study: 6, programming: 6, ai: 5, gaming: 5, video: 5, content: 6, office: 7, general: 6 } },
-  { id: 'ali-wireless-mouse', name: 'Wireless Bluetooth Mouse with Display', pricePKR: 4454, url: 'https://s.click.aliexpress.com/e/_c3JdUU7J', image: 'https://ae01.alicdn.com/kf/Sef21d6601eed4f7d997122f272f11c79L.jpg', role: 'mouse', tier: 1, fit: { study: 8, programming: 7, ai: 6, gaming: 4, video: 6, content: 6, office: 8, general: 8 } },
+  { id: 'ali-keycaps', name: 'Gradient Side-Print PBT Keycaps Full Set', pricePKR: 4250, url: 'https://s.click.aliexpress.com/e/_c2yVji6H', image: 'https://ae-pic-a1.aliexpress-media.com/kf/S0ca3175be59a4007adead263bc6bc094n.jpg', role: 'keycaps', tier: 1, fit: { study: 5, programming: 7, ai: 5, gaming: 8, video: 4, content: 6, office: 5, general: 5 } },
+  { id: 'ali-monitor-light', name: '50cm Monitor Light Bar', pricePKR: 7678, url: 'https://s.click.aliexpress.com/e/_c3xz3qPf', image: 'https://ae-pic-a1.aliexpress-media.com/kf/S4e9b96bce06d4eddb0d0a6a24b67f036n.jpg', role: 'light', tier: 1, fit: { study: 9, programming: 8, ai: 7, gaming: 6, video: 6, content: 7, office: 8, general: 6 } },
+  { id: 'ali-cable-organizer', name: 'USB Cable Storage Organizer Box', pricePKR: 2132, url: 'https://s.click.aliexpress.com/e/_c3DJitOt', image: 'https://ae04.alicdn.com/kf/Hd8d837a4de9e4804a094cd5285db46c38.jpg', role: 'organizer', tier: 1, fit: { study: 6, programming: 6, ai: 5, gaming: 5, video: 5, content: 6, office: 7, general: 6 } },
+  { id: 'ali-wireless-mouse', name: 'Wireless Bluetooth Mouse with Display', pricePKR: 4605, url: 'https://s.click.aliexpress.com/e/_c3JdUU7J', image: 'https://ae01.alicdn.com/kf/Sef21d6601eed4f7d997122f272f11c79L.jpg', role: 'mouse', tier: 1, fit: { study: 8, programming: 7, ai: 6, gaming: 4, video: 6, content: 6, office: 8, general: 8 } },
   { id: 'ali-charger', name: 'UGREEN 65W GaN Fast Charger', pricePKR: 10266, url: 'https://s.click.aliexpress.com/e/_c4dJEgV7', image: 'https://ae-pic-a1.aliexpress-media.com/kf/S2d83bd65792d42f5a7eb5f4bf325093ez.jpg', role: 'charger', tier: 1, fit: { study: 8, programming: 8, ai: 7, gaming: 6, video: 7, content: 8, office: 8, general: 8 } },
-  { id: 'ali-flash-drive', name: 'JASTER 2-in-1 USB Flash Drive 128GB', pricePKR: 4236, url: 'https://s.click.aliexpress.com/e/_c31QU2hL', image: 'https://ae01.alicdn.com/kf/Se92795ea8de24760bdbe8985f475aa5bA.jpg', role: 'storage', tier: 1, fit: { study: 9, programming: 7, ai: 6, gaming: 5, video: 8, content: 8, office: 7, general: 7 } },
-  { id: 'ali-speaker', name: 'Waterproof Bluetooth Speaker', pricePKR: 1539, url: 'https://s.click.aliexpress.com/e/_c32NSZAt', image: 'https://ae01.alicdn.com/kf/S0ee58ed7bf764ca986d1ac8fd8a310f9Q.jpg', role: 'speaker', tier: 1, fit: { study: 5, programming: 3, ai: 3, gaming: 6, video: 5, content: 6, office: 4, general: 8 } },
-  { id: 'ali-gaming-mouse', name: 'NexusClick Wireless Gaming Mouse', pricePKR: 6188, url: 'https://s.click.aliexpress.com/e/_c3JIoxe1', image: 'https://ae-pic-a1.aliexpress-media.com/kf/Saba936fbd8da4b2db41dc923b65beab0V.jpeg', role: 'mouse', tier: 1, fit: { study: 4, programming: 5, ai: 4, gaming: 10, video: 4, content: 5, office: 4, general: 5 } },
-  { id: 'ali-earbuds', name: 'Lenovo LP75 Wireless Earbuds', pricePKR: 5181, url: 'https://s.click.aliexpress.com/e/_c3iJ9GwN', image: 'https://ae-pic-a1.aliexpress-media.com/kf/S69314da165114ce2b8c11234aeb02395C.png', role: 'earbuds', tier: 1, fit: { study: 8, programming: 5, ai: 4, gaming: 6, video: 5, content: 6, office: 7, general: 8 } },
+  { id: 'ali-flash-drive', name: 'JASTER 2-in-1 USB Flash Drive 128GB', pricePKR: 4375, url: 'https://s.click.aliexpress.com/e/_c31QU2hL', image: 'https://ae01.alicdn.com/kf/Se92795ea8de24760bdbe8985f475aa5bA.jpg', role: 'storage', tier: 1, fit: { study: 9, programming: 7, ai: 6, gaming: 5, video: 8, content: 8, office: 7, general: 7 } },
+  { id: 'ali-speaker', name: 'Waterproof Bluetooth Speaker', pricePKR: 1584, url: 'https://s.click.aliexpress.com/e/_c32NSZAt', image: 'https://ae01.alicdn.com/kf/S0ee58ed7bf764ca986d1ac8fd8a310f9Q.jpg', role: 'speaker', tier: 1, fit: { study: 5, programming: 3, ai: 3, gaming: 6, video: 5, content: 6, office: 4, general: 8 } },
+  { id: 'ali-gaming-mouse', name: 'NexusClick Wireless Gaming Mouse', pricePKR: 5521, url: 'https://s.click.aliexpress.com/e/_c3JIoxe1', image: 'https://ae-pic-a1.aliexpress-media.com/kf/Saba936fbd8da4b2db41dc923b65beab0V.jpeg', role: 'mouse', tier: 1, fit: { study: 4, programming: 5, ai: 4, gaming: 10, video: 4, content: 5, office: 4, general: 5 } },
+  { id: 'ali-earbuds', name: 'Lenovo LP75 Wireless Earbuds', pricePKR: 5333, url: 'https://s.click.aliexpress.com/e/_c3iJ9GwN', image: 'https://ae-pic-a1.aliexpress-media.com/kf/S69314da165114ce2b8c11234aeb02395C.png', role: 'earbuds', tier: 1, fit: { study: 8, programming: 5, ai: 4, gaming: 6, video: 5, content: 6, office: 7, general: 8 } },
   { id: 'ali-power-bank', name: 'Baseus 45W Mini Power Bank 10000mAh', pricePKR: 14189, url: 'https://s.click.aliexpress.com/e/_c3gz2RzR', image: 'https://ae-pic-a1.aliexpress-media.com/kf/S3f2f7fdbbb044527a7a69ad9d1ee73abv.jpg', role: 'powerbank', tier: 1, fit: { study: 8, programming: 6, ai: 5, gaming: 6, video: 7, content: 8, office: 7, general: 8 } }
 ];
 
