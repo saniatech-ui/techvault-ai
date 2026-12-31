@@ -1097,6 +1097,7 @@ function filterAliExpressPicks() {
   section.querySelectorAll('.ali-card').forEach((card) => {
     const match = !query || searchMatches(query, card.textContent + ' AliExpress budget');
     card.hidden = !match;
+    if (match) { card.style.display = ''; card.classList.add('lux-in'); }
     if (match) shown++;
   });
   section.hidden = Boolean(query) && shown === 0;
