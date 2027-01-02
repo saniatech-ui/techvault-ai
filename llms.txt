@@ -12,6 +12,10 @@
 - [How to Choose a Monitor for Productivity](https://saniatech-ui.github.io/techvault-ai/guides/how-to-choose-monitor-productivity.html)
 - [Beginner's Guide to PC Components](https://saniatech-ui.github.io/techvault-ai/guides/beginners-guide-pc-components.html)
 - [Choosing the Right AI Tools](https://saniatech-ui.github.io/techvault-ai/guides/choosing-right-ai-tools.html)
+- [Remote Work Desk Essentials Under $100](https://saniatech-ui.github.io/techvault-ai/guides/remote-work-desk-essentials-under-100.html)
+- [USB Cable Storage Organizer Box](https://saniatech-ui.github.io/techvault-ai/blog/usb-cable-storage-organizer-box.html)
+- [Waterproof Bluetooth Speaker](https://saniatech-ui.github.io/techvault-ai/blog/waterproof-bluetooth-speaker.html)
+- [Logitech M240 Silent Bluetooth Mouse](https://saniatech-ui.github.io/techvault-ai/blog/logitech-m240-wireless-mouse.html)
 
 ## Notes
 - Affiliate disclosure: some links are affiliate links. If a visitor buys through them, TechVault AI may earn a small commission at no extra cost to the buyer.
